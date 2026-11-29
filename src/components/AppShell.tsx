@@ -123,10 +123,9 @@ export function AppShell(): JSX.Element {
   const outlet = useOutlet();
   const pagePath = stripLocale(location.pathname);
   const locale = localeFromPath(location.pathname);
-  const routeKey = pagePath.startsWith("/blog") ? location.pathname + location.search : location.key;
+  const routeKey = location.key;
   const nodeRef = useMemo(() => createRef<HTMLElement>(), [routeKey]);
   const transitionHistoryRef = useRef<TransitionHistory | null>(null);
-  const previousPath = useRef(location.pathname);
   const [theme, setTheme] = useState<Theme>("dark");
   const [initialRouteReady, setInitialRouteReady] = useState(false);
   const markInitialRouteReady = useCallback(() => {
@@ -141,16 +140,6 @@ export function AppShell(): JSX.Element {
   }
 
   useEffect(() => {
-    const from = previousPath.current;
-    previousPath.current = location.pathname;
-    const isBlog = (path: string) => /^\/blog(?:\/|$)/.test(stripLocale(path));
-    if (from !== location.pathname && navigationType !== "POP" && !location.hash &&
-        (isBlog(from) || isBlog(location.pathname))) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }
-  }, [location.pathname, location.hash, navigationType]);
-
-  useEffect(() => {
     applyTheme(theme, document.body);
   }, [theme]);
 
@@ -159,7 +148,6 @@ export function AppShell(): JSX.Element {
   }, [locale]);
 
   useEffect(() => {
-    if (/^\/blog(?:\/[^/]+)?\/?$/.test(pagePath)) return;
     const meta = getPageMeta(
       location.pathname,
       projects.map((project) => localizeProject(project, locale)),
@@ -167,7 +155,7 @@ export function AppShell(): JSX.Element {
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = meta.description;
     document.title = meta.title;
-  }, [location.pathname, locale, pagePath]);
+  }, [location.pathname, locale]);
 
   const direction = resolveTransitionDirection(
     navigationType,

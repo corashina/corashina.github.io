@@ -16,16 +16,11 @@ const shell =
 async function build() {
   const root = await mkdtemp(join(tmpdir(), "route-pages-"));
   const distDirectory = join(root, "dist");
-  const postsDirectory = join(root, "posts");
   await mkdir(distDirectory);
-  await mkdir(postsDirectory);
   await writeFile(join(distDirectory, "index.html"), shell);
   await writeFile(join(distDirectory, "404.html"), shell);
-  const markdown = '---\ntitle: Quotes " and <tags>\ndescription: Notes & examples\ndate: 2026-09-22\n---\nBody';
-  await writeFile(join(postsDirectory, "example.md"), markdown);
-  await writeFile(join(postsDirectory, "draft.md"), markdown.replace("\n---\nBody", "\ndraft: true\n---\nBody"));
   const paths = await createRoutePages({
-    distDirectory, postsDirectory, projects, localizeProject, messagesFor, pageMeta, person, siteRedirects,
+    distDirectory, projects, localizeProject, messagesFor, pageMeta, person, siteRedirects,
   });
   const read = async (path: string) =>
     new JSDOM(await readFile(join(distDirectory, path), "utf8")).window.document;
@@ -42,14 +37,11 @@ it("writes a page for every app route so direct loads are not served by the 404 
       "works",
       ...projects.map((project) => `works/${project.slug}`),
       "contact",
-      "blog",
-      "blog/example",
     ];
     expect(paths).toEqual(["", ...routes, "pl", ...routes.map((route) => `pl/${route}`)]);
     for (const path of paths) {
       await expect(access(join(distDirectory, path, "index.html"))).resolves.toBeUndefined();
     }
-    await expect(access(join(distDirectory, "blog/draft/index.html"))).rejects.toThrow();
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -71,13 +63,6 @@ it("gives each route its own title, description, canonical URL and share tags", 
     expect(meta(project, 'meta[name="twitter:card"]')).toBe("summary_large_image");
     expect(project.querySelector("script")?.getAttribute("src")).toBe("/assets/app.js");
     expect(project.querySelectorAll('meta[name="description"]')).toHaveLength(1);
-
-    const post = await read("blog/example/index.html");
-    expect(post.title).toBe('Quotes " and <tags> | Tomasz Zielinski');
-    expect(post.querySelector("tags")).toBeNull();
-    expect(meta(post, 'meta[name="description"]')).toBe("Notes & examples");
-    expect(meta(post, 'meta[property="og:type"]')).toBe("article");
-    expect(meta(post, 'meta[property="article:published_time"]')).toBe("2026-09-22");
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -111,18 +96,13 @@ it("writes a sitemap with every route", async () => {
     const sitemap = await readFile(join(distDirectory, "sitemap.xml"), "utf8");
     const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
     expect(locations).toEqual(
-      paths
-        .filter((path) => !path.startsWith("pl/blog/"))
-        .map((path) => `https://corashina.github.io/${path ? `${path}/` : ""}`),
+      paths.map((path) => `https://corashina.github.io/${path ? `${path}/` : ""}`),
     );
     expect(sitemap).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
     expect(sitemap).toContain(
       "<loc>https://corashina.github.io/pl/works/</loc>" +
         '<xhtml:link rel="alternate" hreflang="en" href="https://corashina.github.io/works/"/>' +
         '<xhtml:link rel="alternate" hreflang="pl" href="https://corashina.github.io/pl/works/"/>',
-    );
-    expect(sitemap).toContain(
-      "<loc>https://corashina.github.io/blog/example/</loc><lastmod>2026-09-22</lastmod>",
     );
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -172,22 +152,6 @@ it("writes Polish twins with their own language, text and alternates", async () 
 
     expect((await read("pl/works/index.html")).title).toBe("Projekty | Tomasz Zieliński");
     expect((await read("pl/contact/index.html")).title).toBe("Kontakt | Tomasz Zieliński");
-    expect((await read("pl/blog/index.html")).title).toBe("Artykuły | Tomasz Zieliński");
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
-});
-
-it("points Polish article pages at the English article, which is the only copy", async () => {
-  const { root, read } = await build();
-  try {
-    const polish = await read("pl/blog/example/index.html");
-    expect(polish.documentElement.lang).toBe("pl");
-    expect(polish.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
-      "https://corashina.github.io/blog/example/",
-    );
-    expect(polish.querySelector('link[rel="alternate"][hreflang]')).toBeNull();
-    expect(polish.querySelector('meta[property="og:locale:alternate"]')).toBeNull();
   } finally {
     await rm(root, { recursive: true, force: true });
   }
@@ -206,7 +170,13 @@ it("forwards renamed and removed URLs in both languages and keeps them out of th
     expect(paths).not.toContain("works/the-long-slop");
     const removed = await read("pl/works/civio/index.html");
     expect(meta(removed, 'meta[http-equiv="refresh"]')).toBe("0; url=/pl/works/");
-    expect(await readFile(join(distDirectory, "sitemap.xml"), "utf8")).not.toContain("the-long-slop");
+    const article = await read("blog/building-document-ai-pdf-to-json/index.html");
+    expect(meta(article, 'meta[http-equiv="refresh"]')).toBe("0; url=/works/");
+    const articles = await read("pl/blog/index.html");
+    expect(meta(articles, 'meta[http-equiv="refresh"]')).toBe("0; url=/pl/works/");
+    const sitemap = await readFile(join(distDirectory, "sitemap.xml"), "utf8");
+    expect(sitemap).not.toContain("the-long-slop");
+    expect(sitemap).not.toContain("/blog");
   } finally {
     await rm(root, { recursive: true, force: true });
   }

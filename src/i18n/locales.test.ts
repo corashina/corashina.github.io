@@ -30,7 +30,7 @@ describe("locale paths", () => {
     ["/pl/works", "pl", "/pl/works"],
     ["/pl/works", "en", "/works"],
     ["/pl", "en", "/"],
-    ["/blog/post", "en", "/blog/post"],
+    ["/works/xelcode", "en", "/works/xelcode"],
   ] as const)("localizes %s to %s", (path, locale, localized) => {
     expect(localizePath(path, locale)).toBe(localized);
   });

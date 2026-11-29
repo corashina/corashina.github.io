@@ -1,11 +1,10 @@
 import react from "@vitejs/plugin-react";
-import { blogPlugin } from "./scripts/blog-vite-plugin.mjs";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   base: "/",
   publicDir: "static",
-  plugins: [react(), blogPlugin()],
+  plugins: [react()],
   build: {
     manifest: true,
   },
