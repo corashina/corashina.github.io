@@ -110,7 +110,6 @@ describe("AppShell", () => {
       "PL",
       "Home",
       "Work",
-      "Articles",
       "Contact",
     ]);
     expect(within(navigation).getByRole("link", { name: "Polska wersja" })).toHaveAttribute("href", "/pl");

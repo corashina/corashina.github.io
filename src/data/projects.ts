@@ -80,13 +80,35 @@ const projectDemos: Record<string, string> = {
 
 /**
  * Old English paths that forward elsewhere (Polish twins follow): renamed
- * projects go to their new page, removed projects and articles to their list.
+ * projects go to their new page, removed projects to their list, and the
+ * removed articles to the work list.
  */
 export const siteRedirects: Readonly<Record<string, string>> = {
   "works/the-long-slop": "works/the-long-drive",
   "works/civio": "works",
   "works/particle-simulation": "works",
-  "blog/animating-particles-from-birth-time-in-glsl": "blog",
+  "blog": "works",
+  "blog/animating-particles-from-birth-time-in-glsl": "works",
+  "blog/building-a-private-telegram-assistant": "works",
+  "blog/building-a-social-feed-with-serverless-functions": "works",
+  "blog/building-an-editable-voxel-world-in-the-browser": "works",
+  "blog/building-configurable-approval-workflows": "works",
+  "blog/building-document-ai-pdf-to-json": "works",
+  "blog/building-dont-sleep-with-the-fishes": "works",
+  "blog/building-einvoicing-operations-console": "works",
+  "blog/building-flutter-webview-mobile-shell": "works",
+  "blog/building-modular-expo-business-app": "works",
+  "blog/building-n8n-jd-edwards-node": "works",
+  "blog/building-xelapps-platform-shell": "works",
+  "blog/calculating-leave-across-calendar-years": "works",
+  "blog/connecting-industrial-scanners-to-a-web-app": "works",
+  "blog/from-client-questionnaire-to-weekly-meal-plan": "works",
+  "blog/generating-coordinate-grids-inside-country-borders": "works",
+  "blog/implementing-a-stream-language-in-haskell": "works",
+  "blog/recreating-the-long-drive-in-rust-and-webassembly": "works",
+  "blog/rendering-invoice-xml-with-xslt": "works",
+  "blog/reverse-engineering-mibsi-cluster-bridge": "works",
+  "blog/sculpting-particles-with-persistent-forces": "works",
 };
 
 const projectCategories: Record<string, ProjectCategory> = {

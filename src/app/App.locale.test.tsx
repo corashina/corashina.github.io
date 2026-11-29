@@ -41,7 +41,6 @@ describe("Polish routes", () => {
     expect(menu.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
       ["Start", "/pl"],
       ["Projekty", "/pl/works"],
-      ["Artykuły", "/pl/blog"],
       ["Kontakt", "/pl/contact"],
     ]);
   });

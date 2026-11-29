@@ -32,19 +32,14 @@ export const homeMeta = (locale: Locale): PageMeta => ({
   description: messagesFor(locale).meta.homeDescription,
 });
 
-export const articlesMeta = (locale: Locale): PageMeta => ({
-  title: titled(messagesFor(locale).meta.articlesTitle, locale),
-  description: messagesFor(locale).meta.articlesDescription,
-});
-
 export const projectMeta = (project: Project, locale: Locale = "en"): PageMeta => ({
   title: titled(project.title, locale),
   description: project.description,
 });
 
 /**
- * Metadata for every non-blog route in either language; blog routes get theirs
- * from the post. `projects` must already be in the language of `pathname`.
+ * Metadata for every route in either language. `projects` must already be in
+ * the language of `pathname`.
  */
 export function getPageMeta(pathname: string, projects: readonly Project[]): PageMeta {
   const locale = localeFromPath(pathname);
