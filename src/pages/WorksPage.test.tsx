@@ -24,7 +24,7 @@ describe("WorksPage", () => {
     expect(screen.getByRole("heading", { level: 2, name: "experiments" })).toBeInTheDocument();
 
     const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(14);
+    expect(links).toHaveLength(13);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
       "/works/icr",
       "/works/workflow",
@@ -34,7 +34,6 @@ describe("WorksPage", () => {
       "/works/xelcode",
       "/works/mibsi-cluster-bridge",
       "/works/fitmed",
-      "/works/the-long-drive",
       "/works/dont-sleep-with-the-fishes",
       "/works/cosmic-sugar",
       "/works/flappy-pixie",

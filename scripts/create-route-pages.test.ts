@@ -160,14 +160,14 @@ it("writes Polish twins with their own language, text and alternates", async () 
 it("forwards renamed and removed URLs in both languages and keeps them out of the sitemap", async () => {
   const { root, distDirectory, paths, read } = await build();
   try {
-    const english = await read("works/the-long-slop/index.html");
-    expect(meta(english, 'meta[http-equiv="refresh"]')).toBe("0; url=/works/the-long-drive/");
+    const english = await read("works/the-long-drive/index.html");
+    expect(meta(english, 'meta[http-equiv="refresh"]')).toBe("0; url=/works/");
     expect(english.querySelector('link[rel="canonical"]')?.getAttribute("href"))
-      .toBe("https://corashina.github.io/works/the-long-drive/");
+      .toBe("https://corashina.github.io/works/");
     expect(meta(english, 'meta[name="robots"]')).toBe("noindex");
-    const polish = await read("pl/works/the-long-slop/index.html");
-    expect(meta(polish, 'meta[http-equiv="refresh"]')).toBe("0; url=/pl/works/the-long-drive/");
-    expect(paths).not.toContain("works/the-long-slop");
+    const polish = await read("pl/works/the-long-drive/index.html");
+    expect(meta(polish, 'meta[http-equiv="refresh"]')).toBe("0; url=/pl/works/");
+    expect(paths).not.toContain("works/the-long-drive");
     const removed = await read("pl/works/civio/index.html");
     expect(meta(removed, 'meta[http-equiv="refresh"]')).toBe("0; url=/pl/works/");
     const article = await read("blog/building-document-ai-pdf-to-json/index.html");

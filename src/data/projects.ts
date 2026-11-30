@@ -36,7 +36,6 @@ const projectData = [
   ["dont-sleep-with-the-fishes", "Don't Sleep With The Fishes", "Desktop-browser survival game about scavenging a sinking ship and managing a lifeboat while waiting for rescue.", ["typescript", "three.js", "webgl", "glsl"], "2026", "/portfolio/dont-sleep-with-the-fishes.mp4", "https://github.com/corashina/dont-sleep-with-the-fishes"],
   ["cosmic-sugar", "Cosmic Sugar", "Interactive Three.js particle simulation with sculptable push and pull forces.", ["typescript", "three.js", "webgl", "glsl"], "2026", "/portfolio/cosmic-sugar.mp4", "https://github.com/corashina/cosmic-sugar"],
   ["mibsi-cluster-bridge", "MIBSI Cluster Bridge", "Experimental tooling for Android Auto and CarPlay integration with Audi’s Virtual Cockpit, covering navigation bridging, installation packaging, and verification.", ["java", "python", "qnx", "android auto", "carplay"], "2026", "/portfolio/mibsi-cluster-bridge.mp4", "https://github.com/corashina/mibsi-cluster-bridge"],
-  ["the-long-drive", "The Long Drive", "Browser recreation of The Long Drive in Rust, Bevy and Rapier, compiled to WebAssembly.", ["rust", "bevy", "rapier", "webassembly"], "2026", "/portfolio/the-long-drive.mp4", "https://github.com/corashina/the-long-drive"],
 ] as const;
 
 const projectMediaAlt: Record<string, string> = {
@@ -52,7 +51,6 @@ const projectMediaAlt: Record<string, string> = {
   xelapps: "XELapps configuration interface",
   "cosmic-sugar": "Cosmic Sugar particle simulation",
   "dont-sleep-with-the-fishes": "Don't Sleep With The Fishes survival game",
-  "the-long-drive": "Lada 2101 with its headlights on, parked on a desert road at night",
   "mibsi-cluster-bridge": "Illustrative studio render of a smartphone and digital instrument cluster displaying navigation",
 };
 
@@ -70,12 +68,10 @@ const projectStartDates: Record<string, { startedAt: string; startedLabel: strin
   "cosmic-sugar": { startedAt: "2026", startedLabel: "2026" },
   "dont-sleep-with-the-fishes": { startedAt: "2026", startedLabel: "2026" },
   "mibsi-cluster-bridge": { startedAt: "2026", startedLabel: "2026" },
-  "the-long-drive": { startedAt: "2026-10", startedLabel: "2026" },
 };
 
 const projectDemos: Record<string, string> = {
   "dont-sleep-with-the-fishes": "https://dontsleepwiththefishes.pages.dev/",
-  "the-long-drive": "https://thelongdrive.pages.dev/",
 };
 
 /**
@@ -84,7 +80,7 @@ const projectDemos: Record<string, string> = {
  * removed articles to the work list.
  */
 export const siteRedirects: Readonly<Record<string, string>> = {
-  "works/the-long-slop": "works/the-long-drive",
+  "works/the-long-drive": "works",
   "works/civio": "works",
   "works/particle-simulation": "works",
   "blog": "works",
@@ -125,7 +121,6 @@ const projectCategories: Record<string, ProjectCategory> = {
   "webgl-minecraft": "experiments",
   "cosmic-sugar": "experiments",
   "dont-sleep-with-the-fishes": "experiments",
-  "the-long-drive": "experiments",
 };
 
 export const projects: readonly Project[] = projectData.map(
@@ -210,10 +205,6 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
   "mibsi-cluster-bridge": {
     description: "Eksperymentalne narzędzia do integracji Android Auto i CarPlay z Audi Virtual Cockpit: przekazywanie nawigacji, pakiet instalacyjny i weryfikacja.",
     alt: "Poglądowy render studyjny smartfona i cyfrowych zegarów z nawigacją",
-  },
-  "the-long-drive": {
-    description: "Przeglądarkowa wersja The Long Drive w Rust, Bevy i Rapier, skompilowana do WebAssembly.",
-    alt: "Łada 2101 z zapalonymi światłami, zaparkowana nocą na pustynnej drodze",
   },
 };
 

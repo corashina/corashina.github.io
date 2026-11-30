@@ -202,7 +202,7 @@ class EditableCvBuilderTest(unittest.TestCase):
             [(role.title, role.period) for role in CV_DATA.employment.roles],
             [
                 ("Full-Stack Developer", "2024–2026"),
-                ("Frontend Developer", "2020–2024"),
+                ("Junior Software Developer", "2020–2024"),
             ],
         )
         self.assertEqual(

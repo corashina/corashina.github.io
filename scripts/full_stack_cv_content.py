@@ -256,7 +256,7 @@ CV_DATA = CvData(
                 ),
             ),
             Role(
-                title="Frontend Developer",
+                title="Junior Software Developer",
                 period="2020–2024",
                 products=(
                     Project(
@@ -412,7 +412,7 @@ POLISH_CV_DATA = replace(
                 ),
             ),
             Role(
-                title="Frontend Developer",
+                title="Junior Software Developer",
                 period="2020–2024",
                 products=(
                     Project(
