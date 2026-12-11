@@ -40,25 +40,40 @@
   text-align: left;
 }
 
-// TEST: intro option A. The name is the one large element, left-aligned with Work.
+// TEST: the name sits in the top bar; the two paragraphs run side by side.
 .introduction {
-  justify-self: start;
-  padding: 3.5rem 0 1rem;
+  justify-self: stretch;
+  padding: 2rem 0 1rem;
 }
 
-.introduction h1 {
-  font-size: clamp(2.75rem, 8vw, 4.75rem);
-  letter-spacing: -0.025em;
-  line-height: 1;
-  margin: 0 0 0.6rem;
+.body {
+  column-gap: 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.introduction h2 {
-  color: $color-muted-text;
-  font-size: 1.35rem;
-  margin: 0 0 2.25rem;
+.body p {
+  margin-top: 0;
+  max-width: none;
 }
 
-.introduction p {
-  max-width: 62ch;
+@media (max-width: 767px) {
+  .introduction {
+    padding-top: 0.5rem;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.visuallyHidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }

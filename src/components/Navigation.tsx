@@ -26,8 +26,20 @@ export function Navigation({ activeSection, theme, onToggleTheme }: NavigationPr
 
   return (
     <nav aria-label={messages.nav.label} className={styles.navigation}>
-      {onePage && <ContactLinks />}
+      {onePage && (
+        <a
+          className={styles.brand}
+          href={localize("/")}
+          onClick={(event) => {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        >
+          {messages.meta.name}
+        </a>
+      )}
       <div className={styles.controls}>
+        {onePage && <ContactLinks />}
         <LanguageSwitch />
         <ThemeControl onToggle={onToggleTheme} theme={theme} />
       </div>

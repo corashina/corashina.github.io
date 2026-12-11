@@ -200,12 +200,21 @@
   order: 2;
 }
 
-// TEST: contact links as icons on the left of the bar, the language link and theme toggle on the right.
+// TEST: the name on the left of the bar; contact icons, language link and theme toggle on the right.
+.navigation a.brand {
+  color: inherit;
+  padding: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .navigation ul.contactLinks {
   display: flex;
-  gap: 0.25rem;
+  gap: 0;
   list-style: none;
-  margin: 0 0 0 -0.6rem;
+  margin: 0 0.5rem 0 0;
   padding: 0;
 }
 
@@ -214,7 +223,7 @@
   margin: 0;
 }
 
-// 44px targets around 22px icons.
+// 44px targets around 20px icons.
 .navigation .contactLinks a {
   align-items: center;
   display: flex;
@@ -225,6 +234,28 @@
 }
 
 .contactLinks svg {
-  height: 22px;
-  width: 22px;
+  height: 20px;
+  width: 20px;
+}
+
+// Phones: the name gets its own row above the icons and controls.
+@media (max-width: 559px) {
+  .navigation {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  .navigation .brand {
+    flex-basis: 100%;
+  }
+
+  .navigation .controls {
+    justify-content: space-between;
+    margin-left: -0.75rem;
+    width: calc(100% + 0.75rem);
+  }
+
+  .navigation ul.contactLinks {
+    margin-right: auto;
+  }
 }
