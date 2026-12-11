@@ -108,14 +108,10 @@ export function OnePage({ section }: { section: SectionId }): JSX.Element {
             <h3 className={styles.groupTitle}>{title}</h3>
             {/* A plain list; the image or video shows only in the project popup. */}
             <ul className={styles.projectList}>
-              {items.map((project, index) => (
+              {items.map((project) => (
                 <li key={project.slug}>
                   <Link
-                    className={
-                      index === 0 || items[index - 1].startedLabel !== project.startedLabel
-                        ? `${styles.projectRow} ${styles.newYear}`
-                        : styles.projectRow
-                    }
+                    className={styles.projectRow}
                     onClick={(event) => {
                       if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
                       event.preventDefault();
