@@ -24,51 +24,46 @@
   margin-bottom: 2.5rem;
 }
 
-// List option A. The year sits in a left rail, shown once per year,
-// and each project's description is shown in full under its name.
+// Projects in two columns: each is a small block with the name and year on one
+// line and the description under it. One column on phones.
 .projectList {
+  column-gap: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .projectRow {
-  column-gap: 1.5rem;
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  padding: 1rem 0.25rem;
-  row-gap: 0.2rem;
-}
-
-.projectRow.newYear {
   border-top: 1px solid $color-25;
-}
-
-.projectList li:last-child .projectRow {
-  border-bottom: 1px solid $color-25;
-}
-
-.projectYear {
-  color: $color-muted-text;
-  font-variant-numeric: tabular-nums;
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  white-space: nowrap;
-}
-
-.projectRow:not(.newYear) .projectYear {
-  visibility: hidden;
+  column-gap: 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0.8rem 0.25rem;
+  row-gap: 0.2rem;
 }
 
 .projectTitle {
   color: inherit !important;
   font-size: 1.1rem;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.projectYear {
+  color: $color-muted-text;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
   grid-column: 2;
+  grid-row: 1;
+  white-space: nowrap;
 }
 
 .projectRow .projectDescription {
   color: $color-muted-text;
-  grid-column: 2;
+  font-size: 0.92rem;
+  grid-column: 1 / span 2;
 }
 
 .projectRow:hover .projectYear,
@@ -87,20 +82,9 @@
   text-underline-offset: 4px;
 }
 
-@media (max-width: ($media-sm - 1px)) {
-  .projectRow {
-    grid-template-columns: 3.25rem minmax(0, 1fr);
-    column-gap: 1rem;
-  }
-
-  // Ranges like 2024–2026 stack on two lines in the narrow rail.
-  .projectYear {
-    white-space: normal;
-    font-size: 0.9rem;
-  }
-
-  .projectRow .projectDescription {
-    font-size: 0.95rem;
+@media (max-width: ($media-md - 1px)) {
+  .projectList {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -267,11 +251,6 @@
 
 .homeSection {
   min-width: 0;
-}
-
-// The page footer's line closes the list, so the last row needs no line of its own.
-.group:last-child .projectList li:last-child .projectRow {
-  border-bottom: 0;
 }
 
 .dialogClose:focus-visible {
