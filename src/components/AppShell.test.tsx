@@ -88,50 +88,53 @@ describe("AppShell", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders accessible navigation with every link shown directly", async () => {
-    const user = userEvent.setup();
+  it("renders the top bar with the name, contact icons and controls", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
       </MemoryRouter>,
     );
-    await screen.findByRole("heading", { name: "Tomasz Zielinski" });
+    await screen.findByRole("heading", { level: 2, name: "About me" });
 
     const navigation = screen.getByRole("navigation", {
       name: "Primary navigation",
     });
     const canvas = screen.getByTestId("background-canvas");
     expect(canvas.compareDocumentPosition(navigation)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(within(navigation).getByRole("link", { name: "Home" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    expect(within(navigation).getAllByRole("link").map((link) => link.textContent)).toEqual([
-      "Home",
-      "Work",
-      "Contact",
+    expect(within(navigation).getByRole("link", { name: "Tomasz Zielinski" })).toHaveAttribute("href", "/");
+    const links = within(navigation).getByRole("list", { name: "Contact links" });
+    expect(
+      within(links).getAllByRole("link").map((link) => [link.getAttribute("aria-label"), link.getAttribute("href")]),
+    ).toEqual([
+      ["corashina@gmail.com", "mailto:corashina@gmail.com"],
+      ["CV", "/tomasz_zielinski.pdf"],
+      ["GitHub", "https://github.com/corashina"],
+      ["LinkedIn", "https://www.linkedin.com/in/corashina/"],
     ]);
+    expect(screen.queryByRole("link", { name: /stack overflow|stack exchange/i })).toBeNull();
     expect(within(navigation).getByRole("button", { name: "Polska wersja" })).toHaveTextContent("PL");
-    expect(within(navigation).queryByRole("button", { name: /navigation menu/i })).toBeNull();
-
-    await user.click(within(navigation).getByRole("link", { name: "Contact" }));
-    expect(await screen.findByRole("heading", { name: "Contact" })).toBeInTheDocument();
-    expect(within(navigation).getByRole("link", { name: "Contact" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(
+      screen.getByText(`Copyright © ${new Date().getFullYear()} Tomasz Zielinski`),
+    ).toBeInTheDocument();
   });
 
-  it("does not start a route transition when the active navigation link is clicked", async () => {
-    const user = userEvent.setup();
+  it("keeps the one page mounted while the address moves between sections", async () => {
+    let navigate: NavigateFunction | undefined;
+
+    function RouterHarness() {
+      navigate = useNavigate();
+      return <App />;
+    }
+
     const { container } = render(
-      <MemoryRouter initialEntries={["/works"]}>
-        <App />
+      <MemoryRouter initialEntries={["/"]}>
+        <RouterHarness />
       </MemoryRouter>,
     );
-    await screen.findByRole("heading", { name: "Work" });
+    await screen.findByRole("heading", { level: 2, name: "About me" });
 
-    await user.click(screen.getByRole("link", { name: "Work" }));
+    await act(async () => navigate?.("/works", { replace: true }));
+    await act(async () => navigate?.("/contact", { replace: true }));
 
     expect(container.querySelectorAll("main")).toHaveLength(1);
     expect(screen.getByRole("main")).not.toHaveClass(styles.forwardExitActive);
@@ -196,7 +199,7 @@ describe("AppShell", () => {
     expect(document.body).toHaveClass("blue");
   });
 
-  it("keeps captured outlets during push and back transitions while hiding outgoing mains", async () => {
+  it("slides between the one page and the 404 page, hiding the outgoing main", async () => {
     let navigate: NavigateFunction | undefined;
 
     function RouterHarness() {
@@ -209,51 +212,39 @@ describe("AppShell", () => {
         <RouterHarness />
       </MemoryRouter>,
     );
-    await screen.findByRole("heading", { name: "Tomasz Zielinski" });
+    await screen.findByRole("heading", { level: 2, name: "About me" });
     vi.useFakeTimers();
     act(() => vi.advanceTimersByTime(500));
 
-    await act(async () => navigate?.("/works"));
-    await waitForPageHeading("Work");
+    await act(async () => navigate?.("/missing"));
+    await waitForPageHeading("404");
 
     let mains = [...container.querySelectorAll("main")];
     expect(mains).toHaveLength(2);
-    const homeExit = mains.find((main) => main.textContent?.includes("Tomasz Zielinski"));
-    const workEnter = mains.find((main) => main.textContent?.includes("commercial"));
-    expect(homeExit).toHaveAttribute("aria-hidden", "true");
-    expect(homeExit).toHaveAttribute("inert");
-    expect(homeExit).toHaveClass(styles.forwardExit, styles.forwardExitActive);
-    expect(workEnter).not.toHaveAttribute("aria-hidden");
-    expect(workEnter).not.toHaveAttribute("inert");
-    expect(workEnter).toHaveClass(styles.forwardEnter, styles.forwardEnterActive);
+    const pageExit = mains.find((main) => main.textContent?.includes("About me"));
+    const notFoundEnter = mains.find((main) => main.textContent?.includes("404"));
+    expect(pageExit).toHaveAttribute("aria-hidden", "true");
+    expect(pageExit).toHaveAttribute("inert");
+    expect(pageExit).toHaveClass(styles.forwardExit, styles.forwardExitActive);
+    expect(notFoundEnter).not.toHaveAttribute("aria-hidden");
+    expect(notFoundEnter).toHaveClass(styles.forwardEnter, styles.forwardEnterActive);
 
-    act(() => vi.advanceTimersByTime(500));
-    expect(container.querySelectorAll("main")).toHaveLength(1);
-    expect(screen.queryByRole("heading", { name: "Tomasz Zielinski" })).not.toBeInTheDocument();
-
-    await act(async () => navigate?.("/contact"));
-    await waitForPageHeading("Contact");
     act(() => vi.advanceTimersByTime(500));
     expect(container.querySelectorAll("main")).toHaveLength(1);
 
     await act(async () => navigate?.(-1));
-    await waitForPageHeading("Work");
+    await waitForPageHeading("About me");
 
     mains = [...container.querySelectorAll("main")];
     expect(mains).toHaveLength(2);
-    const contactExit = mains.find((main) => main.textContent?.includes("corashina@gmail.com"));
-    const workEnterBack = mains.find((main) => main.textContent?.includes("commercial"));
-    expect(contactExit).toHaveAttribute("aria-hidden", "true");
-    expect(contactExit).toHaveAttribute("inert");
-    expect(contactExit).toHaveClass(styles.backwardExit, styles.backwardExitActive);
-    expect(workEnterBack).not.toHaveAttribute("aria-hidden");
-    expect(workEnterBack).not.toHaveAttribute("inert");
-    expect(workEnterBack).toHaveClass(styles.backwardEnter, styles.backwardEnterActive);
+    const notFoundExit = mains.find((main) => main.textContent?.includes("404"));
+    const pageEnterBack = mains.find((main) => main.textContent?.includes("About me"));
+    expect(notFoundExit).toHaveClass(styles.backwardExit, styles.backwardExitActive);
+    expect(pageEnterBack).toHaveClass(styles.backwardEnter, styles.backwardEnterActive);
 
     act(() => vi.advanceTimersByTime(500));
     expect(container.querySelectorAll("main")).toHaveLength(1);
-    expect(screen.queryByRole("heading", { name: "Contact" })).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Work" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "404" })).not.toBeInTheDocument();
   });
 
   it("restores accessibility when a route re-enters before its PUSH exit settles", async () => {
@@ -269,7 +260,7 @@ describe("AppShell", () => {
         <RouterHarness />
       </MemoryRouter>,
     );
-    await screen.findByRole("heading", { name: "Tomasz Zielinski" });
+    await screen.findByRole("heading", { level: 2, name: "About me" });
     vi.useFakeTimers();
     act(() => vi.advanceTimersByTime(500));
 
@@ -293,46 +284,4 @@ describe("AppShell", () => {
     expect(restoredHome).not.toHaveAttribute("inert");
   });
 
-  it("renders the current contact address, flair, and footer", async () => {
-    render(
-      <MemoryRouter initialEntries={["/contact"]}>
-        <App />
-      </MemoryRouter>,
-    );
-    await screen.findByRole("heading", { name: "Contact" });
-
-    const links = screen.getByRole("list", { name: "Contact links" });
-    expect(within(links).getByRole("link", { name: /corashina@gmail\.com/i })).toHaveAttribute(
-      "href",
-      "mailto:corashina@gmail.com",
-    );
-    expect(within(links).getByRole("link", { name: /^cv$/i })).toHaveAttribute(
-      "href",
-      "/tomasz_zielinski.pdf",
-    );
-    expect(within(links).getByRole("link", { name: /github/i })).toHaveAttribute(
-      "href",
-      "https://github.com/corashina",
-    );
-    expect(within(links).getByRole("link", { name: /stack overflow/i })).toHaveAttribute(
-      "href",
-      "https://stackoverflow.com/users/7306664/corashina?tab=profile",
-    );
-    expect(within(links).getByRole("link", { name: /linkedin/i })).toHaveAttribute(
-      "href",
-      "https://www.linkedin.com/in/corashina/",
-    );
-    expect(within(links).queryByRole("link", { name: /x\.com/i })).not.toBeInTheDocument();
-    const flair = screen.getByRole("link", { name: "Profile for corashina on Stack Exchange" });
-    expect(flair).toHaveAttribute("href", "https://stackexchange.com/users/9864859");
-    expect(within(flair).getByRole("img")).toHaveAttribute(
-      "src",
-      "https://stackexchange.com/users/flair/9864859.png?theme=default",
-    );
-    expect(within(flair).getByRole("img")).toHaveAttribute("width", "208");
-    expect(within(flair).getByRole("img")).toHaveAttribute("height", "58");
-    expect(
-      screen.getByText(`Copyright © ${new Date().getFullYear()} Tomasz Zielinski`),
-    ).toBeInTheDocument();
-  });
 });

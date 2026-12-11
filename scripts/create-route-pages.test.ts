@@ -51,7 +51,9 @@ it("gives each route its own title, description, canonical URL and share tags", 
   const { root, read } = await build();
   try {
     const project = await read("works/xelcode/index.html");
-    expect(project.title).toBe("Xelcode | Tomasz Zielinski");
+    // The tab shows only the name; link previews keep the page's own title.
+    expect(project.title).toBe(pageMeta.TAB_TITLE);
+    expect(meta(project, 'meta[property="og:title"]')).toBe("Xelcode | Tomasz Zielinski");
     expect(meta(project, 'meta[name="description"]')).toBe(
       "Scanner-driven warehouse and manufacturing workflows integrated with Oracle JD Edwards E1.",
     );
@@ -72,12 +74,14 @@ it("adds Person structured data to the home page only and keeps the 404 fallback
   const { root, read } = await build();
   try {
     const home = await read("index.html");
-    expect(home.title).toBe(pageMeta.homeMeta("en").title);
+    expect(home.title).toBe(pageMeta.TAB_TITLE);
+    expect(meta(home, 'meta[property="og:title"]')).toBe(pageMeta.homeMeta("en").title);
     expect(home.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
       "https://corashina.github.io/",
     );
     const data = JSON.parse(home.querySelector('script[type="application/ld+json"]')?.textContent ?? "{}");
-    expect(data).toMatchObject({ "@type": "Person", name: "Tomasz Zielinski", jobTitle: "Full-stack developer" });
+    expect(data).toMatchObject({ "@type": "Person", name: "Tomasz Zielinski" });
+    expect(data).not.toHaveProperty("jobTitle");
 
     const works = await read("works/index.html");
     expect(works.querySelector('script[type="application/ld+json"]')).toBeNull();

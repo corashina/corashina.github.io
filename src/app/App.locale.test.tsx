@@ -32,15 +32,15 @@ const renderAt = (path: string) =>
 
 describe("language picked from the browser", () => {
   it.each([
-    ["/", "Tomasz Zieliński"],
-    ["/works", "Projekty"],
-    ["/contact", "Kontakt"],
-    ["/missing", "404"],
-    ["/works/missing-project", "404"],
-  ])("shows %s in Polish to a Polish browser at the same URL", async (path, heading) => {
+    ["/", "Tomasz Zieliński", 1],
+    ["/works", "Projekty", 2],
+    ["/contact", "O mnie", 2],
+    ["/missing", "404", 1],
+    ["/works/missing-project", "404", 1],
+  ])("shows %s in Polish to a Polish browser at the same URL", async (path, heading, level) => {
     browserLanguages("pl-PL", "pl", "en-US");
     renderAt(path);
-    expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level, name: heading })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("pl");
     expect(currentPath).toBe(path);
   });
@@ -48,48 +48,43 @@ describe("language picked from the browser", () => {
   it("shows English to an English browser", async () => {
     browserLanguages("en-GB", "en");
     renderAt("/works");
-    expect(await screen.findByRole("heading", { level: 1, name: "Work" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 2, name: "Work" })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("en");
   });
 
   it("shows English to a browser in neither language", async () => {
     browserLanguages("de-DE");
-    renderAt("/contact");
-    expect(await screen.findByRole("heading", { level: 1, name: "Contact" })).toBeInTheDocument();
+    renderAt("/");
+    expect(await screen.findByRole("heading", { level: 2, name: "About me" })).toBeInTheDocument();
   });
 
   it("follows the visitor's saved pick over the browser", async () => {
     browserLanguages("pl-PL");
     window.localStorage.setItem("locale", "en");
-    renderAt("/contact");
-    expect(await screen.findByRole("heading", { level: 1, name: "Contact" })).toBeInTheDocument();
+    renderAt("/");
+    expect(await screen.findByRole("heading", { level: 2, name: "About me" })).toBeInTheDocument();
   });
 
-  it("keeps navigation and project links on the same URLs in Polish", async () => {
+  it("keeps the name and project links on the same URLs in Polish", async () => {
     browserLanguages("pl-PL");
     renderAt("/works");
-    await screen.findByRole("heading", { level: 1, name: "Projekty" });
+    await screen.findByRole("heading", { level: 2, name: "Projekty" });
     const navigation = screen.getByRole("navigation", { name: "Główna nawigacja" });
-    const menu = within(navigation).getAllByRole("listitem").map((item) => within(item).getByRole("link"));
-    expect(menu.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
-      ["Start", "/"],
-      ["Projekty", "/works"],
-      ["Kontakt", "/contact"],
-    ]);
-    expect(screen.getByRole("link", { name: "Xelcode" })).toHaveAttribute("href", "/works/xelcode");
+    expect(within(navigation).getByRole("link", { name: "Tomasz Zieliński" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /^Xelcode/ })).toHaveAttribute("href", "/works/xelcode");
     expect(screen.getByRole("heading", { name: "komercyjne" })).toBeInTheDocument();
   });
 
-  it("renders a Polish project page with a Polish title", async () => {
+  it("shows a project's popup in Polish", async () => {
     browserLanguages("pl-PL");
     renderAt("/works/xelcode");
+    const dialog = await screen.findByRole("dialog", { hidden: true });
     expect(
-      await screen.findByText(
+      within(dialog).getByText(
         "Procesy magazynowe i produkcyjne obsługiwane skanerami, zintegrowane z Oracle JD Edwards E1.",
       ),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Opis produktu →" })).toBeInTheDocument();
-    expect(document.title).toBe("Xelcode | Tomasz Zieliński");
+    expect(document.title).toBe("Tomasz Zieliński");
   });
 
   it.each([
@@ -97,8 +92,8 @@ describe("language picked from the browser", () => {
     ["pl-PL", "/tomasz_zielinski_pl.pdf"],
   ])("links the CV in the page language for a %s browser", async (language, href) => {
     browserLanguages(language);
-    renderAt("/contact");
-    expect(await screen.findByRole("link", { name: "cv" })).toHaveAttribute("href", href);
+    renderAt("/");
+    expect(await screen.findByRole("link", { name: "CV" })).toHaveAttribute("href", href);
   });
 });
 
@@ -107,32 +102,32 @@ describe("language switch", () => {
     const user = userEvent.setup();
     browserLanguages("en-US");
     renderAt("/works/xelcode");
-    await screen.findByRole("heading", { name: "Xelcode" });
+    await screen.findByRole("dialog", { hidden: true });
 
-    const toPolish = screen.getByRole("button", { name: "Polska wersja" });
+    const toPolish = screen.getByRole("button", { name: "Polska wersja", hidden: true });
     expect(toPolish).toHaveTextContent("PL");
     await user.click(toPolish);
 
-    expect(await screen.findByText(/Procesy magazynowe/)).toBeInTheDocument();
+    expect(await screen.findAllByText(/Procesy magazynowe/)).not.toHaveLength(0);
     expect(document.documentElement.lang).toBe("pl");
     expect(currentPath).toBe("/works/xelcode");
     expect(window.localStorage.getItem("locale")).toBe("pl");
 
-    await user.click(screen.getByRole("button", { name: "English version" }));
-    expect(await screen.findByText(/Scanner-driven warehouse/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "English version", hidden: true }));
+    expect(await screen.findAllByText(/Scanner-driven warehouse/)).not.toHaveLength(0);
     expect(window.localStorage.getItem("locale")).toBe("en");
   });
 });
 
 describe("old /pl links", () => {
   it.each([
-    ["/pl", "/", "Tomasz Zieliński"],
-    ["/pl/works", "/works", "Projekty"],
-    ["/pl/contact", "/contact", "Kontakt"],
-  ])("opens %s in Polish at %s", async (oldPath, path, heading) => {
+    ["/pl", "/"],
+    ["/pl/works", "/works"],
+    ["/pl/contact", "/contact"],
+  ])("opens %s in Polish at %s", async (oldPath, path) => {
     browserLanguages("en-US");
     renderAt(oldPath);
-    expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 2, name: "O mnie" })).toBeInTheDocument();
     expect(currentPath).toBe(path);
     expect(window.localStorage.getItem("locale")).toBe("pl");
   });

@@ -6,9 +6,9 @@ import { App } from "./App";
 
 const homeModule = vi.hoisted(() => {
   let resolveModule: (
-    value: { HomePage(): JSX.Element },
+    value: { OnePage(props: unknown): JSX.Element },
   ) => void = () => {};
-  const promise = new Promise<{ HomePage(): JSX.Element }>((resolve) => {
+  const promise = new Promise<{ OnePage(props: unknown): JSX.Element }>((resolve) => {
     resolveModule = resolve;
   });
 
@@ -22,7 +22,7 @@ const sceneMocks = vi.hoisted(() => ({
   createBackgroundScene: vi.fn(),
 }));
 
-vi.mock("../pages/HomePage", () => homeModule.promise);
+vi.mock("../pages/OnePage", () => homeModule.promise);
 
 vi.mock("../three/backgroundScene", () => ({
   createBackgroundScene: sceneMocks.createBackgroundScene,
@@ -71,7 +71,7 @@ it("waits for the initial lazy route commit before scheduling the background sce
 
   await act(async () => {
     homeModule.resolve({
-      HomePage: () => <h1>Committed route</h1>,
+      OnePage: () => <h1>Committed route</h1>,
     });
     await homeModule.promise;
   });

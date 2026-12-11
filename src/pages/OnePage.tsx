@@ -1,22 +1,31 @@
 import { useEffect, useState, type JSX } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { getProjectBySlug, localizeProject, projects } from "../data/projects";
 import { useLocale, useMessages } from "../i18n/useLocale";
 import { ProjectDialog } from "../onepage/ProjectDialog";
-import { parseOnePagePath, scrollToSection } from "../onepage/sections";
+import { scrollToSection, type OnePageLocation, type SectionId } from "../onepage/sections";
 import styles from "../styles/onepage.module.scss";
 import { HomePage } from "./HomePage";
 import { NotFoundPage } from "./NotFoundPage";
 
 type OpenedFromList = { openedFromList?: boolean } | null;
 
-/** The whole site on one scrolling page: About me, then Work; contact links sit in the top bar. */
-export function OnePage(): JSX.Element {
+/**
+ * The whole site on one scrolling page: About me, then Work; contact links sit in the top bar.
+ * The section and project come from the route (not the live address), so a copy of the page
+ * that is sliding out keeps showing what it showed.
+ */
+export function OnePage({ section }: { section: SectionId }): JSX.Element {
   const locale = useLocale();
   const navigate = useNavigate();
   const { home, works } = useMessages();
-  const { pathname, state } = useLocation();
-  const place = parseOnePagePath(pathname);
+  const { state } = useLocation();
+  const { slug } = useParams();
+  const place: OnePageLocation | null = slug
+    ? getProjectBySlug(slug)
+      ? { section: "work", slug }
+      : null
+    : { section };
   const [atTop, setAtTop] = useState(true);
 
   // /works and /works/<project> land on the Work section.

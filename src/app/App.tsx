@@ -38,10 +38,13 @@ export function App(): JSX.Element {
       <Routes>
         <Route path="pl/*" element={<LegacyPolishPath />} />
         <Route element={<AppShell />}>
-          {/* One route for the whole one page, so it stays mounted while the address follows
-              the section in view: /, /works, /contact and /works/<project> (its popup).
-              OnePage shows the 404 page for any other path it matches. */}
-          <Route path=":section?/:slug?" element={withRouteFallback(<OnePage />)} />
+          {/* The one page answers at each old address and stays mounted while the address
+              follows the section in view. /contact opens at the top, where the contact links are;
+              /works/<project> opens that project's popup (404 for an unknown project). */}
+          <Route index element={withRouteFallback(<OnePage section="home" />)} />
+          <Route path="contact" element={withRouteFallback(<OnePage section="home" />)} />
+          <Route path="works" element={withRouteFallback(<OnePage section="work" />)} />
+          <Route path="works/:slug" element={withRouteFallback(<OnePage section="work" />)} />
           <Route path="*" element={withRouteFallback(<NotFoundPage />)} />
         </Route>
       </Routes>
