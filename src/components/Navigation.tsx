@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { scrollToSection, sections, type SectionId } from "../onepage/sections";
+import type { SectionId } from "../onepage/sections";
 import { useLocalizedPath, useMessages } from "../i18n/useLocale";
 import type { Theme } from "../theme/theme";
 import styles from "../styles/layout.module.scss";
@@ -14,15 +14,13 @@ type NavigationProps = {
   onToggleTheme: () => void;
 };
 
-const links = [
-  { key: "home", to: "/", end: true },
-  { key: "work", to: "/works", end: true },
-] as const;
+const links = [{ key: "home", to: "/", end: true }] as const;
 
 export function Navigation({ activeSection, theme, onToggleTheme }: NavigationProps): JSX.Element {
   const location = useLocation();
   const messages = useMessages();
   const localize = useLocalizedPath();
+  // TEST: one page, so no menu links; only other pages (404) keep a way back Home.
   const onePage = activeSection !== null;
 
   return (
@@ -31,24 +29,9 @@ export function Navigation({ activeSection, theme, onToggleTheme }: NavigationPr
         <LanguageSwitch />
         <ThemeControl onToggle={onToggleTheme} theme={theme} />
       </div>
+      {!onePage && (
       <div className={styles.menu}>
         <ul>
-          {onePage &&
-            sections.map(({ id, navKey, path }) => (
-              <li key={id}>
-                <a
-                  aria-current={activeSection === id ? "true" : undefined}
-                  className={activeSection === id ? styles.active : undefined}
-                  href={localize(path)}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    scrollToSection(id);
-                  }}
-                >
-                  {messages.nav[navKey]}
-                </a>
-              </li>
-            ))}
           {!onePage && links.map(({ end, key, to }) => {
             const target = localize(to);
             return (
@@ -70,6 +53,7 @@ export function Navigation({ activeSection, theme, onToggleTheme }: NavigationPr
           })}
         </ul>
       </div>
+      )}
     </nav>
   );
 }

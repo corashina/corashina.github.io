@@ -51,7 +51,13 @@ export function OnePage(): JSX.Element {
   const localized = projects.map((project) => localizeProject(project, locale));
   const groups = [
     { title: works.commercial, items: localized.filter((p) => p.category === "commercial") },
-    { title: works.personal, items: localized.filter((p) => p.category === "personal") },
+    {
+      title: works.personal,
+      // MIBSI Cluster Bridge leads the personal projects; the rest stay newest first.
+      items: localized
+        .filter((p) => p.category === "personal")
+        .sort((a, b) => Number(b.slug === "mibsi-cluster-bridge") - Number(a.slug === "mibsi-cluster-bridge")),
+    },
   ];
   const found = place.slug ? getProjectBySlug(place.slug) : undefined;
   const openProject = found ? localizeProject(found, locale) : null;
@@ -65,9 +71,7 @@ export function OnePage(): JSX.Element {
   return (
     <div className={styles.onePage}>
       <section className={`${styles.section} ${styles.homeSection}`} id="home">
-        <HomePage>
-          <ContactPage embedded />
-        </HomePage>
+        <HomePage />
       </section>
 
       <a
@@ -116,6 +120,11 @@ export function OnePage(): JSX.Element {
             </ul>
           </div>
         ))}
+      </section>
+
+      {/* TEST: contact links close the page, with no heading or menu link of their own. */}
+      <section className={`${styles.section} ${styles.contactEnd}`} id="contact">
+        <ContactPage embedded />
       </section>
 
       <ProjectDialog onClose={closeProject} project={openProject} />

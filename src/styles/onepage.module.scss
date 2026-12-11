@@ -7,12 +7,15 @@
 }
 
 .section {
-  // Lands the section heading just below the sticky navigation bar.
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 0;
 }
 
 .section ~ .section {
   padding-top: 4rem;
+}
+
+.section.contactEnd {
+  padding-top: 1rem;
 }
 
 .sectionTitle {

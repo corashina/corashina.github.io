@@ -185,12 +185,17 @@
   }
 }
 
-// TEST: one-page layout keeps the navigation on screen while scrolling.
+// TEST: one page, no menu links: the bar holds only the language link and theme toggle.
 .navigation {
-  backdrop-filter: blur(10px);
-  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
   margin-bottom: 2.5rem;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  min-height: 2rem;
+}
+
+.navigation .controls {
+  float: none;
+  margin-left: auto;
+  order: 2;
 }

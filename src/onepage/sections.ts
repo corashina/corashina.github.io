@@ -4,6 +4,8 @@ import { getProjectBySlug } from "../data/projects";
 export const sections = [
   { id: "home", path: "/", navKey: "home" },
   { id: "work", path: "/works", navKey: "work" },
+  // Contact sits at the end of the page but has no menu link.
+  { id: "contact", path: "/contact", navKey: null },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];
@@ -18,8 +20,7 @@ export const parseOnePagePath = (pagePath: string): OnePageLocation | null => {
   const parts = pagePath.split("/").filter(Boolean);
   if (parts.length === 0) return { section: "home" };
   if (parts.length === 1 && parts[0] === "works") return { section: "work" };
-  // Contact now lives in Home; old /contact links land there.
-  if (parts.length === 1 && parts[0] === "contact") return { section: "home" };
+  if (parts.length === 1 && parts[0] === "contact") return { section: "contact" };
   if (parts.length === 2 && parts[0] === "works" && getProjectBySlug(parts[1])) {
     return { section: "work", slug: parts[1] };
   }
