@@ -28,8 +28,7 @@ const en = {
   works: {
     title: "Work",
     commercial: "commercial",
-    freelance: "freelance",
-    experiments: "experiments",
+    personal: "personal",
     productLink: "Product overview →",
     githubLink: "github →",
     playLink: "play →",
@@ -56,7 +55,7 @@ const en = {
       "Full-stack developer, six years at Xelto: React, TypeScript and .NET products for warehouse scanning, approval workflows, KSeF e-invoicing and document AI.",
     worksTitle: "Work",
     worksDescription:
-      "Commercial products, freelance work and side projects by Tomasz Zielinski, full-stack developer.",
+      "Commercial products and personal projects by Tomasz Zielinski, full-stack developer.",
     contactTitle: "Contact",
     contactDescription: "Contact Tomasz Zielinski, full-stack developer: email, CV, LinkedIn and GitHub.",
     notFoundTitle: "Page not found",
@@ -94,8 +93,7 @@ const pl: Messages = {
   works: {
     title: "Projekty",
     commercial: "komercyjne",
-    freelance: "freelance",
-    experiments: "eksperymenty",
+    personal: "własne",
     productLink: "Opis produktu →",
     githubLink: "github →",
     playLink: "zagraj →",
@@ -120,7 +118,7 @@ const pl: Messages = {
       "Programista full-stack, sześć lat w Xelto: React, TypeScript i .NET. Skanowanie magazynowe, obieg akceptacji, e-faktury w KSeF i AI do analizy dokumentów.",
     worksTitle: "Projekty",
     worksDescription:
-      "Produkty komercyjne, zlecenia freelance i projekty własne Tomasza Zielińskiego, programisty full-stack.",
+      "Produkty komercyjne i projekty własne Tomasza Zielińskiego, programisty full-stack.",
     contactTitle: "Kontakt",
     contactDescription: "Kontakt z Tomaszem Zielińskim, programistą full-stack: e-mail, CV, LinkedIn i GitHub.",
     notFoundTitle: "Nie znaleziono strony",

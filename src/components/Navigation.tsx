@@ -17,7 +17,6 @@ type NavigationProps = {
 const links = [
   { key: "home", to: "/", end: true },
   { key: "work", to: "/works", end: true },
-  { key: "contact", to: "/contact", end: true },
 ] as const;
 
 export function Navigation({ activeSection, theme, onToggleTheme }: NavigationProps): JSX.Element {

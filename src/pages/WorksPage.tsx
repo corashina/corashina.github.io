@@ -9,8 +9,7 @@ export function WorksPage(): JSX.Element {
   const { works } = useMessages();
   const localized = projects.map((project) => localizeProject(project, locale));
   const commercialProjects = localized.filter((project) => project.category === "commercial");
-  const freelanceProjects = localized.filter((project) => project.category === "freelance");
-  const experiments = localized.filter((project) => project.category === "experiments");
+  const personalProjects = localized.filter((project) => project.category === "personal");
 
   return (
     <section className={styles.workPage}>
@@ -21,15 +20,9 @@ export function WorksPage(): JSX.Element {
           <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
-      <h2>{works.freelance}</h2>
+      <h2>{works.personal}</h2>
       <div className={styles.grid}>
-        {freelanceProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
-      <h2>{works.experiments}</h2>
-      <div className={styles.grid}>
-        {experiments.map((project) => (
+        {personalProjects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
       </div>

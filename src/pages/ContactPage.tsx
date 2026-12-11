@@ -15,8 +15,8 @@ export function ContactPage({ embedded = false }: { embedded?: boolean }): JSX.E
   return (
     <>
       {!embedded && <h1>{contact.title}</h1>}
-      <section>
-        {embedded ? <h3>{contact.findMe}</h3> : <h2>{contact.findMe}</h2>}
+      <section aria-label={embedded ? contact.title : undefined} className={embedded ? styles.embedded : undefined}>
+        {!embedded && <h2>{contact.findMe}</h2>}
         <ul aria-label={contact.linksLabel} className={styles.contact}>
           <li>
             <a href="mailto:corashina@gmail.com">

@@ -1,11 +1,13 @@
 import { useEffect, useState, type JSX } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { ProjectCard } from "../components/ProjectCard";
 import { getProjectBySlug, localizeProject, projects } from "../data/projects";
 import { stripLocale } from "../i18n/locales";
 import { useLocale, useLocalizedPath, useMessages } from "../i18n/useLocale";
 import { ProjectDialog } from "../onepage/ProjectDialog";
 import { parseOnePagePath, scrollToSection } from "../onepage/sections";
 import styles from "../styles/onepage.module.scss";
+import workStyles from "../styles/work.module.scss";
 import { ContactPage } from "./ContactPage";
 import { HomePage } from "./HomePage";
 import { NotFoundPage } from "./NotFoundPage";
@@ -17,7 +19,7 @@ export function OnePage(): JSX.Element {
   const locale = useLocale();
   const localize = useLocalizedPath();
   const navigate = useNavigate();
-  const { works, contact } = useMessages();
+  const { works } = useMessages();
   const { pathname, state } = useLocation();
   const place = parseOnePagePath(stripLocale(pathname));
   const [atTop, setAtTop] = useState(true);
@@ -36,8 +38,14 @@ export function OnePage(): JSX.Element {
       setAtTop(window.scrollY < 40 && workBelowFold);
     };
     onScroll();
+    // Fonts and the hero canvas settle after mount, moving the Work heading.
+    const resizeObserver = new ResizeObserver(onScroll);
+    resizeObserver.observe(document.body);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   if (!place) return <NotFoundPage />;
@@ -45,8 +53,7 @@ export function OnePage(): JSX.Element {
   const localized = projects.map((project) => localizeProject(project, locale));
   const groups = [
     { title: works.commercial, items: localized.filter((p) => p.category === "commercial") },
-    { title: works.freelance, items: localized.filter((p) => p.category === "freelance") },
-    { title: works.experiments, items: localized.filter((p) => p.category === "experiments") },
+    { title: works.personal, items: localized.filter((p) => p.category === "personal") },
   ];
   const found = place.slug ? getProjectBySlug(place.slug) : undefined;
   const openProject = found ? localizeProject(found, locale) : null;
@@ -60,7 +67,9 @@ export function OnePage(): JSX.Element {
   return (
     <div className={styles.onePage}>
       <section className={`${styles.section} ${styles.homeSection}`} id="home">
-        <HomePage />
+        <HomePage>
+          <ContactPage embedded />
+        </HomePage>
       </section>
 
       <a
@@ -83,43 +92,19 @@ export function OnePage(): JSX.Element {
         {groups.map(({ title, items }) => (
           <div className={styles.group} key={title}>
             <h3 className={styles.groupTitle}>{title}</h3>
-            {/* TEST: a plain list; the image or video shows only in the project popup. */}
-            <ul className={styles.projectList}>
+            <div className={workStyles.grid}>
               {items.map((project) => (
-                <li key={project.slug}>
-                  <Link
-                    className={styles.projectRow}
-                    onClick={(event) => {
-                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-                      event.preventDefault();
-                      navigate(localize(`/works/${project.slug}`), {
-                        state: { openedFromList: true },
-                      });
-                    }}
-                    to={localize(`/works/${project.slug}`)}
-                  >
-                    <span className={styles.projectTitle}>{project.title}</span>
-                    <span className={styles.projectDescription}>{project.description}</span>
-                    <time className={styles.projectYear} dateTime={project.startedAt}>
-                      {project.startedLabel}
-                    </time>
-                  </Link>
-                </li>
+                <ProjectCard
+                  key={project.slug}
+                  onOpen={() =>
+                    navigate(localize(`/works/${project.slug}`), { state: { openedFromList: true } })
+                  }
+                  project={project}
+                />
               ))}
-            </ul>
+            </div>
           </div>
         ))}
-      </section>
-
-      <section
-        aria-labelledby="contact-title"
-        className={`${styles.section} ${styles.contactSection}`}
-        id="contact"
-      >
-        <h2 className={styles.sectionTitle} id="contact-title">
-          {contact.title}
-        </h2>
-        <ContactPage embedded />
       </section>
 
       <ProjectDialog onClose={closeProject} project={openProject} />

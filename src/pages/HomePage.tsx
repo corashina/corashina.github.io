@@ -1,9 +1,9 @@
-import type { JSX } from "react";
+import type { JSX, ReactNode } from "react";
 import { MorphHero } from "../components/MorphHero";
 import { useMessages } from "../i18n/useLocale";
 import styles from "../styles/home.module.scss";
 
-export function HomePage(): JSX.Element {
+export function HomePage({ children }: { children?: ReactNode }): JSX.Element {
   const { home, meta } = useMessages();
   return (
     <div className={styles.home}>
@@ -13,6 +13,7 @@ export function HomePage(): JSX.Element {
         {home.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
+        {children}
       </section>
       <MorphHero />
     </div>

@@ -22,3 +22,17 @@
   margin: calc(2 * #{$spacing}) auto 0;
   width: fit-content;
 }
+
+// TEST: the contact links under the introduction on the one-page Home.
+.embedded {
+  margin-top: 2rem;
+}
+
+.embedded .contact {
+  margin: 0;
+  padding: 0;
+}
+
+.embedded .flair {
+  margin: 1.5rem 0 0;
+}

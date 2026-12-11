@@ -15,12 +15,6 @@
   padding-top: 4rem;
 }
 
-// Tall enough that Contact can scroll to the top of the screen, so a click on
-// Contact never leaves the last project cards in view.
-.contactSection {
-  min-height: calc(100svh - 16rem);
-}
-
 .sectionTitle {
   color: $color-1;
   font-size: 2.25rem;
@@ -31,79 +25,10 @@
   margin-bottom: 2.5rem;
 }
 
-// TEST: projects as a plain list. Title, one line of description, year.
-.projectList {
-  border-top: 1px solid $color-25;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.projectList li {
-  border-bottom: 1px solid $color-25;
-}
-
-.projectRow {
-  align-items: baseline;
-  column-gap: 1.5rem;
-  display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr) auto;
-  padding: 0.85rem 0.25rem;
-}
-
-.projectTitle {
-  color: inherit !important;
-}
-
-.projectRow .projectDescription {
-  color: $color-muted-text;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.projectYear {
-  color: $color-muted-text;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.projectRow:hover .projectYear,
-.projectRow:focus-visible .projectYear {
-  color: $color-accent-text;
-}
-
-@media (max-width: ($media-sm - 1px)) {
-  .projectRow {
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 0.2rem;
-  }
-
-  .projectRow .projectDescription {
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    display: -webkit-box;
-    font-size: 0.9rem;
-    grid-column: 1 / -1;
-    grid-row: 2;
-    white-space: normal;
-  }
-
-  .projectYear {
-    grid-column: 2;
-    grid-row: 1;
-  }
-}
-
-.groupTitle {
-  color: $color-muted-text;
-  font-size: 1.5rem;
-  font-weight: normal;
-}
-
 // A quiet cue at the bottom of the first screen that there is more below.
 .scrollCue {
-  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
   border: 1px solid $color-25;
   border-radius: 999px;
   bottom: 1.25rem;
