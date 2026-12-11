@@ -17,7 +17,6 @@ export type Project = {
   category: ProjectCategory;
   media: ProjectMedia;
   sourceUrl: string;
-  sourceLabel: string;
   /** Playable build, when there is one. */
   demoUrl?: string;
 };
@@ -26,12 +25,12 @@ const projectData = [
   ["webgl-minecraft", "WebGL-Minecraft", "Primitive Minecraft clone made with three.js", ["javascript", "three.js", "webgl"], "2018", "/portfolio/webgl-minecraft.mp4", "https://github.com/corashina/webgl-minecraft"],
   ["endless-city", "Endless-City", "Infinite WebGL scene heavily inspired by littleworkshop.fr", ["javascript", "three.js", "webgl", "gltf"], "2018", "/portfolio/endless-city.mp4", "https://github.com/corashina/endless-city"],
   ["flappy-pixie", "Flappy-Pixie", "Flappy Bird clone made in one week for an interview challenge", ["javascript", "three.js", "webgl"], "2018", "/portfolio/flappy-pixie.mp4", "https://github.com/corashina/flappy-pixie"],
-  ["xelcode", "Xelcode", "Scanner-driven warehouse and manufacturing workflows integrated with Oracle JD Edwards E1.", ["react", "javascript", "java", "kotlin", "android", "oracle jd edwards"], "2020–2026", "/portfolio/xelcode.mp4", "https://xelcode.com/product/", "Product overview →"],
-  ["icr", "Doc AI", "Document-AI interfaces for PDF handling, prompt configuration, analysis, and structured results.", ["c#", ".net", "azure functions", "azure sql", "gemini", "react", "typescript"], "2025–2026", "/portfolio/doc_ai.mp4", "https://xelto.ai/en/live-demo", "Product overview →"],
-  ["workflow", "Workflow", "Approval and operational workflow modules for business-process handling.", ["react", "typescript", "rest api"], "2024–2026", "/portfolio/workflow.mp4", "https://xelto.ai/en/live-demo", "Product overview →"],
-  ["holiday", "Holiday", "Employee leave administration workflows.", ["react", "typescript"], "2024–2026", "/portfolio/holiday.mp4", "https://xelto.ai/en/live-demo", "Product overview →"],
-  ["einvoicing", "eInvoicing", "E-invoicing interfaces for integration rules, document and log views, and PDF/XML workflows.", ["react", "typescript", "xslt", "xml", "ksef"], "2024–2026", "/portfolio/eInvoicing.mp4", "https://xelto.ai/en/live-demo", "Product overview →"],
-  ["xelapps", "XELapps", "Client and application setup modules for the Xelto platform.", ["react", "typescript", "react native", "expo", "flutter", "jwt"], "2024–2026", "/portfolio/xelapps.mp4", "https://xelto.ai/en/live-demo", "Product overview →"],
+  ["xelcode", "Xelcode", "Scanner-driven warehouse and manufacturing workflows integrated with Oracle JD Edwards E1.", ["react", "javascript", "java", "kotlin", "android", "oracle jd edwards"], "2020–2026", "/portfolio/xelcode.mp4", "https://xelcode.com/product/"],
+  ["icr", "Doc AI", "Document-AI interfaces for PDF handling, prompt configuration, analysis, and structured results.", ["c#", ".net", "azure functions", "azure sql", "gemini", "react", "typescript"], "2025–2026", "/portfolio/doc_ai.mp4", "https://xelto.ai/en/live-demo"],
+  ["workflow", "Workflow", "Approval and operational workflow modules for business-process handling.", ["react", "typescript", "rest api"], "2024–2026", "/portfolio/workflow.mp4", "https://xelto.ai/en/live-demo"],
+  ["holiday", "Holiday", "Employee leave administration workflows.", ["react", "typescript"], "2024–2026", "/portfolio/holiday.mp4", "https://xelto.ai/en/live-demo"],
+  ["einvoicing", "eInvoicing", "E-invoicing interfaces for integration rules, document and log views, and PDF/XML workflows.", ["react", "typescript", "xslt", "xml", "ksef"], "2024–2026", "/portfolio/eInvoicing.mp4", "https://xelto.ai/en/live-demo"],
+  ["xelapps", "XELapps", "Client and application setup modules for the Xelto platform.", ["react", "typescript", "react native", "expo", "flutter", "jwt"], "2024–2026", "/portfolio/xelapps.mp4", "https://xelto.ai/en/live-demo"],
   ["dont-sleep-with-the-fishes", "Don't Sleep With The Fishes", "Desktop-browser survival game about scavenging a sinking ship and managing a lifeboat while waiting for rescue.", ["typescript", "three.js", "webgl", "glsl"], "2026", "/portfolio/dont-sleep-with-the-fishes.mp4", "https://github.com/corashina/dont-sleep-with-the-fishes"],
   ["cosmic-sugar", "Cosmic Sugar", "Interactive Three.js particle simulation with sculptable push and pull forces.", ["typescript", "three.js", "webgl", "glsl"], "2026", "/portfolio/cosmic-sugar.mp4", "https://github.com/corashina/cosmic-sugar"],
   ["mibsi-cluster-bridge", "MIBSI Cluster Bridge", "Experimental tooling for Android Auto and CarPlay integration with Audi’s Virtual Cockpit, covering navigation bridging, installation packaging, and verification.", ["java", "python", "qnx", "android auto", "carplay"], "2026", "/portfolio/mibsi-cluster-bridge.mp4", "https://github.com/corashina/mibsi-cluster-bridge"],
@@ -120,7 +119,7 @@ const projectCategories: Record<string, ProjectCategory> = {
 };
 
 export const projects: readonly Project[] = projectData.map(
-  ([slug, title, description, tools, date, src, sourceUrl, sourceLabel = "github →"]): Project => ({
+  ([slug, title, description, tools, date, src, sourceUrl]): Project => ({
     slug,
     title,
     description,
@@ -139,7 +138,6 @@ export const projects: readonly Project[] = projectData.map(
           alt: projectMediaAlt[slug],
         },
     sourceUrl,
-    sourceLabel,
     category: projectCategories[slug],
     demoUrl: projectDemos[slug],
     ...projectStartDates[slug],
@@ -200,10 +198,6 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
   },
 };
 
-const polishSourceLabels: Record<string, string> = {
-  "Product overview →": "Opis produktu →",
-};
-
 /** Returns the project with its text in the given language. */
 export const localizeProject = (project: Project, locale: Locale): Project => {
   if (locale === "en") return project;
@@ -213,7 +207,6 @@ export const localizeProject = (project: Project, locale: Locale): Project => {
     ...project,
     description: text.description,
     media: { ...project.media, alt: text.alt },
-    sourceLabel: polishSourceLabels[project.sourceLabel] ?? project.sourceLabel,
   };
 };
 

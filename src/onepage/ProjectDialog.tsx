@@ -1,6 +1,10 @@
 import { useEffect, useRef, type JSX } from "react";
+import type { IconType } from "react-icons";
+import { FaGithub } from "react-icons/fa";
+import { FaArrowUpRightFromSquare, FaPlay, FaXmark } from "react-icons/fa6";
 import { ProjectMedia } from "../components/ProjectMedia";
 import type { Project } from "../data/projects";
+import type { Messages } from "../i18n/messages";
 import { useMessages } from "../i18n/useLocale";
 import styles from "../styles/onepage.module.scss";
 import workStyles from "../styles/work.module.scss";
@@ -18,6 +22,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
   const projectRef = useRef(project);
   projectRef.current = project;
   const { works } = useMessages();
+  const links = project ? projectLinks(project, works) : [];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -41,30 +46,55 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
     >
       {project && (
         <article className={styles.dialogBody}>
-          <button aria-label="Close" className={styles.dialogClose} onClick={onClose} type="button">
-            ×
-          </button>
-          <ProjectMedia interactive loadingMode="eager" media={project.media} />
-          <div>
-            <h3 className={styles.dialogTitle} id="project-dialog-title">
-              {project.title}
-            </h3>
-            <p className={workStyles.detailYear}>
-              <time dateTime={project.startedAt}>{project.startedLabel}</time>
-            </p>
-            <p>{project.description}</p>
+          <header className={styles.dialogHeader}>
+            <div className={styles.dialogHeading}>
+              <h3 className={styles.dialogTitle} id="project-dialog-title">
+                {project.title}
+              </h3>
+              <p className={styles.dialogYear}>
+                <time dateTime={project.startedAt}>{project.startedLabel}</time>
+              </p>
+            </div>
+            <button aria-label={works.closeLabel} className={styles.dialogClose} onClick={onClose} type="button">
+              <FaXmark aria-hidden="true" />
+            </button>
+          </header>
+          <div className={styles.dialogMedia}>
+            <ProjectMedia interactive loadingMode="eager" media={project.media} />
+          </div>
+          <div className={styles.dialogText}>
+            <p className={styles.dialogDescription}>{project.description}</p>
             <ul className={workStyles.tools}>
               {project.tools.map((tool) => (
                 <li key={tool}>{tool}</li>
               ))}
             </ul>
-            <p className={workStyles.links}>
-              <a href={project.sourceUrl}>{project.sourceLabel}</a>
-              {project.demoUrl && <a href={project.demoUrl}>{works.playLink}</a>}
-            </p>
+            <ul className={styles.dialogLinks}>
+              {links.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a aria-label={label} href={href} title={label}>
+                    <Icon aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </article>
       )}
     </dialog>
   );
+}
+
+type ProjectLink = { href: string; label: string; Icon: IconType };
+
+/** The source link (GitHub or the product's page) and the playable build, as icons. */
+function projectLinks(project: Project, works: Messages["works"]): ProjectLink[] {
+  const onGithub = new URL(project.sourceUrl).hostname === "github.com";
+  const links: ProjectLink[] = [
+    onGithub
+      ? { href: project.sourceUrl, label: "GitHub", Icon: FaGithub }
+      : { href: project.sourceUrl, label: works.productLabel, Icon: FaArrowUpRightFromSquare },
+  ];
+  if (project.demoUrl) links.push({ href: project.demoUrl, label: works.playLabel, Icon: FaPlay });
+  return links;
 }

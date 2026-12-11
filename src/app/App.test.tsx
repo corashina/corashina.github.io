@@ -20,6 +20,29 @@ describe("App routes", () => {
     expect(within(dialog).getByRole("heading", { level: 3, name: "Holiday", hidden: true })).toBeInTheDocument();
   });
 
+  it("shows a project's links as labelled icons", async () => {
+    render(<MemoryRouter initialEntries={["/works/dont-sleep-with-the-fishes"]}><App /></MemoryRouter>);
+    const dialog = await screen.findByRole("dialog", { hidden: true });
+    expect(within(dialog).getByRole("link", { name: "GitHub", hidden: true })).toHaveAttribute(
+      "href",
+      "https://github.com/corashina/dont-sleep-with-the-fishes",
+    );
+    expect(within(dialog).getByRole("link", { name: "Play", hidden: true })).toHaveAttribute(
+      "href",
+      "https://dontsleepwiththefishes.pages.dev/",
+    );
+    expect(within(dialog).getByRole("button", { name: "Close", hidden: true })).toBeInTheDocument();
+  });
+
+  it("links a commercial project to its product overview", async () => {
+    render(<MemoryRouter initialEntries={["/works/holiday"]}><App /></MemoryRouter>);
+    const dialog = await screen.findByRole("dialog", { hidden: true });
+    expect(within(dialog).getByRole("link", { name: "Product overview", hidden: true })).toHaveAttribute(
+      "href",
+      "https://xelto.ai/en/live-demo",
+    );
+  });
+
   it.each(["/missing", "/works/missing-project"])("renders 404 with one main landmark at %s", async (path) => {
     render(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
     expect(await screen.findByRole("heading", { level: 1, name: "404" })).toBeInTheDocument();
