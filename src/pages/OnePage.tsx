@@ -6,13 +6,12 @@ import { useLocale, useLocalizedPath, useMessages } from "../i18n/useLocale";
 import { ProjectDialog } from "../onepage/ProjectDialog";
 import { parseOnePagePath, scrollToSection } from "../onepage/sections";
 import styles from "../styles/onepage.module.scss";
-import { ContactPage } from "./ContactPage";
 import { HomePage } from "./HomePage";
 import { NotFoundPage } from "./NotFoundPage";
 
 type OpenedFromList = { openedFromList?: boolean } | null;
 
-/** TEST: Home, Work and Contact stacked on one scrolling page. */
+/** TEST: Home and Work stacked on one scrolling page; contact links sit in the top bar. */
 export function OnePage(): JSX.Element {
   const locale = useLocale();
   const localize = useLocalizedPath();
@@ -22,7 +21,7 @@ export function OnePage(): JSX.Element {
   const place = parseOnePagePath(stripLocale(pathname));
   const [atTop, setAtTop] = useState(true);
 
-  // /works, /contact and /works/<project> land on their section.
+  // /works and /works/<project> land on the Work section.
   useEffect(() => {
     if (place && place.section !== "home") scrollToSection(place.section, "instant");
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -124,11 +123,6 @@ export function OnePage(): JSX.Element {
             </ul>
           </div>
         ))}
-      </section>
-
-      {/* TEST: contact links close the page, with no heading or menu link of their own. */}
-      <section className={`${styles.section} ${styles.contactEnd}`} id="contact">
-        <ContactPage embedded />
       </section>
 
       <ProjectDialog onClose={closeProject} project={openProject} />

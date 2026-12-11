@@ -4,6 +4,7 @@ import type { SectionId } from "../onepage/sections";
 import { useLocalizedPath, useMessages } from "../i18n/useLocale";
 import type { Theme } from "../theme/theme";
 import styles from "../styles/layout.module.scss";
+import { ContactLinks } from "./ContactLinks";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeControl } from "./ThemeControl";
 
@@ -20,11 +21,12 @@ export function Navigation({ activeSection, theme, onToggleTheme }: NavigationPr
   const location = useLocation();
   const messages = useMessages();
   const localize = useLocalizedPath();
-  // TEST: one page, so no menu links; only other pages (404) keep a way back Home.
+  // TEST: one page, so no menu links, only the contact icons; other pages (404) keep a way back Home.
   const onePage = activeSection !== null;
 
   return (
     <nav aria-label={messages.nav.label} className={styles.navigation}>
+      {onePage && <ContactLinks />}
       <div className={styles.controls}>
         <LanguageSwitch />
         <ThemeControl onToggle={onToggleTheme} theme={theme} />

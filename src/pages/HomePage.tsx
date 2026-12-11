@@ -8,7 +8,6 @@ export function HomePage({ children }: { children?: ReactNode }): JSX.Element {
     <div className={styles.home}>
       <section className={styles.introduction} aria-labelledby="home-title">
         <h1 id="home-title">{meta.name}</h1>
-        <h2>{home.role}</h2>
         {home.intro.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}

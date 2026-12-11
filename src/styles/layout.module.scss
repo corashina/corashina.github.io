@@ -199,3 +199,32 @@
   margin-left: auto;
   order: 2;
 }
+
+// TEST: contact links as icons on the left of the bar, the language link and theme toggle on the right.
+.navigation ul.contactLinks {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0 0 0 -0.6rem;
+  padding: 0;
+}
+
+.navigation .contactLinks li {
+  display: block;
+  margin: 0;
+}
+
+// 44px targets around 22px icons.
+.navigation .contactLinks a {
+  align-items: center;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  width: 44px;
+}
+
+.contactLinks svg {
+  height: 22px;
+  width: 22px;
+}

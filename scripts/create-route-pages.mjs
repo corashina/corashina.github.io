@@ -34,7 +34,7 @@ const localizedPath = (englishPath, locale) =>
  *   distDirectory: string,
  *   projects: readonly { slug: string }[],
  *   localizeProject: (project: any, locale: Locale) => any,
- *   messagesFor: (locale: Locale) => { meta: { shareImageAlt: string, noscript: string, jobTitle: string } },
+ *   messagesFor: (locale: Locale) => { meta: { shareImageAlt: string, noscript: string } },
  *   pageMeta: {
  *     siteUrl: string,
  *     siteName: string,
@@ -80,9 +80,7 @@ export async function createRoutePages({
   });
 
   for (const page of pages) {
-    const pagePerson = page.person
-      ? { ...person, jobTitle: messagesFor(page.locale).meta.jobTitle }
-      : undefined;
+    const pagePerson = page.person ? person : undefined;
     const html = renderPage(shell, page, pageMeta, messagesFor(page.locale), pagePerson);
     await mkdir(join(distDirectory, page.path), { recursive: true });
     await writeFile(join(distDirectory, page.path, "index.html"), html);
