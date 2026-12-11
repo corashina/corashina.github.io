@@ -7,14 +7,21 @@ import { ProjectMedia } from "./ProjectMedia";
 
 type ProjectCardProps = {
   project: Project;
+  /** One-page test: open the project over the page instead of going to its own page. */
+  onOpen?: () => void;
 };
 
-export function ProjectCard({ project }: ProjectCardProps): JSX.Element {
+export function ProjectCard({ project, onOpen }: ProjectCardProps): JSX.Element {
   const localize = useLocalizedPath();
   return (
     <Link
       aria-label={project.title}
       className={styles.card}
+      onClick={(event) => {
+        if (!onOpen || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        onOpen();
+      }}
       to={localize(`/works/${project.slug}`)}
     >
       <ProjectMedia interactive loadingMode="viewport" media={project.media} />

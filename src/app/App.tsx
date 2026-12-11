@@ -2,17 +2,11 @@ import { lazy, Suspense, type JSX } from "react";
 import { Route, Routes } from "react-router-dom";
 import { AppShell, InitialRouteContent } from "../components/AppShell";
 
-const HomePage = lazy(() =>
-  import("../pages/HomePage").then(({ HomePage }) => ({ default: HomePage })),
-);
-const WorksPage = lazy(() =>
-  import("../pages/WorksPage").then(({ WorksPage }) => ({ default: WorksPage })),
-);
 const ProjectPage = lazy(() =>
   import("../pages/ProjectPage").then(({ ProjectPage }) => ({ default: ProjectPage })),
 );
-const ContactPage = lazy(() =>
-  import("../pages/ContactPage").then(({ ContactPage }) => ({ default: ContactPage })),
+const OnePage = lazy(() =>
+  import("../pages/OnePage").then(({ OnePage }) => ({ default: OnePage })),
 );
 const NotFoundPage = lazy(() =>
   import("../pages/NotFoundPage").then(({ NotFoundPage }) => ({ default: NotFoundPage })),
@@ -28,10 +22,11 @@ const withRouteFallback = (page: JSX.Element): JSX.Element => (
 // language from the URL, so they do not need to know which mount they are under.
 const pageRoutes = (
   <>
-    <Route index element={withRouteFallback(<HomePage />)} />
-    <Route path="works" element={withRouteFallback(<WorksPage />)} />
+    {/* TEST: one-page layout. /works and /contact open the same page scrolled to their section. */}
+    <Route index element={withRouteFallback(<OnePage />)} />
+    <Route path="works" element={withRouteFallback(<OnePage />)} />
     <Route path="works/:slug" element={withRouteFallback(<ProjectPage />)} />
-    <Route path="contact" element={withRouteFallback(<ContactPage />)} />
+    <Route path="contact" element={withRouteFallback(<OnePage />)} />
     <Route path="*" element={withRouteFallback(<NotFoundPage />)} />
   </>
 );

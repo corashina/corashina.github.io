@@ -184,3 +184,12 @@
     text-underline-offset: 8px;
   }
 }
+
+// TEST: one-page layout keeps the navigation on screen while scrolling.
+.navigation {
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}

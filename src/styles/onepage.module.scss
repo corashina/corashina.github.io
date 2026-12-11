@@ -1,0 +1,96 @@
+@use "themes" as *;
+
+// TEST: one-page layout.
+
+.onePage {
+  display: grid;
+}
+
+.section {
+  // Room for the sticky navigation bar when a link scrolls here.
+  scroll-margin-top: 2rem;
+}
+
+.section + .section {
+  padding-top: 7rem;
+}
+
+.homeSection {
+  min-height: calc(100svh - 12rem);
+  display: grid;
+  align-items: center;
+}
+
+.sectionTitle {
+  color: $color-1;
+  font-size: 2.25rem;
+  margin-top: 0;
+}
+
+.group {
+  margin-bottom: 2.5rem;
+}
+
+.groupTitle {
+  color: $color-muted-text;
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+.dialog {
+  background: $color-bg;
+  border: 1px solid $color-25;
+  color: $color-1;
+  max-height: calc(100svh - 4rem);
+  max-width: min(860px, calc(100vw - 2rem));
+  padding: 0;
+  width: 100%;
+}
+
+.dialog::backdrop {
+  backdrop-filter: blur(4px);
+  background: rgb(0 0 0 / 60%);
+}
+
+.dialogBody {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.dialogBody p {
+  text-align: left;
+}
+
+.dialogTitle {
+  font-size: 1.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.dialogClose {
+  background: $color-bg;
+  border: 1px solid $color-25;
+  color: $color-1;
+  cursor: pointer;
+  font-size: 1.5rem;
+  height: 44px;
+  line-height: 1;
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem;
+  width: 44px;
+  z-index: 1;
+}
+
+@media (min-width: $media-sm) {
+  .dialogBody {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+// Inside the dialog the reader already chose the project: show it in colour.
+.dialog img,
+.dialog video {
+  filter: none;
+}

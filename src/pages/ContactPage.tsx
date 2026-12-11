@@ -9,14 +9,14 @@ import {
 import styles from "../styles/contact.module.scss";
 import { useMessages } from "../i18n/useLocale";
 
-export function ContactPage(): JSX.Element {
+export function ContactPage({ embedded = false }: { embedded?: boolean }): JSX.Element {
   const { contact } = useMessages();
   const [flairFailed, setFlairFailed] = useState(false);
   return (
     <>
-      <h1>{contact.title}</h1>
+      {!embedded && <h1>{contact.title}</h1>}
       <section>
-        <h2>{contact.findMe}</h2>
+        {embedded ? <h3>{contact.findMe}</h3> : <h2>{contact.findMe}</h2>}
         <ul aria-label={contact.linksLabel} className={styles.contact}>
           <li>
             <a href="mailto:corashina@gmail.com">
