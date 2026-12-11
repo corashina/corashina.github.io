@@ -223,3 +223,8 @@
 .homeSection {
   min-width: 0;
 }
+
+// TEST: the page footer's line closes the list, so the last row needs no line of its own.
+.group:last-child .projectList li:last-child .projectRow {
+  border-bottom: 0;
+}
