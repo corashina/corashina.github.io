@@ -23,18 +23,44 @@
   width: fit-content;
 }
 
-// TEST: the contact links under the introduction on the one-page Home.
-.embedded {
-  margin-top: 2rem;
+// TEST: the closing block of the one page (contact option A).
+.closing {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 2rem;
+  text-align: center;
 }
 
-// Centred as one block, so the icons still line up with each other.
-.embedded .contact {
-  margin: 0 auto;
+.email {
+  font-size: clamp(1.4rem, 4.5vw, 2.1rem);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.iconLinks {
+  display: flex;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
   padding: 0;
-  width: fit-content;
 }
 
-.embedded .flair {
-  margin: 1.5rem auto 0;
+// 48px targets around 28px icons.
+.iconLinks a {
+  align-items: center;
+  display: flex;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.iconLinks svg {
+  height: 28px;
+  width: 28px;
+}
+
+.closing .flair {
+  margin: 0.5rem 0 0;
 }

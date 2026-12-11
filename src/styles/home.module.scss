@@ -40,10 +40,25 @@
   text-align: left;
 }
 
-// TEST: with no animation on the right, the introduction sits in a centred
-// reading column instead of hugging the left edge.
+// TEST: intro option A. The name is the one large element, left-aligned with Work.
 .introduction {
-  justify-self: center;
-  max-width: 68ch;
-  padding: 2rem 0 1rem;
+  justify-self: start;
+  padding: 3.5rem 0 1rem;
+}
+
+.introduction h1 {
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin: 0 0 0.6rem;
+}
+
+.introduction h2 {
+  color: $color-muted-text;
+  font-size: 1.35rem;
+  margin: 0 0 2.25rem;
+}
+
+.introduction p {
+  max-width: 62ch;
 }

@@ -40,7 +40,7 @@ const en = {
     cv: "cv",
     /** The CV file in this language. */
     cvHref: "/tomasz_zielinski.pdf",
-    flairAlt: "Profile for corashina on Stack Exchange",
+    flairAlt: "Stack Overflow profile for corashina",
   },
   notFound: {
     title: "404",
@@ -104,7 +104,7 @@ const pl: Messages = {
     linksLabel: "Linki kontaktowe",
     cv: "cv",
     cvHref: "/tomasz_zielinski_pl.pdf",
-    flairAlt: "Profil corashina w serwisie Stack Exchange",
+    flairAlt: "Profil corashina w serwisie Stack Overflow",
   },
   notFound: {
     title: "404",
