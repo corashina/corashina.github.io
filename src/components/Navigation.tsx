@@ -16,8 +16,8 @@ type NavigationProps = {
 };
 
 /**
- * The top bar: contact icons on the left; the language switch and theme toggle on
- * the right. The 404 page also gets a link back to the one page.
+ * The top bar: contact icons on the left; the theme toggle and then the language
+ * switch on the right. The 404 page also gets a link back to the one page.
  */
 export function Navigation({ activeSection, theme, onToggleTheme }: NavigationProps): JSX.Element {
   const messages = useMessages();
@@ -31,8 +31,8 @@ export function Navigation({ activeSection, theme, onToggleTheme }: NavigationPr
       )}
       <ContactLinks />
       <div className={styles.controls}>
-        <LanguageSwitch />
         <ThemeControl onToggle={onToggleTheme} theme={theme} />
+        <LanguageSwitch />
       </div>
     </nav>
   );
