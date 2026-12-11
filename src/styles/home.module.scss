@@ -39,3 +39,11 @@
   max-width: 68ch;
   text-align: left;
 }
+
+// TEST: with no animation on the right, the introduction sits in a centred
+// reading column instead of hugging the left edge.
+.introduction {
+  justify-self: center;
+  max-width: 68ch;
+  padding: 2rem 0 1rem;
+}

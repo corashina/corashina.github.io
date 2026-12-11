@@ -21,7 +21,7 @@ import {
 } from "react-router-dom";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import type { CSSTransitionClassNames } from "react-transition-group/CSSTransition";
-import { getPageMeta } from "../data/pageMeta";
+import { getPageMeta, TAB_TITLE } from "../data/pageMeta";
 import { localizeProject, projects } from "../data/projects";
 import { localeFromPath, localizePath, stripLocale } from "../i18n/locales";
 import { parseOnePagePath, sectionPath } from "../onepage/sections";
@@ -168,7 +168,7 @@ export function AppShell(): JSX.Element {
     );
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = meta.description;
-    document.title = meta.title;
+    document.title = TAB_TITLE;
   }, [location.pathname, locale]);
 
   const direction = resolveTransitionDirection(

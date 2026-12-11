@@ -28,11 +28,13 @@
   margin-top: 2rem;
 }
 
+// Centred as one block, so the icons still line up with each other.
 .embedded .contact {
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
+  width: fit-content;
 }
 
 .embedded .flair {
-  margin: 1.5rem 0 0;
+  margin: 1.5rem auto 0;
 }

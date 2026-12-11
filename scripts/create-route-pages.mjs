@@ -141,7 +141,8 @@ function renderPage(shell, page, site, messages, person) {
   const otherLocale = page.locale === "en" ? "pl" : "en";
 
   document.documentElement.setAttribute("lang", page.locale);
-  document.title = page.title;
+  // TEST: the tab shows only the name; link previews (og:title) keep the page title.
+  document.title = "Tomasz Zieliński";
   setMeta(document, "name", "description", page.description);
   setLink(document, "canonical", canonicalUrl(site.siteUrl, page.path));
   setLink(document, "alternate", canonicalUrl(site.siteUrl, page.englishPath), "en");

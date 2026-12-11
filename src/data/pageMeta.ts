@@ -22,6 +22,9 @@ export type PageMeta = {
   description: string;
 };
 
+/** TEST: the browser tab shows only the name, on every page and in both languages. */
+export const TAB_TITLE = "Tomasz Zieliński";
+
 /** The site name as written in the given language (Polish spells it Zieliński). */
 export const siteNameFor = (locale: Locale): string => messagesFor(locale).meta.name;
 
