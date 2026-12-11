@@ -4,7 +4,7 @@ export type ProjectMedia =
   | { kind: "image"; src: string; alt: string }
   | { kind: "video"; src: string; posterSrc: string; alt: string };
 
-export type ProjectCategory = "commercial" | "freelance" | "experiments";
+export type ProjectCategory = "commercial" | "personal";
 
 export type Project = {
   slug: string;
@@ -26,7 +26,6 @@ const projectData = [
   ["webgl-minecraft", "WebGL-Minecraft", "Primitive Minecraft clone made with three.js", ["javascript", "three.js", "webgl"], "2018", "/portfolio/webgl-minecraft.mp4", "https://github.com/corashina/webgl-minecraft"],
   ["endless-city", "Endless-City", "Infinite WebGL scene heavily inspired by littleworkshop.fr", ["javascript", "three.js", "webgl", "gltf"], "2018", "/portfolio/endless-city.mp4", "https://github.com/corashina/endless-city"],
   ["flappy-pixie", "Flappy-Pixie", "Flappy Bird clone made in one week for an interview challenge", ["javascript", "three.js", "webgl"], "2018", "/portfolio/flappy-pixie.mp4", "https://github.com/corashina/flappy-pixie"],
-  ["fitmed", "Fitmed", "Prototype system for dietitians", ["javascript", "react", "redux", "node", "express", "mongodb"], "2018", "/portfolio/fitmed.webp", "https://github.com/corashina/fitmed"],
   ["xelcode", "Xelcode", "Scanner-driven warehouse and manufacturing workflows integrated with Oracle JD Edwards E1.", ["react", "javascript", "java", "kotlin", "android", "oracle jd edwards"], "2020–2026", "/portfolio/xelcode.mp4", "https://xelcode.com/product/", "Product overview →"],
   ["icr", "Doc AI", "Document-AI interfaces for PDF handling, prompt configuration, analysis, and structured results.", ["c#", ".net", "azure functions", "azure sql", "gemini", "react", "typescript"], "2025–2026", "/portfolio/doc_ai.mp4", "https://xelto.ai/en/live-demo", "Product overview →"],
   ["workflow", "Workflow", "Approval and operational workflow modules for business-process handling.", ["react", "typescript", "rest api"], "2024–2026", "/portfolio/workflow.mp4", "https://xelto.ai/en/live-demo", "Product overview →"],
@@ -42,7 +41,6 @@ const projectMediaAlt: Record<string, string> = {
   "webgl-minecraft": "WebGL Minecraft scene",
   "endless-city": "Infinite procedural WebGL city scene",
   "flappy-pixie": "Flappy Pixie game",
-  fitmed: "Fitmed interface",
   xelcode: "Xelcode scanner workflow interface",
   icr: "Doc AI document analysis interface",
   workflow: "Workflow approval interface",
@@ -58,7 +56,6 @@ const projectStartDates: Record<string, { startedAt: string; startedLabel: strin
   "webgl-minecraft": { startedAt: "2018-04", startedLabel: "2018" },
   "endless-city": { startedAt: "2018-09", startedLabel: "2018" },
   "flappy-pixie": { startedAt: "2018-10", startedLabel: "2018" },
-  fitmed: { startedAt: "2018-09", startedLabel: "2018" },
   xelcode: { startedAt: "2020", startedLabel: "2020–2026" },
   icr: { startedAt: "2025", startedLabel: "2025–2026" },
   workflow: { startedAt: "2024", startedLabel: "2024–2026" },
@@ -114,13 +111,12 @@ const projectCategories: Record<string, ProjectCategory> = {
   holiday: "commercial",
   einvoicing: "commercial",
   xelcode: "commercial",
-  fitmed: "freelance",
-  "mibsi-cluster-bridge": "freelance",
-  "flappy-pixie": "experiments",
-  "endless-city": "experiments",
-  "webgl-minecraft": "experiments",
-  "cosmic-sugar": "experiments",
-  "dont-sleep-with-the-fishes": "experiments",
+  "mibsi-cluster-bridge": "personal",
+  "flappy-pixie": "personal",
+  "endless-city": "personal",
+  "webgl-minecraft": "personal",
+  "cosmic-sugar": "personal",
+  "dont-sleep-with-the-fishes": "personal",
 };
 
 export const projects: readonly Project[] = projectData.map(
@@ -165,10 +161,6 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
   "flappy-pixie": {
     description: "Klon Flappy Bird zrobiony w ciągu tygodnia jako zadanie rekrutacyjne",
     alt: "Gra Flappy Pixie",
-  },
-  fitmed: {
-    description: "Prototyp systemu dla dietetyków",
-    alt: "Interfejs Fitmed",
   },
   xelcode: {
     description: "Procesy magazynowe i produkcyjne obsługiwane skanerami, zintegrowane z Oracle JD Edwards E1.",

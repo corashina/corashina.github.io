@@ -191,3 +191,78 @@
     text-underline-offset: 8px;
   }
 }
+
+// The bar: name on the left, controls on the right, no menu links.
+.navigation {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  min-height: 2rem;
+}
+
+.navigation .controls {
+  float: none;
+  margin-left: auto;
+  order: 2;
+}
+
+// The name on the left of the bar; contact icons, language link and theme toggle on the right.
+.navigation a.brand {
+  color: inherit;
+  padding: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navigation ul.contactLinks {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  margin: 0 0.5rem 0 0;
+  padding: 0;
+}
+
+.navigation .contactLinks li {
+  display: block;
+  margin: 0;
+}
+
+// 44px targets around 20px icons.
+.navigation .contactLinks a {
+  align-items: center;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  padding: 0;
+  width: 44px;
+}
+
+.contactLinks svg {
+  height: 20px;
+  width: 20px;
+}
+
+// Phones: the name gets its own row above the icons and controls.
+@media (max-width: 559px) {
+  .navigation {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+
+  .navigation .brand {
+    flex-basis: 100%;
+  }
+
+  .navigation .controls {
+    justify-content: space-between;
+    margin-left: -0.75rem;
+    width: calc(100% + 0.75rem);
+  }
+
+  .navigation ul.contactLinks {
+    margin-right: auto;
+  }
+}

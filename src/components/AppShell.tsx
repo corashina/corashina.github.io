@@ -15,15 +15,18 @@ import {
 } from "react";
 import {
   useLocation,
+  useNavigate,
   useNavigationType,
   useOutlet,
   type NavigationType,
 } from "react-router-dom";
 import { CSSTransition, TransitionGroup } from "react-transition-group";
 import type { CSSTransitionClassNames } from "react-transition-group/CSSTransition";
-import { getPageMeta } from "../data/pageMeta";
+import { getPageMeta, TAB_TITLE } from "../data/pageMeta";
 import { localizeProject, projects } from "../data/projects";
 import { useLocale } from "../i18n/useLocale";
+import { parseOnePagePath, sectionPath } from "../onepage/sections";
+import { useActiveSection } from "../onepage/useActiveSection";
 import styles from "../styles/layout.module.scss";
 import {
   applyTheme,
@@ -130,7 +133,12 @@ export function AppShell(): JSX.Element {
   const navigationType = useNavigationType();
   const outlet = useOutlet();
   const locale = useLocale();
-  const routeKey = location.key;
+  // The one page stays mounted (no slide) while its address follows the section in view.
+  const onePage = parseOnePagePath(location.pathname);
+  const isOnePage = onePage !== null;
+  const routeKey = isOnePage ? "one-page" : location.key;
+  const activeSection = useActiveSection(isOnePage);
+  const navigate = useNavigate();
   const nodeRef = useMemo(() => createRef<HTMLElement>(), [routeKey]);
   const transitionHistoryRef = useRef<TransitionHistory | null>(null);
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
@@ -163,6 +171,12 @@ export function AppShell(): JSX.Element {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  // Keep the address bar on the section in view, so Back and shared links keep the place.
+  useEffect(() => {
+    if (!onePage || onePage.slug || !activeSection || activeSection === onePage.section) return;
+    void navigate(sectionPath(activeSection) + location.search, { replace: true });
+  }, [activeSection]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     const meta = getPageMeta(
       location.pathname,
@@ -171,7 +185,8 @@ export function AppShell(): JSX.Element {
     );
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = meta.description;
-    document.title = meta.title;
+    // The tab shows only the name; link previews (og:title) keep each page's own title.
+    document.title = TAB_TITLE;
   }, [location.pathname, locale]);
 
   const direction = resolveTransitionDirection(
@@ -211,8 +226,14 @@ export function AppShell(): JSX.Element {
 
   return (
     <div className={styles.layout}>
-      <BackgroundCanvas lively={location.pathname === "/"} ready={initialRouteReady} theme={theme} />
+      <BackgroundCanvas
+        // Lively behind the introduction only; calm again behind the projects.
+        lively={isOnePage ? (activeSection ?? onePage.section) === "home" : false}
+        ready={initialRouteReady}
+        theme={theme}
+      />
       <Navigation
+        activeSection={isOnePage ? (activeSection ?? onePage.section) : null}
         onToggleTheme={() =>
           setTheme((current) => {
             const next = nextTheme(current);

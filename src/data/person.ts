@@ -5,7 +5,6 @@ export const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Tomasz Zielinski",
-  jobTitle: "Full-stack developer",
   url: "https://corashina.github.io/",
   email: "mailto:corashina@gmail.com",
   sameAs: [

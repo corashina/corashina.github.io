@@ -63,10 +63,14 @@ a svg {
   fill: currentColor;
 }
 
+// Keyboard focus shows as an underline in the accent colour, not a box around the element.
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid $color-3;
-  outline-offset: 3px;
+  color: $color-accent-text;
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 h1 {

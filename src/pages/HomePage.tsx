@@ -1,20 +1,23 @@
-import type { JSX } from "react";
-import { MorphHero } from "../components/MorphHero";
+import type { JSX, ReactNode } from "react";
 import { useMessages } from "../i18n/useLocale";
 import styles from "../styles/home.module.scss";
 
-export function HomePage(): JSX.Element {
+export function HomePage({ heading }: { heading?: ReactNode }): JSX.Element {
   const { home, meta } = useMessages();
   return (
     <div className={styles.home}>
-      <section className={styles.introduction} aria-labelledby="home-title">
-        <h1 id="home-title">{meta.name}</h1>
-        <h2>{home.role}</h2>
-        {home.intro.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </section>
-      <MorphHero />
+      <div className={styles.introduction}>
+        {/* The name shows in the top bar; the page heading stays for screen readers. */}
+        <h1 className={styles.visuallyHidden} id="home-title">
+          {meta.name}
+        </h1>
+        {heading}
+        <div className={styles.body}>
+          {home.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

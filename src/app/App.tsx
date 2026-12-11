@@ -4,17 +4,8 @@ import { AppShell, InitialRouteContent } from "../components/AppShell";
 import { stripPolishPrefix } from "../i18n/locales";
 import { LocaleProvider, useSetLocale } from "../i18n/useLocale";
 
-const HomePage = lazy(() =>
-  import("../pages/HomePage").then(({ HomePage }) => ({ default: HomePage })),
-);
-const WorksPage = lazy(() =>
-  import("../pages/WorksPage").then(({ WorksPage }) => ({ default: WorksPage })),
-);
-const ProjectPage = lazy(() =>
-  import("../pages/ProjectPage").then(({ ProjectPage }) => ({ default: ProjectPage })),
-);
-const ContactPage = lazy(() =>
-  import("../pages/ContactPage").then(({ ContactPage }) => ({ default: ContactPage })),
+const OnePage = lazy(() =>
+  import("../pages/OnePage").then(({ OnePage }) => ({ default: OnePage })),
 );
 const NotFoundPage = lazy(() =>
   import("../pages/NotFoundPage").then(({ NotFoundPage }) => ({ default: NotFoundPage })),
@@ -47,10 +38,13 @@ export function App(): JSX.Element {
       <Routes>
         <Route path="pl/*" element={<LegacyPolishPath />} />
         <Route element={<AppShell />}>
-          <Route index element={withRouteFallback(<HomePage />)} />
-          <Route path="works" element={withRouteFallback(<WorksPage />)} />
-          <Route path="works/:slug" element={withRouteFallback(<ProjectPage />)} />
-          <Route path="contact" element={withRouteFallback(<ContactPage />)} />
+          {/* The one page answers at each old address and stays mounted while the address
+              follows the section in view. /contact opens at the top, where the contact links are;
+              /works/<project> opens that project's popup (404 for an unknown project). */}
+          <Route index element={withRouteFallback(<OnePage section="home" />)} />
+          <Route path="contact" element={withRouteFallback(<OnePage section="home" />)} />
+          <Route path="works" element={withRouteFallback(<OnePage section="work" />)} />
+          <Route path="works/:slug" element={withRouteFallback(<OnePage section="work" />)} />
           <Route path="*" element={withRouteFallback(<NotFoundPage />)} />
         </Route>
       </Routes>

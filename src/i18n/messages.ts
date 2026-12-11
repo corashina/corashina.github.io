@@ -20,7 +20,7 @@ const en = {
     switchText: "PL",
   },
   home: {
-    role: "full-stack developer",
+    title: "About me",
     intro: [
       "Developer in Poznań, Computer Science graduate from the University of Southampton, six years into building software for businesses, both on-premises and in the cloud. I work on everything from React to .NET services. I also have hands-on experience in logistics, building warehouse scanner apps integrated with the company's ERP system.",
       "At home it's browser games and 3D graphics. AI takes up a lot of my attention, as a feature in the software I ship and as a tool I code with every day. Away from the desk you'll usually find me at the gym or on the tennis court.",
@@ -29,8 +29,7 @@ const en = {
   works: {
     title: "Work",
     commercial: "commercial",
-    freelance: "freelance",
-    experiments: "experiments",
+    personal: "personal",
     productLink: "Product overview →",
     githubLink: "github →",
     playLink: "play →",
@@ -42,7 +41,6 @@ const en = {
     cv: "cv",
     /** The CV file in this language. */
     cvHref: "/tomasz_zielinski.pdf",
-    flairAlt: "Profile for corashina on Stack Exchange",
   },
   notFound: {
     title: "404",
@@ -52,17 +50,16 @@ const en = {
   meta: {
     /** The name as written in this language. */
     name: "Tomasz Zielinski",
-    homeTitle: "Tomasz Zielinski · Full-stack developer (React, TypeScript, .NET)",
+    homeTitle: "Tomasz Zielinski · React, TypeScript, .NET",
     homeDescription:
-      "Full-stack developer, six years at Xelto: React, TypeScript and .NET products for warehouse scanning, approval workflows, KSeF e-invoicing and document AI.",
+      "Six years at Xelto: React, TypeScript and .NET products for warehouse scanning, approval workflows, KSeF e-invoicing and document AI.",
     worksTitle: "Work",
     worksDescription:
-      "Commercial products, freelance work and side projects by Tomasz Zielinski, full-stack developer.",
+      "Commercial products and personal projects by Tomasz Zielinski.",
     contactTitle: "Contact",
-    contactDescription: "Contact Tomasz Zielinski, full-stack developer: email, CV, LinkedIn and GitHub.",
+    contactDescription: "Contact Tomasz Zielinski: email, CV, LinkedIn and GitHub.",
     notFoundTitle: "Page not found",
-    shareImageAlt: "Tomasz Zielinski, full-stack developer: React, TypeScript, .NET",
-    jobTitle: "Full-stack developer",
+    shareImageAlt: "Tomasz Zielinski: React, TypeScript, .NET",
   },
 };
 
@@ -86,7 +83,7 @@ const pl: Messages = {
     switchText: "EN",
   },
   home: {
-    role: "programista full-stack",
+    title: "O mnie",
     intro: [
       "Programista z Poznania, absolwent informatyki na University of Southampton, od sześciu lat tworzę oprogramowanie dla firm, zarówno on-premise, jak i w chmurze. Pracuję na każdym poziomie, od Reacta po serwisy w .NET. Mam też praktyczne doświadczenie w logistyce: budowałem aplikacje na skanery magazynowe zintegrowane z systemem ERP firmy.",
       "W domu robię gry przeglądarkowe i grafikę 3D. Dużo uwagi poświęcam AI, zarówno jako funkcji w oprogramowaniu, które dostarczam, jak i narzędziu, z którym codziennie programuję. Z dala od biurka najczęściej można mnie spotkać na siłowni albo na korcie tenisowym.",
@@ -95,8 +92,7 @@ const pl: Messages = {
   works: {
     title: "Projekty",
     commercial: "komercyjne",
-    freelance: "freelance",
-    experiments: "eksperymenty",
+    personal: "własne",
     productLink: "Opis produktu →",
     githubLink: "github →",
     playLink: "zagraj →",
@@ -107,7 +103,6 @@ const pl: Messages = {
     linksLabel: "Linki kontaktowe",
     cv: "cv",
     cvHref: "/tomasz_zielinski_pl.pdf",
-    flairAlt: "Profil corashina w serwisie Stack Exchange",
   },
   notFound: {
     title: "404",
@@ -116,17 +111,16 @@ const pl: Messages = {
   },
   meta: {
     name: "Tomasz Zieliński",
-    homeTitle: "Tomasz Zieliński · Programista full-stack (React, TypeScript, .NET)",
+    homeTitle: "Tomasz Zieliński · React, TypeScript, .NET",
     homeDescription:
-      "Programista full-stack, sześć lat w Xelto: React, TypeScript i .NET. Skanowanie magazynowe, obieg akceptacji, e-faktury w KSeF i AI do analizy dokumentów.",
+      "Sześć lat w Xelto: React, TypeScript i .NET. Skanowanie magazynowe, obieg akceptacji, e-faktury w KSeF i AI do analizy dokumentów.",
     worksTitle: "Projekty",
     worksDescription:
-      "Produkty komercyjne, zlecenia freelance i projekty własne Tomasza Zielińskiego, programisty full-stack.",
+      "Produkty komercyjne i projekty własne Tomasza Zielińskiego.",
     contactTitle: "Kontakt",
-    contactDescription: "Kontakt z Tomaszem Zielińskim, programistą full-stack: e-mail, CV, LinkedIn i GitHub.",
+    contactDescription: "Kontakt z Tomaszem Zielińskim: e-mail, CV, LinkedIn i GitHub.",
     notFoundTitle: "Nie znaleziono strony",
-    shareImageAlt: "Tomasz Zieliński, programista full-stack: React, TypeScript, .NET",
-    jobTitle: "Programista full-stack",
+    shareImageAlt: "Tomasz Zieliński: React, TypeScript, .NET",
   },
 };
 

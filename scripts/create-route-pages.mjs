@@ -28,10 +28,11 @@ const polishPath = (/** @type {string} */ path) => (path ? `pl/${path}` : "pl");
  * @param {{
  *   distDirectory: string,
  *   projects: readonly { slug: string }[],
- *   messagesFor: (locale: Locale) => { meta: { shareImageAlt: string, jobTitle: string } },
+ *   messagesFor: (locale: Locale) => { meta: { shareImageAlt: string } },
  *   pageMeta: {
  *     siteUrl: string,
  *     siteName: string,
+ *     TAB_TITLE: string,
  *     shareImage: { path: string, width: number, height: number, alt: string },
  *     ogLocales: Record<Locale, string>,
  *     getPageMeta: (pathname: string, projects: any) => PageMeta,
@@ -65,7 +66,7 @@ export async function createRoutePages({
   ];
 
   for (const page of pages) {
-    const pagePerson = page.person ? { ...person, jobTitle: messages.meta.jobTitle } : undefined;
+    const pagePerson = page.person ? person : undefined;
     const html = renderPage(shell, page, pageMeta, messages, pagePerson);
     await writePage(distDirectory, page.path, html);
   }
@@ -129,7 +130,7 @@ function renderRedirect(target, siteUrl, locale) {
 /**
  * @param {string} shell
  * @param {RoutePage} page
- * @param {{ siteUrl: string, siteName: string, shareImage: { path: string, width: number, height: number }, ogLocales: Record<Locale, string> }} site
+ * @param {{ siteUrl: string, siteName: string, TAB_TITLE: string, shareImage: { path: string, width: number, height: number }, ogLocales: Record<Locale, string> }} site
  * @param {{ meta: { shareImageAlt: string } }} messages
  * @param {Record<string, unknown> | undefined} person
  */
@@ -139,7 +140,8 @@ function renderPage(shell, page, site, messages, person) {
   const url = canonicalUrl(site.siteUrl, page.path);
   const image = site.siteUrl + site.shareImage.path;
 
-  document.title = page.title;
+  // The tab shows only the name; link previews (og:title) keep the page title.
+  document.title = site.TAB_TITLE;
   setMeta(document, "name", "description", page.description);
   setLink(document, "canonical", url);
 

@@ -9,25 +9,9 @@
 @media (min-width: $media-md) {
   .home {
     gap: 2.5rem;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    // No particle animation next to the introduction, so one column.
+    grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.hero {
-  aspect-ratio: 1 / 1.1;
-  justify-self: center;
-  max-width: 100%;
-  min-width: 0;
-  position: relative;
-  width: min(100%, 400px);
-}
-
-.heroCanvas {
-  display: block;
-  height: 100%;
-  inset: 0;
-  position: absolute;
-  width: 100%;
 }
 
 .introduction {
@@ -37,4 +21,42 @@
 .introduction p {
   max-width: 68ch;
   text-align: left;
+}
+
+// The name sits in the top bar; the two paragraphs run side by side.
+.introduction {
+  justify-self: stretch;
+  padding: 2rem 0 1rem;
+}
+
+.body {
+  column-gap: 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.body p {
+  margin-top: 0;
+  max-width: none;
+}
+
+@media (max-width: 767px) {
+  .introduction {
+    padding-top: 0.5rem;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.visuallyHidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
