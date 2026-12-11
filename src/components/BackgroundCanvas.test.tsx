@@ -109,11 +109,11 @@ describe("BackgroundCanvas", () => {
   });
 
   it("keeps the calm field by default", async () => {
-    render(<BackgroundCanvas theme="blue" />);
+    render(<BackgroundCanvas theme="dark" />);
     await flushBackgroundIdle();
 
     expect(controller.setTheme).toHaveBeenLastCalledWith(
-      expect.objectContaining({ particle: "#729ece", signal: "#bbdcff" }),
+      expect.objectContaining({ particle: "#9a9a9a", signal: "#e6e6e6" }),
     );
     expect(controller.setContentFocus).toHaveBeenLastCalledWith(0.5, 1);
     expect(screen.getByTestId("background-canvas").style.getPropertyValue("--canvas-opacity")).toBe(
@@ -122,12 +122,12 @@ describe("BackgroundCanvas", () => {
   });
 
   it("brightens the field and moves the dimmed area left when lively", async () => {
-    const { rerender } = render(<BackgroundCanvas lively theme="blue" />);
+    const { rerender } = render(<BackgroundCanvas lively theme="dark" />);
     await flushBackgroundIdle();
     const canvas = screen.getByTestId("background-canvas");
 
     expect(controller.setTheme).toHaveBeenLastCalledWith(
-      expect.objectContaining({ particle: "#86b2e2", signal: "#d4ecff" }),
+      expect.objectContaining({ particle: "#b5b5b5", signal: "#ffffff" }),
     );
     expect(controller.setContentFocus).toHaveBeenLastCalledWith(0.3, 0.85);
     expect(canvas.style.getPropertyValue("--canvas-opacity")).toBe("0.72");

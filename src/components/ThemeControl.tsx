@@ -13,7 +13,6 @@ export function ThemeControl({ theme, onToggle }: ThemeControlProps): JSX.Elemen
   const labels: Record<Theme, string> = {
     light: messages.theme.toLight,
     dark: messages.theme.toDark,
-    blue: messages.theme.toBlue,
   };
 
   return (
