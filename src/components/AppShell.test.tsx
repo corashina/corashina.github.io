@@ -7,7 +7,6 @@ import {
   type NavigateFunction,
 } from "react-router-dom";
 import { App } from "../app/App";
-import styles from "../styles/layout.module.scss";
 
 const sceneMocks = vi.hoisted(() => ({
   createBackgroundScene: vi.fn(),
@@ -137,7 +136,7 @@ describe("AppShell", () => {
     await act(async () => navigate?.("/contact", { replace: true }));
 
     expect(container.querySelectorAll("main")).toHaveLength(1);
-    expect(screen.getByRole("main")).not.toHaveClass(styles.forwardExitActive);
+    expect(screen.getByRole("heading", { level: 2, name: "About me" })).toBeInTheDocument();
   });
 
   it("starts dark when the system prefers dark and cycles light, dark, blue", async () => {
@@ -199,7 +198,7 @@ describe("AppShell", () => {
     expect(document.body).toHaveClass("blue");
   });
 
-  it("slides between the one page and the 404 page, hiding the outgoing main", async () => {
+  it("swaps between the one page and the 404 page without a slide", async () => {
     let navigate: NavigateFunction | undefined;
 
     function RouterHarness() {
@@ -213,75 +212,32 @@ describe("AppShell", () => {
       </MemoryRouter>,
     );
     await screen.findByRole("heading", { level: 2, name: "About me" });
-    vi.useFakeTimers();
-    act(() => vi.advanceTimersByTime(500));
 
     await act(async () => navigate?.("/missing"));
     await waitForPageHeading("404");
-
-    let mains = [...container.querySelectorAll("main")];
-    expect(mains).toHaveLength(2);
-    const pageExit = mains.find((main) => main.textContent?.includes("About me"));
-    const notFoundEnter = mains.find((main) => main.textContent?.includes("404"));
-    expect(pageExit).toHaveAttribute("aria-hidden", "true");
-    expect(pageExit).toHaveAttribute("inert");
-    expect(pageExit).toHaveClass(styles.forwardExit, styles.forwardExitActive);
-    expect(notFoundEnter).not.toHaveAttribute("aria-hidden");
-    expect(notFoundEnter).toHaveClass(styles.forwardEnter, styles.forwardEnterActive);
-
-    act(() => vi.advanceTimersByTime(500));
     expect(container.querySelectorAll("main")).toHaveLength(1);
+    expect(screen.queryByRole("heading", { name: "About me" })).not.toBeInTheDocument();
 
     await act(async () => navigate?.(-1));
     await waitForPageHeading("About me");
-
-    mains = [...container.querySelectorAll("main")];
-    expect(mains).toHaveLength(2);
-    const notFoundExit = mains.find((main) => main.textContent?.includes("404"));
-    const pageEnterBack = mains.find((main) => main.textContent?.includes("About me"));
-    expect(notFoundExit).toHaveClass(styles.backwardExit, styles.backwardExitActive);
-    expect(pageEnterBack).toHaveClass(styles.backwardEnter, styles.backwardEnterActive);
-
-    act(() => vi.advanceTimersByTime(500));
     expect(container.querySelectorAll("main")).toHaveLength(1);
-    expect(screen.queryByRole("heading", { name: "404" })).not.toBeInTheDocument();
+    expect(screen.getByRole("main")).not.toHaveAttribute("inert");
   });
 
-  it("restores accessibility when a route re-enters before its PUSH exit settles", async () => {
-    let navigate: NavigateFunction | undefined;
-
-    function RouterHarness() {
-      navigate = useNavigate();
-      return <App />;
-    }
-
+  it("switches the language in place, without leaving or remounting the page", async () => {
+    const user = userEvent.setup();
     const { container } = render(
       <MemoryRouter initialEntries={["/"]}>
-        <RouterHarness />
+        <App />
       </MemoryRouter>,
     );
     await screen.findByRole("heading", { level: 2, name: "About me" });
-    vi.useFakeTimers();
-    act(() => vi.advanceTimersByTime(500));
+    const main = container.querySelector("main");
 
-    await act(async () => navigate?.("/works"));
-    await waitForPageHeading("Work");
-    await act(async () => navigate?.(-1));
-    await waitForPageHeading("Tomasz Zielinski");
+    await user.click(screen.getByRole("button", { name: "Polska wersja" }));
 
-    let restoredHome = [...container.querySelectorAll("main")].find((main) =>
-      main.textContent?.includes("Tomasz Zielinski"),
-    );
-    expect(restoredHome).toBeDefined();
-    expect(restoredHome).not.toHaveAttribute("aria-hidden");
-    expect(restoredHome).not.toHaveAttribute("inert");
-
-    act(() => vi.advanceTimersByTime(500));
-
+    expect(await screen.findByRole("heading", { level: 2, name: "O mnie" })).toBeInTheDocument();
     expect(container.querySelectorAll("main")).toHaveLength(1);
-    restoredHome = container.querySelector("main") ?? undefined;
-    expect(restoredHome).not.toHaveAttribute("aria-hidden");
-    expect(restoredHome).not.toHaveAttribute("inert");
+    expect(container.querySelector("main")).toBe(main);
   });
-
 });
