@@ -10,17 +10,33 @@ $color-3: var(--color-3);
 $color-muted-text: var(--color-2);
 $color-accent-text: var(--color-3);
 
-body.white {
-  --color-bg: #f5f7fc;
-  --color-1: #142039;
-  --color-2: #53627c;
-  --color-25: #d6deeb;
-  --color-3: #285fc7;
-  --hero-ink: #7893be;
-  --hero-hot: #285fc7;
+// Black text on white. The "accent" is plain black, so links and the current
+// page stand out by weight of colour and the underline, not by hue.
+body.light {
+  --color-bg: #ffffff;
+  --color-1: #1a1a1a;
+  --color-2: #5e5e5e;
+  --color-25: #dddddd;
+  --color-3: #000000;
+  --hero-ink: #8f8f8f;
+  --hero-hot: #111111;
+  --theme-next: #000000;
 }
 
+// White text on black.
 body.dark {
+  --color-bg: #000000;
+  --color-1: #ededed;
+  --color-2: #a3a3a3;
+  --color-25: #2c2c2c;
+  --color-3: #ffffff;
+  --hero-ink: #8c8c8c;
+  --hero-hot: #f0f0f0;
+  --theme-next: #8bdfff;
+}
+
+// The original navy and cyan look, kept as a third option.
+body.blue {
   --color-bg: #050810;
   --color-1: #edf3ff;
   --color-2: #a1b0c8;
@@ -28,4 +44,5 @@ body.dark {
   --color-3: #8bdfff;
   --hero-ink: #729ece;
   --hero-hot: #bbdcff;
+  --theme-next: #ffffff;
 }

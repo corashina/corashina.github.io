@@ -137,7 +137,7 @@ describe("AppShell", () => {
     expect(screen.getByRole("main")).not.toHaveClass(styles.forwardExitActive);
   });
 
-  it("toggles page and particle themes together without persistence", async () => {
+  it("starts dark when the system prefers dark and cycles light, dark, blue", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={["/"]}>
@@ -146,22 +146,54 @@ describe("AppShell", () => {
     );
 
     expect(document.body).toHaveClass("dark");
-    const themeButton = screen.getByRole("button", {
-      name: "Switch to light theme",
-    });
+    expect(document.body.style.colorScheme).toBe("dark");
+    const themeButton = screen.getByRole("button", { name: "Switch to blue theme" });
 
     await user.click(themeButton);
     await flushBackgroundIdle();
 
-    expect(document.body).toHaveClass("white");
+    expect(document.body).toHaveClass("blue");
     expect(document.body).not.toHaveClass("dark");
-    expect(document.body.style.colorScheme).toBe("light");
     const controller = sceneMocks.createBackgroundScene.mock.results[0]?.value;
     expect(controller.setTheme).toHaveBeenLastCalledWith(
-      expect.objectContaining({ background: "#f5f7fc" }),
+      expect.objectContaining({ background: "#050810" }),
     );
-    expect(localStorage.getItem("portfolio-theme")).not.toBe("white");
+    expect(localStorage.getItem("theme")).toBe("blue");
+    expect(themeButton).toHaveAccessibleName("Switch to light theme");
+
+    await user.click(themeButton);
+
+    expect(document.body).toHaveClass("light");
+    expect(document.body.style.colorScheme).toBe("light");
+    expect(controller.setTheme).toHaveBeenLastCalledWith(
+      expect.objectContaining({ background: "#ffffff" }),
+    );
+    expect(localStorage.getItem("theme")).toBe("light");
     expect(themeButton).toHaveAccessibleName("Switch to dark theme");
+  });
+
+  it("starts light when the system prefers light", () => {
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(document.body).toHaveClass("light");
+    expect(document.body.style.colorScheme).toBe("light");
+  });
+
+  it("keeps a saved pick over the system setting", () => {
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
+    localStorage.setItem("theme", "blue");
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(document.body).toHaveClass("blue");
   });
 
   it("keeps captured outlets during push and back transitions while hiding outgoing mains", async () => {

@@ -4,36 +4,46 @@ import type { BackgroundController, SceneTheme } from "../three/backgroundScene"
 import type { Theme } from "../theme/theme";
 
 const sceneThemes: Record<Theme, SceneTheme> = {
+  light: {
+    background: "#ffffff",
+    blendMode: "normal",
+    particle: "#8a8a8a",
+    signal: "#111111",
+    connection: "#c2c2c2",
+  },
   dark: {
+    background: "#000000",
+    blendMode: "additive",
+    particle: "#9a9a9a",
+    signal: "#e6e6e6",
+    connection: "#4d4d4d",
+  },
+  blue: {
     background: "#050810",
     blendMode: "additive",
     particle: "#729ece",
     signal: "#bbdcff",
     connection: "#405f8f",
   },
-  white: {
-    background: "#f5f7fc",
-    blendMode: "normal",
-    particle: "#7893be",
-    signal: "#285fc7",
-    connection: "#a5bbd8",
-  },
 };
 
 /** Home gets a brighter, denser field that reacts more to the pointer. */
 const livelySceneThemes: Record<Theme, SceneTheme> = {
-  dark: { ...sceneThemes.dark, particle: "#86b2e2", signal: "#d4ecff", connection: "#5576aa" },
-  white: { ...sceneThemes.white, particle: "#6585b8", connection: "#8faad0" },
+  light: { ...sceneThemes.light, particle: "#6e6e6e", connection: "#a8a8a8" },
+  dark: { ...sceneThemes.dark, particle: "#b5b5b5", signal: "#ffffff", connection: "#666666" },
+  blue: { ...sceneThemes.blue, particle: "#86b2e2", signal: "#d4ecff", connection: "#5576aa" },
 };
 
 const canvasOpacities: Record<Theme, string> = {
+  light: "0.18",
   dark: "0.30",
-  white: "0.18",
+  blue: "0.30",
 };
 
 const livelyCanvasOpacities: Record<Theme, string> = {
+  light: "0.40",
   dark: "0.72",
-  white: "0.40",
+  blue: "0.72",
 };
 
 // Home text sits in the left part of the screen, so only that area is dimmed.
