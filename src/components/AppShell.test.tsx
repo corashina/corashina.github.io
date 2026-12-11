@@ -107,12 +107,11 @@ describe("AppShell", () => {
       "page",
     );
     expect(within(navigation).getAllByRole("link").map((link) => link.textContent)).toEqual([
-      "PL",
       "Home",
       "Work",
       "Contact",
     ]);
-    expect(within(navigation).getByRole("link", { name: "Polska wersja" })).toHaveAttribute("href", "/pl");
+    expect(within(navigation).getByRole("button", { name: "Polska wersja" })).toHaveTextContent("PL");
     expect(within(navigation).queryByRole("button", { name: /navigation menu/i })).toBeNull();
 
     await user.click(within(navigation).getByRole("link", { name: "Contact" }));

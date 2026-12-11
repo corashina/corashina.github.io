@@ -326,7 +326,7 @@ WIELKOPOLSKA_CV_DATA = replace(
     ),
 )
 
-# Polish CV: the Wielkopolska variant in Polish, linked from the /pl/ pages.
+# Polish CV: the Wielkopolska variant in Polish, shown to visitors who read the site in Polish.
 # Job titles, product names and technologies stay in English, as Polish IT
 # recruiters read them that way. Straight quotes only (unslop rules).
 POLISH_GDPR_CONSENT = (

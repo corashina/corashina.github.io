@@ -572,7 +572,7 @@ if __name__ == "__main__":
 
 
 class PolishVariantTest(unittest.TestCase):
-    """The Polish CV is the Wielkopolska CV in Polish, served from /pl/contact."""
+    """The Polish CV is the Wielkopolska CV in Polish, linked from the Contact page for visitors who read the site in Polish."""
 
     def test_keeps_contact_details_and_layout_data(self) -> None:
         self.assertEqual(POLISH_CV_DATA.identity.name, "Tomasz Zieliński")

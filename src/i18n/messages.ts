@@ -14,7 +14,7 @@ const en = {
     toLight: "Switch to light theme",
   },
   language: {
-    /** Shown on English pages: the link to the Polish twin. */
+    /** Shown on English pages: the switch to Polish. */
     switchLabel: "Polska wersja",
     switchText: "PL",
   },
@@ -61,7 +61,6 @@ const en = {
     contactDescription: "Contact Tomasz Zielinski, full-stack developer: email, CV, LinkedIn and GitHub.",
     notFoundTitle: "Page not found",
     shareImageAlt: "Tomasz Zielinski, full-stack developer: React, TypeScript, .NET",
-    noscript: "Tomasz Zielinski, full-stack developer (React, TypeScript, .NET).",
     jobTitle: "Full-stack developer",
   },
 };
@@ -125,7 +124,6 @@ const pl: Messages = {
     contactDescription: "Kontakt z Tomaszem Zielińskim, programistą full-stack: e-mail, CV, LinkedIn i GitHub.",
     notFoundTitle: "Nie znaleziono strony",
     shareImageAlt: "Tomasz Zieliński, programista full-stack: React, TypeScript, .NET",
-    noscript: "Tomasz Zieliński, programista full-stack (React, TypeScript, .NET).",
     jobTitle: "Programista full-stack",
   },
 };

@@ -1,24 +1,23 @@
 import type { JSX } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { localizePath, otherLocale } from "../i18n/locales";
-import { useLocale, useMessages } from "../i18n/useLocale";
+import { otherLocale } from "../i18n/locales";
+import { useLocale, useMessages, useSetLocale } from "../i18n/useLocale";
 import styles from "../styles/layout.module.scss";
 
-/** Links to the same page in the other language, keeping query and fragment. */
+/** Shows the same page in the other language and remembers the pick. */
 export function LanguageSwitch(): JSX.Element {
-  const { pathname, search, hash } = useLocation();
   const target = otherLocale(useLocale());
+  const setLocale = useSetLocale();
   const { language } = useMessages();
 
   return (
-    <Link
+    <button
       aria-label={language.switchLabel}
       className={styles.languageSwitch}
-      hrefLang={target}
       lang={target}
-      to={localizePath(pathname, target) + search + hash}
+      onClick={() => setLocale(target)}
+      type="button"
     >
       {language.switchText}
-    </Link>
+    </button>
   );
 }

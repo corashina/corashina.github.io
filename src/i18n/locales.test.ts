@@ -1,42 +1,44 @@
 import { describe, expect, it } from "vitest";
-import { localeFromPath, localizePath, otherLocale, stripLocale } from "./locales";
+import { otherLocale, pickLocale, stripPolishPrefix } from "./locales";
 
-describe("locale paths", () => {
+describe("pickLocale", () => {
   it.each([
-    ["/", "en"],
-    ["/works", "en"],
-    ["/pl", "pl"],
-    ["/pl/", "pl"],
-    ["/pl/works/xelcode", "pl"],
-    ["/plus", "en"],
-    ["/players/pl", "en"],
-  ])("reads the locale of %s", (path, locale) => {
-    expect(localeFromPath(path)).toBe(locale);
+    [["pl-PL", "pl", "en-US"], "pl"],
+    [["pl"], "pl"],
+    [["PL-pl"], "pl"],
+    [["en-GB", "pl-PL"], "en"],
+    [["de-DE", "pl-PL", "en"], "pl"],
+    [["de-DE", "en-US"], "en"],
+    [["de-DE"], "en"],
+    [[], "en"],
+  ] as const)("reads the browser languages %j as %s", (languages, locale) => {
+    expect(pickLocale(null, languages)).toBe(locale);
   });
 
+  it("prefers the visitor's own pick over the browser", () => {
+    expect(pickLocale("en", ["pl-PL"])).toBe("en");
+    expect(pickLocale("pl", ["en-US"])).toBe("pl");
+  });
+
+  it("ignores a saved value that is not a language of the site", () => {
+    expect(pickLocale("de", ["pl-PL"])).toBe("pl");
+  });
+});
+
+describe("old Polish paths", () => {
   it.each([
     ["/pl", "/"],
     ["/pl/", "/"],
     ["/pl/works", "/works"],
+    ["/pl/works/xelcode", "/works/xelcode"],
     ["/works", "/works"],
     ["/plus", "/plus"],
-  ])("strips the locale from %s", (path, stripped) => {
-    expect(stripLocale(path)).toBe(stripped);
+  ])("maps %s to %s", (path, stripped) => {
+    expect(stripPolishPrefix(path)).toBe(stripped);
   });
+});
 
-  it.each([
-    ["/", "pl", "/pl"],
-    ["/works", "pl", "/pl/works"],
-    ["/pl/works", "pl", "/pl/works"],
-    ["/pl/works", "en", "/works"],
-    ["/pl", "en", "/"],
-    ["/works/xelcode", "en", "/works/xelcode"],
-  ] as const)("localizes %s to %s", (path, locale, localized) => {
-    expect(localizePath(path, locale)).toBe(localized);
-  });
-
-  it("names the other locale", () => {
-    expect(otherLocale("en")).toBe("pl");
-    expect(otherLocale("pl")).toBe("en");
-  });
+it("names the other locale", () => {
+  expect(otherLocale("en")).toBe("pl");
+  expect(otherLocale("pl")).toBe("en");
 });

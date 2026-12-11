@@ -2,7 +2,7 @@
 // build step that writes one HTML file per route (scripts/create-route-pages.mjs).
 // The build script loads it with Node, so runtime imports must be local .ts files
 // written with their extension and free of browser or package imports.
-import { localeFromPath, stripLocale, type Locale } from "../i18n/locales.ts";
+import type { Locale } from "../i18n/locales.ts";
 import { messagesFor } from "../i18n/messages.ts";
 import type { Project } from "./projects";
 
@@ -39,12 +39,15 @@ export const projectMeta = (project: Project, locale: Locale = "en"): PageMeta =
 
 /**
  * Metadata for every route in either language. `projects` must already be in
- * the language of `pathname`.
+ * `locale`. Static HTML is English; the app swaps in Polish for Polish visitors.
  */
-export function getPageMeta(pathname: string, projects: readonly Project[]): PageMeta {
-  const locale = localeFromPath(pathname);
+export function getPageMeta(
+  pathname: string,
+  projects: readonly Project[],
+  locale: Locale = "en",
+): PageMeta {
   const { meta } = messagesFor(locale);
-  const path = stripLocale(pathname).replace(/\/+$/, "") || "/";
+  const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return homeMeta(locale);
   if (path === "/works") return { title: titled(meta.worksTitle, locale), description: meta.worksDescription };
   if (path === "/contact") return { title: titled(meta.contactTitle, locale), description: meta.contactDescription };
