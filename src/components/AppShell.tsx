@@ -14,6 +14,7 @@ import {
 } from "react";
 import {
   useLocation,
+  useNavigate,
   useNavigationType,
   useOutlet,
   type NavigationType,
@@ -22,7 +23,9 @@ import { CSSTransition, TransitionGroup } from "react-transition-group";
 import type { CSSTransitionClassNames } from "react-transition-group/CSSTransition";
 import { getPageMeta } from "../data/pageMeta";
 import { localizeProject, projects } from "../data/projects";
-import { localeFromPath, stripLocale } from "../i18n/locales";
+import { localeFromPath, localizePath, stripLocale } from "../i18n/locales";
+import { parseOnePagePath, sectionPath } from "../onepage/sections";
+import { useActiveSection } from "../onepage/useActiveSection";
 import { PageLocaleProvider } from "../i18n/useLocale";
 import styles from "../styles/layout.module.scss";
 import { applyTheme, type Theme } from "../theme/theme";
@@ -123,7 +126,12 @@ export function AppShell(): JSX.Element {
   const outlet = useOutlet();
   const pagePath = stripLocale(location.pathname);
   const locale = localeFromPath(location.pathname);
-  const routeKey = location.key;
+  // TEST: the one page stays mounted (no slide) while its address changes with the section in view.
+  const onePage = parseOnePagePath(pagePath);
+  const isOnePage = onePage !== null;
+  const routeKey = isOnePage ? `one-page-${locale}` : location.key;
+  const activeSection = useActiveSection(isOnePage);
+  const navigate = useNavigate();
   const nodeRef = useMemo(() => createRef<HTMLElement>(), [routeKey]);
   const transitionHistoryRef = useRef<TransitionHistory | null>(null);
   const [theme, setTheme] = useState<Theme>("dark");
@@ -142,6 +150,12 @@ export function AppShell(): JSX.Element {
   useEffect(() => {
     applyTheme(theme, document.body);
   }, [theme]);
+
+  // TEST: keep the address bar on the section in view, so Back and shared links keep the place.
+  useEffect(() => {
+    if (!onePage || onePage.slug || !activeSection || activeSection === onePage.section) return;
+    navigate(localizePath(sectionPath(activeSection), locale) + location.search, { replace: true });
+  }, [activeSection]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -194,8 +208,11 @@ export function AppShell(): JSX.Element {
 
   return (
     <div className={styles.layout}>
-      <BackgroundCanvas lively={pagePath === "/" || pagePath === "/works" || pagePath === "/contact"} ready={initialRouteReady} theme={theme} />
+      <BackgroundCanvas
+        // TEST: lively behind the introduction only; calm again behind the projects and contact.
+        lively={isOnePage ? (activeSection ?? onePage.section) === "home" : pagePath === "/"} ready={initialRouteReady} theme={theme} />
       <Navigation
+        activeSection={isOnePage ? (activeSection ?? onePage.section) : null}
         onToggleTheme={() => setTheme((current) => (current === "dark" ? "white" : "dark"))}
         theme={theme}
       />

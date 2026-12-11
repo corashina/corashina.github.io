@@ -1,8 +1,6 @@
 import type { JSX } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { stripLocale } from "../i18n/locales";
-import { scrollToSection, sections } from "../onepage/sections";
-import { useActiveSection } from "../onepage/useActiveSection";
+import { scrollToSection, sections, type SectionId } from "../onepage/sections";
 import { useLocalizedPath, useMessages } from "../i18n/useLocale";
 import type { Theme } from "../theme/theme";
 import styles from "../styles/layout.module.scss";
@@ -10,6 +8,8 @@ import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeControl } from "./ThemeControl";
 
 type NavigationProps = {
+  /** TEST: set on the one-page layout, where the links scroll to sections. */
+  activeSection: SectionId | null;
   theme: Theme;
   onToggleTheme: () => void;
 };
@@ -20,14 +20,11 @@ const links = [
   { key: "contact", to: "/contact", end: true },
 ] as const;
 
-export function Navigation({ theme, onToggleTheme }: NavigationProps): JSX.Element {
+export function Navigation({ activeSection, theme, onToggleTheme }: NavigationProps): JSX.Element {
   const location = useLocation();
   const messages = useMessages();
   const localize = useLocalizedPath();
-  const pagePath = stripLocale(location.pathname);
-  // TEST: on the one-page layout the links scroll to sections instead of changing page.
-  const onePage = sections.some((section) => section.path === pagePath);
-  const activeSection = useActiveSection(onePage);
+  const onePage = activeSection !== null;
 
   return (
     <nav aria-label={messages.nav.label} className={styles.navigation}>

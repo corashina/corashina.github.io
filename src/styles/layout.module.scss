@@ -189,6 +189,7 @@
 .navigation {
   backdrop-filter: blur(10px);
   background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  margin-bottom: 2.5rem;
   position: sticky;
   top: 0;
   z-index: 10;

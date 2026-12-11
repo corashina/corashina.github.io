@@ -13,6 +13,10 @@ type ProjectDialogProps = {
 /** A project's details over the one-page site, so the reader never leaves the list. */
 export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Element {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // The native close event also fires when the address change closes the dialog;
+  // only a close while a project is still shown (Esc) needs handling.
+  const projectRef = useRef(project);
+  projectRef.current = project;
   const { works } = useMessages();
 
   useEffect(() => {
@@ -30,7 +34,9 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
         // A click on the backdrop lands on the dialog element itself.
         if (event.target === event.currentTarget) onClose();
       }}
-      onClose={onClose}
+      onClose={() => {
+        if (projectRef.current) onClose();
+      }}
       ref={dialogRef}
     >
       {project && (

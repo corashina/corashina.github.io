@@ -7,18 +7,18 @@
 }
 
 .section {
-  // Room for the sticky navigation bar when a link scrolls here.
-  scroll-margin-top: 2rem;
+  // Lands the section heading just below the sticky navigation bar.
+  scroll-margin-top: 4rem;
 }
 
-.section + .section {
-  padding-top: 7rem;
+.section ~ .section {
+  padding-top: 4rem;
 }
 
-.homeSection {
-  min-height: calc(100svh - 12rem);
-  display: grid;
-  align-items: center;
+// Tall enough that Contact can scroll to the top of the screen, so a click on
+// Contact never leaves the last project cards in view.
+.contactSection {
+  min-height: calc(100svh - 16rem);
 }
 
 .sectionTitle {
@@ -35,6 +35,48 @@
   color: $color-muted-text;
   font-size: 1.5rem;
   font-weight: normal;
+}
+
+// A quiet cue at the bottom of the first screen that there is more below.
+.scrollCue {
+  background: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  border: 1px solid $color-25;
+  border-radius: 999px;
+  bottom: 1.25rem;
+  color: $color-muted-text !important;
+  left: 50%;
+  padding: 0.35rem 1rem;
+  position: fixed;
+  transform: translateX(-50%);
+  transition: opacity 300ms ease-in-out, color 220ms ease-in-out, border-color 220ms ease-in-out;
+  z-index: 5;
+}
+
+.scrollCue:hover {
+  border-color: $color-3;
+  color: $color-accent-text !important;
+}
+
+.scrollCue span {
+  color: inherit;
+  display: inline-block;
+  animation: nudge 1.8s ease-in-out infinite;
+}
+
+.scrollCueHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollCue span {
+    animation: none;
+  }
 }
 
 .dialog {
@@ -83,14 +125,44 @@
   z-index: 1;
 }
 
+// Inside the dialog the reader already chose the project: show it in colour.
+.dialog img,
+.dialog video {
+  filter: none;
+}
+
 @media (min-width: $media-sm) {
   .dialogBody {
     grid-template-columns: 3fr 2fr;
   }
 }
 
-// Inside the dialog the reader already chose the project: show it in colour.
-.dialog img,
-.dialog video {
-  filter: none;
+// Phones: the project fills the screen like its own page, close button pinned top right.
+@media (max-width: ($media-sm - 1px)) {
+  .dialog {
+    border: 0;
+    height: 100svh;
+    margin: 0;
+    max-height: 100svh;
+    max-width: 100vw;
+    width: 100vw;
+  }
+
+  .dialogBody {
+    align-content: start;
+    min-height: 100%;
+    padding: 4.5rem 1.25rem 2rem;
+  }
+
+  .dialogClose {
+    position: fixed;
+  }
+
+  .scrollCue {
+    bottom: 1rem;
+  }
+}
+
+.homeSection {
+  min-width: 0;
 }
