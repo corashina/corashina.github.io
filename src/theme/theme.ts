@@ -1,6 +1,6 @@
-export type Theme = "light" | "dark" | "blue";
+export type Theme = "light" | "dark";
 
-export const THEMES: readonly Theme[] = ["light", "dark", "blue"];
+export const THEMES: readonly Theme[] = ["light", "dark"];
 
 const STORAGE_KEY = "theme";
 const LIGHT_QUERY = "(prefers-color-scheme: light)";
@@ -46,7 +46,7 @@ export function watchSystemTheme(onChange: (theme: Theme) => void): () => void {
   return () => query.removeEventListener?.("change", listener);
 }
 
-/** The button cycles light → dark → blue → light. */
+/** The button switches between light and dark. */
 export function nextTheme(theme: Theme): Theme {
   return THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length] ?? "light";
 }

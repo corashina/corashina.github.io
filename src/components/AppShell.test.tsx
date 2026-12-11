@@ -139,7 +139,7 @@ describe("AppShell", () => {
     expect(screen.getByRole("heading", { level: 2, name: "About me" })).toBeInTheDocument();
   });
 
-  it("starts dark when the system prefers dark and cycles light, dark, blue", async () => {
+  it("starts dark when the system prefers dark and switches to light", async () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter initialEntries={["/"]}>
@@ -149,24 +149,15 @@ describe("AppShell", () => {
 
     expect(document.body).toHaveClass("dark");
     expect(document.body.style.colorScheme).toBe("dark");
-    const themeButton = screen.getByRole("button", { name: "Switch to blue theme" });
+    const themeButton = screen.getByRole("button", { name: "Switch to light theme" });
 
     await user.click(themeButton);
     await flushBackgroundIdle();
 
-    expect(document.body).toHaveClass("blue");
-    expect(document.body).not.toHaveClass("dark");
-    const controller = sceneMocks.createBackgroundScene.mock.results[0]?.value;
-    expect(controller.setTheme).toHaveBeenLastCalledWith(
-      expect.objectContaining({ background: "#050810" }),
-    );
-    expect(localStorage.getItem("theme")).toBe("blue");
-    expect(themeButton).toHaveAccessibleName("Switch to light theme");
-
-    await user.click(themeButton);
-
     expect(document.body).toHaveClass("light");
+    expect(document.body).not.toHaveClass("dark");
     expect(document.body.style.colorScheme).toBe("light");
+    const controller = sceneMocks.createBackgroundScene.mock.results[0]?.value;
     expect(controller.setTheme).toHaveBeenLastCalledWith(
       expect.objectContaining({ background: "#ffffff" }),
     );
@@ -188,6 +179,18 @@ describe("AppShell", () => {
 
   it("keeps a saved pick over the system setting", () => {
     vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
+    localStorage.setItem("theme", "dark");
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>,
+    );
+
+    expect(document.body).toHaveClass("dark");
+  });
+
+  it("drops an old blue pick and follows the system setting", () => {
+    vi.stubGlobal("matchMedia", vi.fn().mockReturnValue({ matches: true }));
     localStorage.setItem("theme", "blue");
     render(
       <MemoryRouter initialEntries={["/"]}>
@@ -195,7 +198,7 @@ describe("AppShell", () => {
       </MemoryRouter>,
     );
 
-    expect(document.body).toHaveClass("blue");
+    expect(document.body).toHaveClass("light");
   });
 
   it("swaps between the one page and the 404 page without a slide", async () => {

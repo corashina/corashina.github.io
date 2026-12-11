@@ -12,7 +12,6 @@ const en = {
   theme: {
     toDark: "Switch to dark theme",
     toLight: "Switch to light theme",
-    toBlue: "Switch to blue theme",
   },
   language: {
     /** Shown on English pages: the switch to Polish. */
@@ -76,7 +75,6 @@ const pl: Messages = {
   theme: {
     toDark: "Włącz ciemny motyw",
     toLight: "Włącz jasny motyw",
-    toBlue: "Włącz niebieski motyw",
   },
   language: {
     switchLabel: "English version",

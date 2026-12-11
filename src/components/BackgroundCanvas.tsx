@@ -18,32 +18,22 @@ const sceneThemes: Record<Theme, SceneTheme> = {
     signal: "#e6e6e6",
     connection: "#4d4d4d",
   },
-  blue: {
-    background: "#050810",
-    blendMode: "additive",
-    particle: "#729ece",
-    signal: "#bbdcff",
-    connection: "#405f8f",
-  },
 };
 
 /** Home gets a brighter, denser field that reacts more to the pointer. */
 const livelySceneThemes: Record<Theme, SceneTheme> = {
   light: { ...sceneThemes.light, particle: "#6e6e6e", connection: "#a8a8a8" },
   dark: { ...sceneThemes.dark, particle: "#b5b5b5", signal: "#ffffff", connection: "#666666" },
-  blue: { ...sceneThemes.blue, particle: "#86b2e2", signal: "#d4ecff", connection: "#5576aa" },
 };
 
 const canvasOpacities: Record<Theme, string> = {
   light: "0.18",
   dark: "0.30",
-  blue: "0.30",
 };
 
 const livelyCanvasOpacities: Record<Theme, string> = {
   light: "0.40",
   dark: "0.72",
-  blue: "0.72",
 };
 
 // Home text sits in the left part of the screen, so only that area is dimmed.

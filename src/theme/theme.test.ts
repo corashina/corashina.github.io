@@ -18,10 +18,9 @@ describe("theme", () => {
     vi.unstubAllGlobals();
   });
 
-  it("cycles light, dark, blue", () => {
+  it("switches between light and dark", () => {
     expect(nextTheme("light")).toBe("dark");
-    expect(nextTheme("dark")).toBe("blue");
-    expect(nextTheme("blue")).toBe("light");
+    expect(nextTheme("dark")).toBe("light");
   });
 
   it("follows the system until the visitor saves a pick", () => {
@@ -34,6 +33,8 @@ describe("theme", () => {
   it("ignores an unknown saved value", () => {
     stubSystem(false);
     localStorage.setItem("theme", "white");
+    expect(readInitialTheme()).toBe("dark");
+    localStorage.setItem("theme", "blue");
     expect(readInitialTheme()).toBe("dark");
   });
 
