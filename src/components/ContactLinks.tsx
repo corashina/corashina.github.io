@@ -3,7 +3,7 @@ import { FaEnvelope, FaFile, FaGithub, FaLinkedin } from "react-icons/fa";
 import { useMessages } from "../i18n/useLocale";
 import styles from "../styles/layout.module.scss";
 
-/** TEST: the one page's contact links, as icons in the top bar. */
+/** The one page's contact links, as icons in the top bar. */
 export function ContactLinks(): JSX.Element {
   const { contact } = useMessages();
   const links = [

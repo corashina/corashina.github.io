@@ -9,7 +9,7 @@
 @media (min-width: $media-md) {
   .home {
     gap: 2.5rem;
-    // TEST: no particle animation next to the introduction, so one column.
+    // No particle animation next to the introduction, so one column.
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -40,7 +40,7 @@
   text-align: left;
 }
 
-// TEST: the name sits in the top bar; the two paragraphs run side by side.
+// The name sits in the top bar; the two paragraphs run side by side.
 .introduction {
   justify-self: stretch;
   padding: 2rem 0 1rem;

@@ -1,8 +1,7 @@
 import { useEffect, useState, type JSX } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { getProjectBySlug, localizeProject, projects } from "../data/projects";
-import { stripLocale } from "../i18n/locales";
-import { useLocale, useLocalizedPath, useMessages } from "../i18n/useLocale";
+import { useLocale, useMessages } from "../i18n/useLocale";
 import { ProjectDialog } from "../onepage/ProjectDialog";
 import { parseOnePagePath, scrollToSection } from "../onepage/sections";
 import styles from "../styles/onepage.module.scss";
@@ -11,14 +10,13 @@ import { NotFoundPage } from "./NotFoundPage";
 
 type OpenedFromList = { openedFromList?: boolean } | null;
 
-/** TEST: Home and Work stacked on one scrolling page; contact links sit in the top bar. */
+/** The whole site on one scrolling page: About me, then Work; contact links sit in the top bar. */
 export function OnePage(): JSX.Element {
   const locale = useLocale();
-  const localize = useLocalizedPath();
   const navigate = useNavigate();
-  const { works } = useMessages();
+  const { home, works } = useMessages();
   const { pathname, state } = useLocation();
-  const place = parseOnePagePath(stripLocale(pathname));
+  const place = parseOnePagePath(pathname);
   const [atTop, setAtTop] = useState(true);
 
   // /works and /works/<project> land on the Work section.
@@ -64,19 +62,25 @@ export function OnePage(): JSX.Element {
   const closeProject = (): void => {
     // Opened from the list: step back, so Back after closing does not reopen it.
     if ((state as OpenedFromList)?.openedFromList) navigate(-1);
-    else navigate(localize("/works"), { replace: true });
+    else navigate("/works", { replace: true });
   };
 
   return (
     <div className={styles.onePage}>
-      <section className={`${styles.section} ${styles.homeSection}`} id="home">
-        <HomePage />
+      <section aria-labelledby="about-title" className={`${styles.section} ${styles.homeSection}`} id="home">
+        <HomePage
+          heading={
+            <h2 className={styles.sectionTitle} id="about-title">
+              {home.title}
+            </h2>
+          }
+        />
       </section>
 
       <a
         aria-hidden={!atTop}
         className={`${styles.scrollCue} ${atTop ? "" : styles.scrollCueHidden}`}
-        href={localize("/works")}
+        href={"/works"}
         onClick={(event) => {
           event.preventDefault();
           scrollToSection("work");
@@ -93,7 +97,7 @@ export function OnePage(): JSX.Element {
         {groups.map(({ title, items }) => (
           <div className={styles.group} key={title}>
             <h3 className={styles.groupTitle}>{title}</h3>
-            {/* TEST: a plain list; the image or video shows only in the project popup. */}
+            {/* A plain list; the image or video shows only in the project popup. */}
             <ul className={styles.projectList}>
               {items.map((project, index) => (
                 <li key={project.slug}>
@@ -106,11 +110,11 @@ export function OnePage(): JSX.Element {
                     onClick={(event) => {
                       if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
                       event.preventDefault();
-                      navigate(localize(`/works/${project.slug}`), {
+                      navigate(`/works/${project.slug}`, {
                         state: { openedFromList: true },
                       });
                     }}
-                    to={localize(`/works/${project.slug}`)}
+                    to={`/works/${project.slug}`}
                   >
                     <span className={styles.projectTitle}>{project.title}</span>
                     <span className={styles.projectDescription}>{project.description}</span>

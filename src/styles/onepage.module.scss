@@ -1,6 +1,6 @@
 @use "themes" as *;
 
-// TEST: one-page layout.
+// One-page layout.
 
 .onePage {
   display: grid;
@@ -24,7 +24,7 @@
   margin-bottom: 2.5rem;
 }
 
-// TEST: list option A. The year sits in a left rail, shown once per year,
+// List option A. The year sits in a left rail, shown once per year,
 // and each project's description is shown in full under its name.
 .projectList {
   list-style: none;
@@ -224,7 +224,7 @@
   min-width: 0;
 }
 
-// TEST: the page footer's line closes the list, so the last row needs no line of its own.
+// The page footer's line closes the list, so the last row needs no line of its own.
 .group:last-child .projectList li:last-child .projectRow {
   border-bottom: 0;
 }

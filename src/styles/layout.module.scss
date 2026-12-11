@@ -42,8 +42,14 @@
 }
 
 .languageSwitch {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
   font-size: 1rem;
   letter-spacing: 0.05em;
+  padding: 0;
 }
 
 .themeControl {
@@ -139,7 +145,7 @@
     grid-row: 1;
   }
 
-  // The language link and theme toggle stay 44px tall but 36px wide, so the
+  // The language switch and theme toggle stay 44px tall but 36px wide, so the
   // Polish menu still fits on one line on a 360px-wide phone.
   .navigation .languageSwitch {
     justify-content: center;
@@ -185,7 +191,7 @@
   }
 }
 
-// TEST: one page, no menu links: the bar holds only the language link and theme toggle.
+// The bar: name on the left, controls on the right, no menu links.
 .navigation {
   align-items: center;
   display: flex;
@@ -200,7 +206,7 @@
   order: 2;
 }
 
-// TEST: the name on the left of the bar; contact icons, language link and theme toggle on the right.
+// The name on the left of the bar; contact icons, language link and theme toggle on the right.
 .navigation a.brand {
   color: inherit;
   padding: 0;

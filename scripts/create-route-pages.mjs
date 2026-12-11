@@ -8,8 +8,6 @@ import { JSDOM } from "jsdom";
  * @typedef {{ title: string, description: string }} PageMeta
  * @typedef {{
  *   path: string,
- *   locale: Locale,
- *   englishPath: string,
  *   title: string,
  *   description: string,
  *   type?: string,
@@ -17,28 +15,24 @@ import { JSDOM } from "jsdom";
  * }} RoutePage
  */
 
-/** @type {readonly Locale[]} */
-const locales = ["en", "pl"];
-
-/** @param {string} englishPath @param {Locale} locale */
-const localizedPath = (englishPath, locale) =>
-  locale === "en" ? englishPath : englishPath ? `pl/${englishPath}` : "pl";
+/** Polish pages used to live under /pl; old links still point there. */
+const polishPath = (/** @type {string} */ path) => (path ? `pl/${path}` : "pl");
 
 /**
- * Writes one HTML file per route and language so that GitHub Pages answers
- * direct loads with HTTP 200 (instead of the SPA 404 fallback) and link
- * unfurlers (LinkedIn, Slack, Teams) read a route-specific title, description
- * and share image. English lives at the root and Polish under /pl/.
+ * Writes one HTML file per route so that GitHub Pages answers direct loads with
+ * HTTP 200 (instead of the SPA 404 fallback) and link unfurlers (LinkedIn,
+ * Slack, Teams) read a route-specific title, description and share image.
+ * Every page has one URL; the app shows it in Polish or English depending on
+ * the visitor's browser, so the static HTML that crawlers read is English.
  *
  * @param {{
  *   distDirectory: string,
  *   projects: readonly { slug: string }[],
- *   localizeProject: (project: any, locale: Locale) => any,
- *   messagesFor: (locale: Locale) => { meta: { shareImageAlt: string, noscript: string } },
+ *   messagesFor: (locale: Locale) => { meta: { shareImageAlt: string } },
  *   pageMeta: {
  *     siteUrl: string,
  *     siteName: string,
- *     siteNameFor: (locale: Locale) => string,
+ *     TAB_TITLE: string,
  *     shareImage: { path: string, width: number, height: number, alt: string },
  *     ogLocales: Record<Locale, string>,
  *     getPageMeta: (pathname: string, projects: any) => PageMeta,
@@ -50,40 +44,31 @@ const localizedPath = (englishPath, locale) =>
 export async function createRoutePages({
   distDirectory,
   projects,
-  localizeProject,
   messagesFor,
   pageMeta,
   person,
   siteRedirects = {},
 }) {
   const shell = await readFile(join(distDirectory, "index.html"), "utf8");
+  const messages = messagesFor("en");
 
-  /** @type {RoutePage[]} */
-  const pages = locales.flatMap((locale) => {
-    const localizedProjects = projects.map((project) => localizeProject(project, locale));
-    const page = (/** @type {string} */ englishPath, /** @type {Partial<RoutePage>} */ extra = {}) => {
-      const path = localizedPath(englishPath, locale);
-      return {
-        path,
-        locale,
-        englishPath,
-        ...pageMeta.getPageMeta(`/${path}`, localizedProjects),
-        ...extra,
-      };
-    };
-    return [
-      page("", { type: "profile", person: true }),
-      page("works"),
-      ...projects.map(({ slug }) => page(`works/${slug}`)),
-      page("contact"),
-    ];
+  const page = (/** @type {string} */ path, /** @type {Partial<RoutePage>} */ extra = {}) => ({
+    path,
+    ...pageMeta.getPageMeta(`/${path}`, projects),
+    ...extra,
   });
+  /** @type {RoutePage[]} */
+  const pages = [
+    page("", { type: "profile", person: true }),
+    page("works"),
+    ...projects.map(({ slug }) => page(`works/${slug}`)),
+    page("contact"),
+  ];
 
   for (const page of pages) {
     const pagePerson = page.person ? person : undefined;
-    const html = renderPage(shell, page, pageMeta, messagesFor(page.locale), pagePerson);
-    await mkdir(join(distDirectory, page.path), { recursive: true });
-    await writeFile(join(distDirectory, page.path, "index.html"), html);
+    const html = renderPage(shell, page, pageMeta, messages, pagePerson);
+    await writePage(distDirectory, page.path, html);
   }
 
   // The SPA fallback stays the shell for unknown URLs, but must not be indexed.
@@ -94,28 +79,46 @@ export async function createRoutePages({
   await writeFile(join(distDirectory, "404.html"), notFound.serialize());
   notFound.window.close();
 
-  // Old URLs keep working: each forwards to its replacement in the same language.
-  for (const [oldPath, newPath] of Object.entries(siteRedirects)) {
-    for (const locale of locales) {
-      const target = `/${localizedPath(newPath, locale)}/`;
-      const directory = join(distDirectory, localizedPath(oldPath, locale));
-      await mkdir(directory, { recursive: true });
-      await writeFile(join(directory, "index.html"), renderRedirect(target, pageMeta.siteUrl));
+  // Old URLs keep working: each forwards to its replacement. Old /pl links also
+  // switch the visitor to Polish.
+  const forwards = [
+    ...Object.entries(siteRedirects),
+    ...pages.map(({ path }) => [path, path]),
+  ];
+  for (const [oldPath, newPath] of forwards) {
+    const target = `/${newPath ? `${newPath}/` : ""}`;
+    if (oldPath !== newPath) {
+      await writePage(distDirectory, oldPath, renderRedirect(target, pageMeta.siteUrl));
     }
+    await writePage(distDirectory, polishPath(oldPath), renderRedirect(target, pageMeta.siteUrl, "pl"));
   }
 
   await writeFile(join(distDirectory, "sitemap.xml"), renderSitemap(pages, pageMeta.siteUrl));
   return pages.map((page) => page.path);
 }
 
-/** @param {string} target @param {string} siteUrl */
-function renderRedirect(target, siteUrl) {
+/** @param {string} distDirectory @param {string} path @param {string} html */
+async function writePage(distDirectory, path, html) {
+  await mkdir(join(distDirectory, path), { recursive: true });
+  await writeFile(join(distDirectory, path, "index.html"), html);
+}
+
+/**
+ * @param {string} target
+ * @param {string} siteUrl
+ * @param {Locale} [locale] the language to save for the visitor before forwarding
+ */
+function renderRedirect(target, siteUrl, locale) {
+  const script = locale
+    ? `
+    <script>try{localStorage.setItem("locale",${JSON.stringify(locale)})}catch(e){}location.replace(${JSON.stringify(target)}+location.search+location.hash)</script>`
+    : "";
   return `<!doctype html>
 <html>
   <head>
     <meta charset="utf-8">
     <meta name="robots" content="noindex">
-    <link rel="canonical" href="${siteUrl}${target}">
+    <link rel="canonical" href="${siteUrl}${target}">${script}
     <meta http-equiv="refresh" content="0; url=${target}">
     <title>Moved</title>
   </head>
@@ -127,8 +130,8 @@ function renderRedirect(target, siteUrl) {
 /**
  * @param {string} shell
  * @param {RoutePage} page
- * @param {{ siteUrl: string, siteName: string, shareImage: { path: string, width: number, height: number }, ogLocales: Record<Locale, string> }} site
- * @param {{ meta: { shareImageAlt: string, noscript: string } }} messages
+ * @param {{ siteUrl: string, siteName: string, TAB_TITLE: string, shareImage: { path: string, width: number, height: number }, ogLocales: Record<Locale, string> }} site
+ * @param {{ meta: { shareImageAlt: string } }} messages
  * @param {Record<string, unknown> | undefined} person
  */
 function renderPage(shell, page, site, messages, person) {
@@ -136,21 +139,15 @@ function renderPage(shell, page, site, messages, person) {
   const document = dom.window.document;
   const url = canonicalUrl(site.siteUrl, page.path);
   const image = site.siteUrl + site.shareImage.path;
-  const otherLocale = page.locale === "en" ? "pl" : "en";
 
-  document.documentElement.setAttribute("lang", page.locale);
-  // TEST: the tab shows only the name; link previews (og:title) keep the page title.
-  document.title = "Tomasz Zieliński";
+  // The tab shows only the name; link previews (og:title) keep the page title.
+  document.title = site.TAB_TITLE;
   setMeta(document, "name", "description", page.description);
-  setLink(document, "canonical", canonicalUrl(site.siteUrl, page.path));
-  setLink(document, "alternate", canonicalUrl(site.siteUrl, page.englishPath), "en");
-  setLink(document, "alternate", canonicalUrl(site.siteUrl, localizedPath(page.englishPath, "pl")), "pl");
-  setLink(document, "alternate", canonicalUrl(site.siteUrl, page.englishPath), "x-default");
+  setLink(document, "canonical", url);
 
   setMeta(document, "property", "og:type", page.type ?? "website");
   setMeta(document, "property", "og:site_name", site.siteName);
-  setMeta(document, "property", "og:locale", site.ogLocales[page.locale]);
-  setMeta(document, "property", "og:locale:alternate", site.ogLocales[otherLocale]);
+  setMeta(document, "property", "og:locale", site.ogLocales.en);
   setMeta(document, "property", "og:title", page.title);
   setMeta(document, "property", "og:description", page.description);
   setMeta(document, "property", "og:url", url);
@@ -162,18 +159,6 @@ function renderPage(shell, page, site, messages, person) {
   setMeta(document, "name", "twitter:title", page.title);
   setMeta(document, "name", "twitter:description", page.description);
   setMeta(document, "name", "twitter:image", image);
-
-  if (page.locale === "pl") {
-    // Polish letters (ą, ę, ł, ś, ż...) live in the latin-ext subset; fetch it early.
-    const latinPreload = document.head.querySelector('link[rel="preload"][href*="questrial-latin-v"]');
-    if (latinPreload) {
-      const extended = latinPreload.cloneNode();
-      extended.setAttribute("href", latinPreload.getAttribute("href").replace("questrial-latin-v", "questrial-latin-ext-v"));
-      latinPreload.after(extended);
-    }
-    const noscriptLine = document.querySelector("noscript p")?.firstChild;
-    if (noscriptLine?.nodeType === dom.window.Node.TEXT_NODE) noscriptLine.textContent = `\n        ${messages.meta.noscript}\n        `;
-  }
 
   if (person) {
     const script = document.createElement("script");
@@ -189,17 +174,14 @@ function renderPage(shell, page, site, messages, person) {
 
 /**
  * @param {Document} document
- * @param {"canonical" | "alternate"} rel
+ * @param {"canonical"} rel
  * @param {string} href
- * @param {string} [hreflang]
  */
-function setLink(document, rel, href, hreflang) {
-  const selector = hreflang ? `link[rel="${rel}"][hreflang="${hreflang}"]` : `link[rel="${rel}"]:not([hreflang])`;
-  let element = document.head.querySelector(selector);
+function setLink(document, rel, href) {
+  let element = document.head.querySelector(`link[rel="${rel}"]`);
   if (!element) {
     element = document.createElement("link");
     element.setAttribute("rel", rel);
-    if (hreflang) element.setAttribute("hreflang", hreflang);
     document.head.append(element);
   }
   element.setAttribute("href", href);
@@ -230,28 +212,18 @@ const escapeXml = (value) =>
 
 /** @param {RoutePage[]} pages @param {string} siteUrl */
 function renderSitemap(pages, siteUrl) {
-  const entries = pages
-    .map((page) => {
-      const alternates = locales
-        .map((locale) => {
-          const href = escapeXml(canonicalUrl(siteUrl, localizedPath(page.englishPath, locale)));
-          return `<xhtml:link rel="alternate" hreflang="${locale}" href="${href}"/>`;
-        })
-        .join("");
-      return `  <url><loc>${escapeXml(canonicalUrl(siteUrl, page.path))}</loc>${alternates}</url>`;
-    });
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join("\n")}\n</urlset>\n`;
+  const entries = pages.map((page) => `  <url><loc>${escapeXml(canonicalUrl(siteUrl, page.path))}</loc></url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>\n`;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const load = (/** @type {string} */ path) =>
     import(pathToFileURL(fileURLToPath(new URL(path, import.meta.url))).href);
-  const { projects, localizeProject, siteRedirects } = await load("../src/data/projects.ts");
+  const { projects, siteRedirects } = await load("../src/data/projects.ts");
   const pageMeta = await load("../src/data/pageMeta.ts");
   const { messagesFor } = await load("../src/i18n/messages.ts");
   const { person } = await load("../src/data/person.ts");
   await createRoutePages({
-    localizeProject,
     messagesFor,
     distDirectory: fileURLToPath(new URL("../dist", import.meta.url)),
     projects,

@@ -14,11 +14,12 @@ const en = {
     toLight: "Switch to light theme",
   },
   language: {
-    /** Shown on English pages: the link to the Polish twin. */
+    /** Shown on English pages: the switch to Polish. */
     switchLabel: "Polska wersja",
     switchText: "PL",
   },
   home: {
+    title: "About me",
     intro: [
       "Developer in Poznań, Computer Science graduate from the University of Southampton, six years into building software for businesses, both on-premises and in the cloud. I work on everything from React to .NET services. I also have hands-on experience in logistics, building warehouse scanner apps integrated with the company's ERP system.",
       "At home it's browser games and 3D graphics. AI takes up a lot of my attention, as a feature in the software I ship and as a tool I code with every day. Away from the desk you'll usually find me at the gym or on the tennis court.",
@@ -58,7 +59,6 @@ const en = {
     contactDescription: "Contact Tomasz Zielinski: email, CV, LinkedIn and GitHub.",
     notFoundTitle: "Page not found",
     shareImageAlt: "Tomasz Zielinski: React, TypeScript, .NET",
-    noscript: "Tomasz Zielinski (React, TypeScript, .NET).",
   },
 };
 
@@ -81,6 +81,7 @@ const pl: Messages = {
     switchText: "EN",
   },
   home: {
+    title: "O mnie",
     intro: [
       "Programista z Poznania, absolwent informatyki na University of Southampton, od sześciu lat tworzę oprogramowanie dla firm, zarówno on-premise, jak i w chmurze. Pracuję na każdym poziomie, od Reacta po serwisy w .NET. Mam też praktyczne doświadczenie w logistyce: budowałem aplikacje na skanery magazynowe zintegrowane z systemem ERP firmy.",
       "W domu robię gry przeglądarkowe i grafikę 3D. Dużo uwagi poświęcam AI, zarówno jako funkcji w oprogramowaniu, które dostarczam, jak i narzędziu, z którym codziennie programuję. Z dala od biurka najczęściej można mnie spotkać na siłowni albo na korcie tenisowym.",
@@ -118,7 +119,6 @@ const pl: Messages = {
     contactDescription: "Kontakt z Tomaszem Zielińskim: e-mail, CV, LinkedIn i GitHub.",
     notFoundTitle: "Nie znaleziono strony",
     shareImageAlt: "Tomasz Zieliński: React, TypeScript, .NET",
-    noscript: "Tomasz Zieliński (React, TypeScript, .NET).",
   },
 };
 
