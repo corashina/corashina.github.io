@@ -40,8 +40,26 @@
   column-gap: 1rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  isolation: isolate;
   padding: 0.8rem 0.25rem;
+  position: relative;
   row-gap: 0.2rem;
+}
+
+// Hover and keyboard focus fill the whole block with a soft grey, a little wider
+// than the text so it doesn't sit on the edge; the dividers keep their width.
+.projectRow::before {
+  background: transparent;
+  content: "";
+  inset: 0 -0.6rem;
+  position: absolute;
+  transition: background-color 150ms ease-in-out;
+  z-index: -1;
+}
+
+.projectRow:hover::before,
+.projectRow:focus-visible::before {
+  background: color-mix(in srgb, $color-1 7%, $color-bg);
 }
 
 .projectTitle {
@@ -67,7 +85,9 @@
 }
 
 .projectRow:hover .projectYear,
-.projectRow:focus-visible .projectYear {
+.projectRow:focus-visible .projectYear,
+.projectRow:hover .projectDescription,
+.projectRow:focus-visible .projectDescription {
   color: $color-accent-text;
 }
 
