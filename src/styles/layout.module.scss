@@ -68,53 +68,8 @@
   width: 1rem;
 }
 
-.routeStage {
-  display: grid;
-}
-
 .route {
-  grid-area: 1 / 1;
   min-width: 0;
-}
-
-.forwardEnter,
-.backwardEnter {
-  opacity: 0;
-}
-
-.forwardEnter {
-  transform: translateX(50vw);
-}
-
-.backwardEnter {
-  transform: translateX(-50vw);
-}
-
-.forwardEnterActive,
-.backwardEnterActive {
-  opacity: 1;
-  transform: translateX(0);
-  transition: opacity 500ms ease-out, transform 500ms ease-out;
-}
-
-.forwardExit,
-.backwardExit {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.forwardExitActive,
-.backwardExitActive {
-  opacity: 0;
-  transition: opacity 500ms ease-in, transform 500ms ease-in;
-}
-
-.forwardExitActive {
-  transform: translateX(-50vw);
-}
-
-.backwardExitActive {
-  transform: translateX(50vw);
 }
 
 .footer {
