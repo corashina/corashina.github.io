@@ -60,7 +60,8 @@
 }
 
 .themeControl span {
-  background-color: $color-1;
+  // A swatch of the theme the button switches to.
+  background-color: var(--theme-next);
   border: 1px solid $color-bg;
   display: block;
   height: 1rem;

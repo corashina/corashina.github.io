@@ -14,23 +14,6 @@
   }
 }
 
-.hero {
-  aspect-ratio: 1 / 1.1;
-  justify-self: center;
-  max-width: 100%;
-  min-width: 0;
-  position: relative;
-  width: min(100%, 400px);
-}
-
-.heroCanvas {
-  display: block;
-  height: 100%;
-  inset: 0;
-  position: absolute;
-  width: 100%;
-}
-
 .introduction {
   min-width: 0;
 }

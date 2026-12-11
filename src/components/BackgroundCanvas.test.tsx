@@ -109,7 +109,7 @@ describe("BackgroundCanvas", () => {
   });
 
   it("keeps the calm field by default", async () => {
-    render(<BackgroundCanvas theme="dark" />);
+    render(<BackgroundCanvas theme="blue" />);
     await flushBackgroundIdle();
 
     expect(controller.setTheme).toHaveBeenLastCalledWith(
@@ -122,7 +122,7 @@ describe("BackgroundCanvas", () => {
   });
 
   it("brightens the field and moves the dimmed area left when lively", async () => {
-    const { rerender } = render(<BackgroundCanvas lively theme="dark" />);
+    const { rerender } = render(<BackgroundCanvas lively theme="blue" />);
     await flushBackgroundIdle();
     const canvas = screen.getByTestId("background-canvas");
 
@@ -132,10 +132,10 @@ describe("BackgroundCanvas", () => {
     expect(controller.setContentFocus).toHaveBeenLastCalledWith(0.3, 0.85);
     expect(canvas.style.getPropertyValue("--canvas-opacity")).toBe("0.72");
 
-    rerender(<BackgroundCanvas lively={false} theme="white" />);
+    rerender(<BackgroundCanvas lively={false} theme="light" />);
 
     expect(controller.setTheme).toHaveBeenLastCalledWith(
-      expect.objectContaining({ particle: "#7893be" }),
+      expect.objectContaining({ particle: "#8a8a8a" }),
     );
     expect(controller.setContentFocus).toHaveBeenLastCalledWith(0.5, 1);
     expect(canvas.style.getPropertyValue("--canvas-opacity")).toBe("0.18");
@@ -215,7 +215,7 @@ describe("BackgroundCanvas", () => {
       window.dispatchEvent(new MouseEvent("pointermove", { clientX: 200, clientY: 0 }));
       document.dispatchEvent(new Event("visibilitychange"));
     });
-    rerender(<BackgroundCanvas theme="white" />);
+    rerender(<BackgroundCanvas theme="light" />);
 
     expect(controller.renderStatic).toHaveBeenCalledTimes(callsAfterFailure.renderStatic);
     expect(controller.resize).toHaveBeenCalledTimes(callsAfterFailure.resize);

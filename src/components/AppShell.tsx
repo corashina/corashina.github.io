@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -27,7 +28,15 @@ import { useLocale } from "../i18n/useLocale";
 import { parseOnePagePath, sectionPath } from "../onepage/sections";
 import { useActiveSection } from "../onepage/useActiveSection";
 import styles from "../styles/layout.module.scss";
-import { applyTheme, type Theme } from "../theme/theme";
+import {
+  applyTheme,
+  nextTheme,
+  readInitialTheme,
+  readSavedTheme,
+  saveTheme,
+  watchSystemTheme,
+  type Theme,
+} from "../theme/theme";
 import { BackgroundCanvas } from "./BackgroundCanvas";
 import { Footer } from "./Footer";
 import { Navigation } from "./Navigation";
@@ -132,7 +141,7 @@ export function AppShell(): JSX.Element {
   const navigate = useNavigate();
   const nodeRef = useMemo(() => createRef<HTMLElement>(), [routeKey]);
   const transitionHistoryRef = useRef<TransitionHistory | null>(null);
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const [initialRouteReady, setInitialRouteReady] = useState(false);
   const markInitialRouteReady = useCallback(() => {
     setInitialRouteReady(true);
@@ -145,9 +154,18 @@ export function AppShell(): JSX.Element {
     );
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     applyTheme(theme, document.body);
   }, [theme]);
+
+  // Until the visitor picks a theme, follow the system light/dark setting live.
+  useEffect(
+    () =>
+      watchSystemTheme((systemTheme) => {
+        if (readSavedTheme() === null) setTheme(systemTheme);
+      }),
+    [],
+  );
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -216,7 +234,13 @@ export function AppShell(): JSX.Element {
       />
       <Navigation
         activeSection={isOnePage ? (activeSection ?? onePage.section) : null}
-        onToggleTheme={() => setTheme((current) => (current === "dark" ? "white" : "dark"))}
+        onToggleTheme={() =>
+          setTheme((current) => {
+            const next = nextTheme(current);
+            saveTheme(next);
+            return next;
+          })
+        }
         theme={theme}
       />
       <InitialRouteReadyContext.Provider value={markInitialRouteReady}>
