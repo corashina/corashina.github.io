@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { useLocalizedPath, useMessages } from "../i18n/useLocale";
+import { useMessages } from "../i18n/useLocale";
 import type { Theme } from "../theme/theme";
 import styles from "../styles/layout.module.scss";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -20,7 +20,6 @@ const links = [
 export function Navigation({ theme, onToggleTheme }: NavigationProps): JSX.Element {
   const location = useLocation();
   const messages = useMessages();
-  const localize = useLocalizedPath();
 
   return (
     <nav aria-label={messages.nav.label} className={styles.navigation}>
@@ -30,25 +29,22 @@ export function Navigation({ theme, onToggleTheme }: NavigationProps): JSX.Eleme
       </div>
       <div className={styles.menu}>
         <ul>
-          {links.map(({ end, key, to }) => {
-            const target = localize(to);
-            return (
-              <li key={to}>
-                <NavLink
-                  className={({ isActive }) => (isActive ? styles.active : undefined)}
-                  end={end}
-                  onClick={(event) => {
-                    if ((location.pathname.replace(/\/$/, "") || "/") === target) {
-                      event.preventDefault();
-                    }
-                  }}
-                  to={target}
-                >
-                  {messages.nav[key]}
-                </NavLink>
-              </li>
-            );
-          })}
+          {links.map(({ end, key, to }) => (
+            <li key={to}>
+              <NavLink
+                className={({ isActive }) => (isActive ? styles.active : undefined)}
+                end={end}
+                onClick={(event) => {
+                  if ((location.pathname.replace(/\/$/, "") || "/") === to) {
+                    event.preventDefault();
+                  }
+                }}
+                to={to}
+              >
+                {messages.nav[key]}
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </div>
     </nav>

@@ -22,8 +22,7 @@ import { CSSTransition, TransitionGroup } from "react-transition-group";
 import type { CSSTransitionClassNames } from "react-transition-group/CSSTransition";
 import { getPageMeta } from "../data/pageMeta";
 import { localizeProject, projects } from "../data/projects";
-import { localeFromPath, stripLocale } from "../i18n/locales";
-import { PageLocaleProvider } from "../i18n/useLocale";
+import { useLocale } from "../i18n/useLocale";
 import styles from "../styles/layout.module.scss";
 import { applyTheme, type Theme } from "../theme/theme";
 import { BackgroundCanvas } from "./BackgroundCanvas";
@@ -121,8 +120,7 @@ export function AppShell(): JSX.Element {
   const location = useLocation();
   const navigationType = useNavigationType();
   const outlet = useOutlet();
-  const pagePath = stripLocale(location.pathname);
-  const locale = localeFromPath(location.pathname);
+  const locale = useLocale();
   const routeKey = location.key;
   const nodeRef = useMemo(() => createRef<HTMLElement>(), [routeKey]);
   const transitionHistoryRef = useRef<TransitionHistory | null>(null);
@@ -151,6 +149,7 @@ export function AppShell(): JSX.Element {
     const meta = getPageMeta(
       location.pathname,
       projects.map((project) => localizeProject(project, locale)),
+      locale,
     );
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (description) description.content = meta.description;
@@ -194,7 +193,7 @@ export function AppShell(): JSX.Element {
 
   return (
     <div className={styles.layout}>
-      <BackgroundCanvas lively={pagePath === "/"} ready={initialRouteReady} theme={theme} />
+      <BackgroundCanvas lively={location.pathname === "/"} ready={initialRouteReady} theme={theme} />
       <Navigation
         onToggleTheme={() => setTheme((current) => (current === "dark" ? "white" : "dark"))}
         theme={theme}
@@ -221,7 +220,7 @@ export function AppShell(): JSX.Element {
               unmountOnExit
             >
               <main className={styles.route} ref={nodeRef}>
-                <PageLocaleProvider value={locale}>{outlet}</PageLocaleProvider>
+                {outlet}
               </main>
             </CSSTransition>
           </TransitionGroup>
