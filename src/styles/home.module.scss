@@ -9,7 +9,8 @@
 @media (min-width: $media-md) {
   .home {
     gap: 2.5rem;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    // TEST: no particle animation next to the introduction, so one column.
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

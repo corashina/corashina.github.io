@@ -1,13 +1,11 @@
 import { useEffect, useState, type JSX } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { ProjectCard } from "../components/ProjectCard";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { getProjectBySlug, localizeProject, projects } from "../data/projects";
 import { stripLocale } from "../i18n/locales";
 import { useLocale, useLocalizedPath, useMessages } from "../i18n/useLocale";
 import { ProjectDialog } from "../onepage/ProjectDialog";
 import { parseOnePagePath, scrollToSection } from "../onepage/sections";
 import styles from "../styles/onepage.module.scss";
-import workStyles from "../styles/work.module.scss";
 import { ContactPage } from "./ContactPage";
 import { HomePage } from "./HomePage";
 import { NotFoundPage } from "./NotFoundPage";
@@ -92,17 +90,30 @@ export function OnePage(): JSX.Element {
         {groups.map(({ title, items }) => (
           <div className={styles.group} key={title}>
             <h3 className={styles.groupTitle}>{title}</h3>
-            <div className={workStyles.grid}>
+            {/* TEST: a plain list; the image or video shows only in the project popup. */}
+            <ul className={styles.projectList}>
               {items.map((project) => (
-                <ProjectCard
-                  key={project.slug}
-                  onOpen={() =>
-                    navigate(localize(`/works/${project.slug}`), { state: { openedFromList: true } })
-                  }
-                  project={project}
-                />
+                <li key={project.slug}>
+                  <Link
+                    className={styles.projectRow}
+                    onClick={(event) => {
+                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                      event.preventDefault();
+                      navigate(localize(`/works/${project.slug}`), {
+                        state: { openedFromList: true },
+                      });
+                    }}
+                    to={localize(`/works/${project.slug}`)}
+                  >
+                    <span className={styles.projectTitle}>{project.title}</span>
+                    <span className={styles.projectDescription}>{project.description}</span>
+                    <time className={styles.projectYear} dateTime={project.startedAt}>
+                      {project.startedLabel}
+                    </time>
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </section>

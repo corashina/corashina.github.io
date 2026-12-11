@@ -1,5 +1,4 @@
 import type { JSX, ReactNode } from "react";
-import { MorphHero } from "../components/MorphHero";
 import { useMessages } from "../i18n/useLocale";
 import styles from "../styles/home.module.scss";
 
@@ -15,7 +14,6 @@ export function HomePage({ children }: { children?: ReactNode }): JSX.Element {
         ))}
         {children}
       </section>
-      <MorphHero />
     </div>
   );
 }
