@@ -66,8 +66,12 @@
   grid-column: 1 / span 2;
 }
 
+// Hover and keyboard focus turn the whole block full contrast: the name follows
+// the link colour, the description and year switch from grey.
 .projectRow:hover .projectYear,
-.projectRow:focus-visible .projectYear {
+.projectRow:focus-visible .projectYear,
+.projectRow:hover .projectDescription,
+.projectRow:focus-visible .projectDescription {
   color: $color-accent-text;
 }
 
