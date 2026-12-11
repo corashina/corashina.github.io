@@ -65,12 +65,12 @@ describe("language picked from the browser", () => {
     expect(await screen.findByRole("heading", { level: 2, name: "About me" })).toBeInTheDocument();
   });
 
-  it("keeps the name and project links on the same URLs in Polish", async () => {
+  it("keeps project links on the same URLs in Polish", async () => {
     browserLanguages("pl-PL");
     renderAt("/works");
     await screen.findByRole("heading", { level: 2, name: "Projekty" });
     const navigation = screen.getByRole("navigation", { name: "Główna nawigacja" });
-    expect(within(navigation).getByRole("link", { name: "Tomasz Zieliński" })).toHaveAttribute("href", "/");
+    expect(within(navigation).getByRole("list", { name: /kontakt/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /^Xelcode/ })).toHaveAttribute("href", "/works/xelcode");
     expect(screen.getByRole("heading", { name: "komercyjne" })).toBeInTheDocument();
   });

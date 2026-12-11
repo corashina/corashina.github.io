@@ -87,7 +87,7 @@ describe("AppShell", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders the top bar with the name, contact icons and controls", async () => {
+  it("renders the top bar with contact icons and controls, without the name", async () => {
     render(
       <MemoryRouter initialEntries={["/"]}>
         <App />
@@ -100,7 +100,8 @@ describe("AppShell", () => {
     });
     const canvas = screen.getByTestId("background-canvas");
     expect(canvas.compareDocumentPosition(navigation)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-    expect(within(navigation).getByRole("link", { name: "Tomasz Zielinski" })).toHaveAttribute("href", "/");
+    expect(within(navigation).queryByRole("link", { name: "Tomasz Zielinski" })).toBeNull();
+    expect(screen.getByText(/^My name is Tomasz Zielinski\./)).toBeInTheDocument();
     const links = within(navigation).getByRole("list", { name: "Contact links" });
     expect(
       within(links).getAllByRole("link").map((link) => [link.getAttribute("aria-label"), link.getAttribute("href")]),

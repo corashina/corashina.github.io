@@ -16,28 +16,21 @@ type NavigationProps = {
 };
 
 /**
- * The top bar: the name on the left; contact icons, the language switch and the
- * theme toggle on the right. On the one page the name scrolls back to the top.
+ * The top bar: contact icons on the left; the language switch and theme toggle on
+ * the right. The 404 page also gets a link back to the one page.
  */
 export function Navigation({ activeSection, theme, onToggleTheme }: NavigationProps): JSX.Element {
   const messages = useMessages();
-  const onePage = activeSection !== null;
 
   return (
     <nav aria-label={messages.nav.label} className={styles.navigation}>
-      <Link
-        className={styles.brand}
-        onClick={(event) => {
-          if (!onePage) return;
-          event.preventDefault();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }}
-        to="/"
-      >
-        {messages.meta.name}
-      </Link>
+      {activeSection === null && (
+        <Link className={styles.home} to="/">
+          {messages.nav.home}
+        </Link>
+      )}
+      <ContactLinks />
       <div className={styles.controls}>
-        <ContactLinks />
         <LanguageSwitch />
         <ThemeControl onToggle={onToggleTheme} theme={theme} />
       </div>
