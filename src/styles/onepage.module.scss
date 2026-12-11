@@ -314,6 +314,35 @@ ul.dialogLinks {
     grid-template-rows: auto 1fr;
     padding: 1.5rem;
   }
+
+  // Both columns end level: the media is at least 2:1 and grows (cropped, not
+  // stretched) to the height of the text beside it.
+  .dialogMedia {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .dialogMedia::before {
+    content: "";
+    grid-area: 1 / 1;
+    padding-top: 50%;
+  }
+
+  .dialogMedia > * {
+    aspect-ratio: auto;
+    grid-area: 1 / 1;
+    height: auto;
+  }
+
+  // The icons sit at the bottom, their glyphs level with the media's bottom edge.
+  .dialogText {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  ul.dialogLinks {
+    align-self: end;
+    margin-bottom: -11px;
+  }
 }
 
 // Phones: the project fills the screen like its own page.
