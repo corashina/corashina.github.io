@@ -52,7 +52,7 @@ export function MorphHero(): JSX.Element {
       colors = {
         ink: style.getPropertyValue("--hero-ink").trim() || colors.ink,
         highlight: style.getPropertyValue("--hero-hot").trim() || colors.highlight,
-        light: document.body.classList.contains("white"),
+        light: document.body.classList.contains("light"),
       };
     };
 
