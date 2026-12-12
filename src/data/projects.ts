@@ -149,52 +149,52 @@ type ProjectSlug = (typeof projectData)[number][0];
 /** Polish text for each project; titles, tools and links stay the same. */
 const polishProjectText: Record<ProjectSlug, { description: string; alt: string }> = {
   "webgl-minecraft": {
-    description: "Świat wokseli w Three.js z teksturowanymi blokami i mgłą.",
-    alt: "Widok z pierwszej osoby na teren z bloków w WebGL",
+    description: "Wokselowy świat w Three.js z teksturami bloków i mgłą.",
+    alt: "Widok z perspektywy pierwszej osoby na świat z bloków",
   },
   "endless-city": {
     description: "Nieskończone miasto low-poly w Three.js.",
     alt: "Zapętlone miasto low-poly z ruchem ulicznym w WebGL",
   },
   "flappy-pixie": {
-    description: "Gra przeglądarkowa, w której wróżka omija bambusy w dżungli, zrobiona w tydzień jako zadanie rekrutacyjne.",
-    alt: "Flappy-Pixie, gra w dżungli z przewijanym ekranem",
+    description: "Gra przeglądarkowa z przewijanym ekranem: wróżka leci przez dżunglę i omija bambusy. Zrobiłem ją w tydzień jako zadanie rekrutacyjne.",
+    alt: "Flappy-Pixie: wróżka leci przez dżunglę na przewijanym ekranie",
   },
   xelcode: {
-    description: "Procesy magazynowe i produkcyjne obsługiwane skanerami, zintegrowane z Oracle JD Edwards E1.",
+    description: "Aplikacja na skanery do procesów magazynowych i produkcyjnych, zintegrowana z Oracle JD Edwards E1.",
     alt: "Interfejs Xelcode do pracy ze skanerem",
   },
   icr: {
-    description: "Interfejsy Document AI do obsługi plików PDF, konfiguracji promptów, analizy i ustrukturyzowanych wyników.",
+    description: "Interfejs Document AI: wczytywanie plików PDF, konfiguracja promptów, analiza dokumentów i wyniki w uporządkowanej formie.",
     alt: "Interfejs Doc AI do analizy dokumentów",
   },
   workflow: {
-    description: "Moduły akceptacji i obiegu zadań do obsługi procesów biznesowych.",
+    description: "Obieg akceptacji i zadań w firmie.",
     alt: "Interfejs akceptacji w Workflow",
   },
   holiday: {
-    description: "Obsługa wniosków urlopowych i zarządzanie urlopami pracowników.",
+    description: "Wnioski urlopowe i ewidencja urlopów pracowników.",
     alt: "Interfejs Holiday do zarządzania urlopami",
   },
   einvoicing: {
-    description: "Interfejsy e-fakturowania: reguły integracji, podgląd dokumentów i logów oraz obsługa PDF/XML.",
+    description: "E-faktury w KSeF: reguły integracji, podgląd dokumentów i logów, obsługa PDF i XML.",
     alt: "Interfejs integracji eInvoicing",
   },
   xelapps: {
-    description: "Moduły konfiguracji klientów i aplikacji na platformie Xelto.",
+    description: "Moduły do zakładania klientów i konfiguracji aplikacji na platformie Xelto.",
     alt: "Interfejs konfiguracji XELapps",
   },
   "dont-sleep-with-the-fishes": {
-    description: "Gra survivalowa w przeglądarce na komputer: przeszukujesz tonący statek i zarządzasz szalupą, czekając na ratunek.",
+    description: "Survival w przeglądarce na komputery. Przeszukujesz tonący statek i dbasz o szalupę, dopóki nie nadejdzie ratunek.",
     alt: "Gra survivalowa Don't Sleep With The Fishes",
   },
   "cosmic-sugar": {
-    description: "Interaktywna symulacja cząstek w Three.js z siłami przyciągania i odpychania, którymi można rzeźbić.",
+    description: "Interaktywna symulacja cząstek w Three.js. Siłami przyciągania i odpychania można rzeźbić z cząstek kształty.",
     alt: "Symulacja cząstek Cosmic Sugar",
   },
   "mibsi-cluster-bridge": {
-    description: "Eksperymentalne narzędzia do integracji Android Auto i CarPlay z Audi Virtual Cockpit: przekazywanie nawigacji, pakiet instalacyjny i weryfikacja.",
-    alt: "Poglądowy render studyjny smartfona i cyfrowych zegarów z nawigacją",
+    description: "Eksperymentalne narzędzia, które łączą Android Auto i CarPlay z Audi Virtual Cockpit. Obejmują przesyłanie nawigacji na zegary, pakiet instalacyjny i weryfikację.",
+    alt: "Poglądowa wizualizacja smartfona i cyfrowych zegarów z nawigacją",
   },
 };
 

@@ -64,8 +64,8 @@ export type Messages = Widen<typeof en>;
 
 const pl: Messages = {
   nav: {
-    label: "Główna nawigacja",
-    home: "Start",
+    label: "Nawigacja główna",
+    home: "Strona główna",
   },
   theme: {
     toDark: "Włącz ciemny motyw",
@@ -78,8 +78,8 @@ const pl: Messages = {
   home: {
     title: "O mnie",
     intro: [
-      "Nazywam się Tomasz Zieliński. Jestem programistą z Poznania i absolwentem informatyki na University of Southampton. Od sześciu lat tworzę oprogramowanie dla firm, zarówno on-premise, jak i w chmurze. Pracuję na każdym poziomie, od Reacta po serwisy w .NET. Mam też praktyczne doświadczenie w logistyce: budowałem aplikacje na skanery magazynowe zintegrowane z systemem ERP firmy.",
-      "W domu robię gry przeglądarkowe i grafikę 3D. Dużo uwagi poświęcam AI, zarówno jako funkcji w oprogramowaniu, które dostarczam, jak i narzędziu, z którym codziennie programuję. Z dala od biurka najczęściej można mnie spotkać na siłowni albo na korcie tenisowym.",
+      "Nazywam się Tomasz Zieliński. Jestem programistą z Poznania. Skończyłem informatykę na University of Southampton. Od sześciu lat tworzę dla firm oprogramowanie, które działa na ich serwerach albo w chmurze. Piszę frontend w React i backend w .NET. Znam też logistykę od środka. Pisałem aplikacje na skanery magazynowe i integrowałem je z systemem ERP klientów.",
+      "Po godzinach piszę gry przeglądarkowe i bawię się grafiką 3D. Sporo czasu poświęcam AI. Wbudowuję ją w aplikacje, które tworzę, i codziennie używam jej przy programowaniu. Poza pracą najczęściej chodzę na siłownię albo gram w tenisa.",
     ],
   },
   works: {
@@ -92,20 +92,20 @@ const pl: Messages = {
     closeLabel: "Zamknij",
   },
   contact: {
-    linksLabel: "Linki kontaktowe",
+    linksLabel: "Kontakt",
     cv: "cv",
     cvHref: "/tomasz_zielinski_pl.pdf",
   },
   notFound: {
     title: "404",
     subtitle: "nie znaleziono",
-    body: "Ta strona nie istnieje.",
+    body: "Nie ma takiej strony.",
   },
   meta: {
     name: "Tomasz Zieliński",
     homeTitle: "Tomasz Zieliński · React, TypeScript, .NET",
     homeDescription:
-      "Sześć lat w Xelto: React, TypeScript i .NET. Skanowanie magazynowe, obieg akceptacji, e-faktury w KSeF i AI do analizy dokumentów.",
+      "Od sześciu lat w Xelto tworzę w React, TypeScript i .NET aplikacje do obsługi magazynu, obiegu akceptacji, e-faktur w KSeF i analizy dokumentów przez AI.",
     worksTitle: "Projekty",
     worksDescription:
       "Produkty komercyjne i projekty własne Tomasza Zielińskiego.",
