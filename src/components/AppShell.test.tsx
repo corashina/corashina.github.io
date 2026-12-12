@@ -9,7 +9,7 @@ import {
 import { App } from "../app/App";
 
 const sceneMocks = vi.hoisted(() => ({
-  createBackgroundScene: vi.fn(),
+  createBackgroundSceneInSteps: vi.fn(),
 }));
 
 const waitForPageHeading = async (name: string) => {
@@ -24,7 +24,7 @@ const waitForPageHeading = async (name: string) => {
 };
 
 vi.mock("../three/backgroundScene", () => ({
-  createBackgroundScene: sceneMocks.createBackgroundScene,
+  createBackgroundSceneInSteps: sceneMocks.createBackgroundSceneInSteps,
   normalizePointer: vi.fn(),
   normalizePointerSpeed: vi.fn(),
 }));
@@ -43,8 +43,8 @@ async function flushBackgroundIdle(): Promise<void> {
 
 describe("AppShell", () => {
   beforeEach(() => {
-    sceneMocks.createBackgroundScene.mockReset();
-    sceneMocks.createBackgroundScene.mockReturnValue({
+    sceneMocks.createBackgroundSceneInSteps.mockReset();
+    sceneMocks.createBackgroundSceneInSteps.mockResolvedValue({
       start: vi.fn(),
       stop: vi.fn(),
       resize: vi.fn(),
@@ -158,7 +158,7 @@ describe("AppShell", () => {
     expect(document.body).toHaveClass("light");
     expect(document.body).not.toHaveClass("dark");
     expect(document.body.style.colorScheme).toBe("light");
-    const controller = sceneMocks.createBackgroundScene.mock.results[0]?.value;
+    const controller = await sceneMocks.createBackgroundSceneInSteps.mock.results[0]?.value;
     expect(controller.setTheme).toHaveBeenLastCalledWith(
       expect.objectContaining({ background: "#ffffff" }),
     );

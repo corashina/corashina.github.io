@@ -72,6 +72,18 @@ const defaultDependencies: BackgroundSceneDependencies = {
   cancelFrame: (handle) => window.cancelAnimationFrame(handle),
 };
 
+/** Lets the browser handle input and paint before the next start-up step. */
+export const yieldToMain = (): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(resolve, 0);
+  });
+
+/** Shader warm-up for each controller, kept out of the public controller API. */
+const shaderWarmUps = new WeakMap<
+  BackgroundController,
+  (pause: () => Promise<void>) => Promise<void>
+>();
+
 const SAMPLE_FRAMES = 90;
 const SLOW_FRAME_MS = 22;
 const REQUIRED_SLOW_FRAMES = 45;
@@ -394,5 +406,81 @@ export function createBackgroundScene(
     throw error;
   }
 
+  shaderWarmUps.set(controller, async (pause) => {
+    try {
+      // compileAsync lets the GPU driver link the shaders without blocking the
+      // page, where the browser supports it.
+      if (typeof renderer.compileAsync === "function") {
+        await renderer.compileAsync(scene, camera);
+      }
+      // The first draw of each part still uploads its buffers and finishes its
+      // shader, so draw the parts one at a time into a single pixel. Nothing
+      // visible is drawn; the first real frame then has no set-up left to do.
+      const parts = [...field.group.children];
+      renderer.setScissor(0, 0, 1, 1);
+      renderer.setScissorTest(true);
+      try {
+        for (const part of parts) {
+          if (disposed) return;
+          parts.forEach((other) => {
+            other.visible = other === part;
+          });
+          renderer.render(scene, camera);
+          await pause();
+        }
+      } finally {
+        parts.forEach((part) => {
+          part.visible = true;
+        });
+        if (!disposed) renderer.setScissorTest(false);
+      }
+    } catch (error) {
+      reportFailure(error);
+    }
+  });
+
+  return controller;
+}
+
+/**
+ * Creates the same scene as createBackgroundScene, but in separate steps
+ * (renderer, particle field, shaders) with a pause between them, so start-up
+ * never blocks the page in one long task.
+ */
+export async function createBackgroundSceneInSteps(
+  canvas: HTMLCanvasElement,
+  options: BackgroundSceneOptions & { pause?: () => Promise<void> } = {},
+): Promise<BackgroundController> {
+  const { pause = yieldToMain, ...sceneOptions } = options;
+  const createRenderer = sceneOptions.createRenderer ?? defaultDependencies.createRenderer;
+  const createField = sceneOptions.createField ?? createParticleField;
+  const onFailure = sceneOptions.onFailure ?? (() => undefined);
+
+  await pause();
+  let renderer: THREE.WebGLRenderer;
+  try {
+    renderer = createRenderer(canvas);
+  } catch (error) {
+    onFailure(error);
+    throw error;
+  }
+
+  await pause();
+  let field: ParticleFieldController;
+  try {
+    field = createField("high");
+  } catch (error) {
+    renderer.dispose();
+    onFailure(error);
+    throw error;
+  }
+
+  await pause();
+  const controller = createBackgroundScene(canvas, {
+    ...sceneOptions,
+    createRenderer: () => renderer,
+    createField: () => field,
+  });
+  await shaderWarmUps.get(controller)?.(pause);
   return controller;
 }
