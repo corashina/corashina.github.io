@@ -21,12 +21,11 @@ describe("self-hosted fonts", () => {
     }
   });
 
-  it("preloads the IBM Plex Sans Latin files (Polish letters too) with CORS so the preload is reused", () => {
-    for (const file of ["latin1", "latin2"]) {
-      const href = `/fonts/ibm-plex-sans-regular-${file}-v2.0.0.woff2`;
-      expect(indexHtml).toContain(`<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`);
-      expect(globalStyles).toContain(`url("${href}")`);
-    }
+  it("preloads the one Instrument Sans file (Latin and Polish) with CORS so the preload is reused", () => {
+    expect(indexHtml).toMatch(
+      /<link rel="preload" href="\/fonts\/instrument-sans-latin-pl-v4\.woff2" as="font" type="font\/woff2" crossorigin \/>/,
+    );
+    expect(globalStyles).toContain('url("/fonts/instrument-sans-latin-pl-v4.woff2")');
   });
 
   it("covers every Polish letter and the arrows the page uses", () => {
