@@ -230,21 +230,25 @@
 .dialogClose {
   align-items: center;
   background: none;
-  border: 1px solid $color-25;
-  color: $color-1;
+  border: none;
+  color: $color-muted-text;
   cursor: pointer;
   display: flex;
   flex: none;
   height: 44px;
   justify-content: center;
+  // The 44px tap area stays; the cross itself lines up with the text's right edge.
+  margin-right: -13px;
   padding: 0;
-  transition: border-color 150ms ease-in-out;
+  transition: color 150ms ease-in-out;
   width: 44px;
 }
 
+// No frame around the cross: it is grey and turns full black or white on hover
+// and keyboard focus.
 .dialogClose:hover,
 .dialogClose:focus-visible {
-  border-color: $color-3;
+  color: $color-accent-text;
   text-decoration: none;
 }
 

@@ -64,7 +64,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
             </button>
           </header>
           <div className={styles.dialogMedia}>
-            <ProjectMedia interactive loadingMode="eager" media={shown.media} />
+            <ProjectMedia autoPlay interactive loadingMode="eager" media={shown.media} />
           </div>
           <div className={styles.dialogText}>
             <p className={styles.dialogDescription}>{shown.description}</p>

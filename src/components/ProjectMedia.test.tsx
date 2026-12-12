@@ -136,6 +136,35 @@ describe("ProjectMedia", () => {
     expect(video).toHaveProperty("currentTime", 0);
   });
 
+  it("starts an autoplay video at once, muted, looped and inline, and keeps it playing on mouse leave", () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    render(<ProjectMedia autoPlay interactive loadingMode="eager" media={videoMedia} />);
+
+    const video = screen.getByLabelText("Demo interface") as HTMLVideoElement;
+    expect(video).toHaveAttribute("src", "/portfolio/demo.mp4");
+    expect(video.muted).toBe(true);
+    expect(video.loop).toBe(true);
+    expect(video).toHaveAttribute("playsinline");
+    expect(play).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("group")).not.toBeInTheDocument();
+
+    fireEvent.mouseLeave(video.parentElement!);
+    fireEvent.blur(video.parentElement!);
+    expect(pause).not.toHaveBeenCalled();
+  });
+
+  it("keeps the poster still for reduced motion and plays only on hover", () => {
+    setReducedMotion(true);
+    const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    render(<ProjectMedia autoPlay interactive loadingMode="eager" media={videoMedia} />);
+
+    expect(play).not.toHaveBeenCalled();
+    const surface = screen.getByRole("group", { name: "Demo interface video preview" });
+    fireEvent.mouseEnter(surface);
+    expect(play).toHaveBeenCalledOnce();
+  });
+
   it("restores the poster after video failure and blocks later play calls", () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
     renderInteractive("eager");
