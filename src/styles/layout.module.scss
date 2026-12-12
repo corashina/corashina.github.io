@@ -187,6 +187,11 @@
   width: 20px;
 }
 
+// Line icons (the CV one) stay unfilled; links fill icons with currentColor elsewhere.
+.contactLinks svg[fill="none"] {
+  fill: none;
+}
+
 // On phones the theme button is 36px wide around a 16px square: pull it left so the
 // square lines up with the page text.
 @media (max-width: ($media-sm - 1px)) {
