@@ -165,9 +165,9 @@ describe("stepped background start-up", () => {
     const pause = vi.fn(async () => {
       steps.push("pause");
     });
-    const createRenderer = vi.fn((canvas: HTMLCanvasElement) => {
+    const createRenderer = vi.fn(() => {
       steps.push("renderer");
-      return setup.dependencies.createRenderer(canvas);
+      return setup.dependencies.createRenderer();
     });
     const createField = vi.fn((tier: Parameters<typeof createParticleField>[0]) => {
       steps.push("field");

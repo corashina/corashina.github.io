@@ -1,20 +1,16 @@
-import { lazy, Suspense, useEffect, type JSX } from "react";
+import { useEffect, type JSX } from "react";
 import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { AppShell, InitialRouteContent } from "../components/AppShell";
 import { stripPolishPrefix } from "../i18n/locales";
+import type { Locale } from "../i18n/locales";
 import { LocaleProvider, useSetLocale } from "../i18n/useLocale";
+import { NotFoundPage } from "../pages/NotFoundPage";
+import { OnePage } from "../pages/OnePage";
 
-const OnePage = lazy(() =>
-  import("../pages/OnePage").then(({ OnePage }) => ({ default: OnePage })),
-);
-const NotFoundPage = lazy(() =>
-  import("../pages/NotFoundPage").then(({ NotFoundPage }) => ({ default: NotFoundPage })),
-);
-
+// The page ships in the main bundle: it is the whole site, and loading it
+// separately made the footer jump down once it arrived.
 const withRouteFallback = (page: JSX.Element): JSX.Element => (
-  <Suspense fallback={<span aria-hidden="true" />}>
-    <InitialRouteContent>{page}</InitialRouteContent>
-  </Suspense>
+  <InitialRouteContent>{page}</InitialRouteContent>
 );
 
 /**
@@ -32,9 +28,10 @@ function LegacyPolishPath(): null {
   return null;
 }
 
-export function App(): JSX.Element {
+/** `locale` fixes the language (the build uses it to write each page's HTML). */
+export function App({ locale }: { locale?: Locale } = {}): JSX.Element {
   return (
-    <LocaleProvider>
+    <LocaleProvider locale={locale}>
       <Routes>
         <Route path="pl/*" element={<LegacyPolishPath />} />
         <Route element={<AppShell />}>
