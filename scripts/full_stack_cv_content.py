@@ -211,7 +211,7 @@ CV_DATA = CvData(
                     Project(
                         "XELapps",
                         "2024–2026",
-                        "React, TypeScript, React Native/Expo, Flutter",
+                        "React, TypeScript, React Native/Expo, Android, Flutter",
                         "Worked on user and application setup and JWT sign-in for the web shell "
                         "that hosts our React business apps, and on SSO sign-in and EAS store "
                         "releases for the Expo app that covers our products.",
@@ -219,7 +219,7 @@ CV_DATA = CvData(
                     Project(
                         "Document AI / ICR",
                         "2025–2026",
-                        "C#, .NET, Azure Functions, Azure SQL, React, TypeScript",
+                        "C#, .NET, Azure Functions, Azure SQL, Gemini, GCP, React, TypeScript",
                         "Co-developed the .NET 8 service on Azure Functions that reads emailed "
                         "invoices with Gemini (Vertex AI) and sends structured JSON to client "
                         "webhooks, matching supplier layouts with embeddings and Azure SQL vector "
@@ -228,7 +228,7 @@ CV_DATA = CvData(
                     Project(
                         "e-Invoicing / KSeF",
                         "2024–2026",
-                        "XSLT/XML, React, TypeScript",
+                        "React, TypeScript, C#, .NET, XSLT, KSeF",
                         "Created the XSLT templates that render FA(3) invoice XML as HTML and PDF "
                         "previews, and built parts of the React dashboard and integration rules for "
                         "sending and receiving invoices through Poland's KSeF.",
@@ -236,7 +236,7 @@ CV_DATA = CvData(
                     Project(
                         "Approval workflows",
                         "2024–2026",
-                        "React, TypeScript",
+                        "React, TypeScript, C#, .NET",
                         "Helped build the designer clients use to set up approval chains for "
                         "invoices, purchase orders and holiday requests. Approvers act from the web, mobile swipe cards or "
                         "email.",
@@ -284,7 +284,7 @@ CV_DATA = CvData(
         Project(
             "MIBSI Cluster Bridge",
             "2026",
-            "Java, QNX, Android Auto, CarPlay",
+            "Java, Python, QNX, Android Auto, CarPlay",
             "Integrated Android Auto and CarPlay with the Audi instrument cluster on MIB2 "
             "firmware, using Java modules on QNX.",
             "https://github.com/corashina/mibsi-cluster-bridge",
@@ -365,7 +365,7 @@ POLISH_CV_DATA = replace(
                     Project(
                         "XELapps",
                         "2024–2026",
-                        "React, TypeScript, React Native/Expo, Flutter",
+                        "React, TypeScript, React Native/Expo, Android, Flutter",
                         "Pracowałem nad konfiguracją użytkowników i aplikacji oraz logowaniem JWT "
                         "w webowej powłoce dla naszych aplikacji biznesowych w React. W aplikacji "
                         "Expo, która obsługuje nasze produkty, robiłem logowanie SSO "
@@ -374,7 +374,7 @@ POLISH_CV_DATA = replace(
                     Project(
                         "Document AI / ICR",
                         "2025–2026",
-                        "C#, .NET, Azure Functions, Azure SQL, React, TypeScript",
+                        "C#, .NET, Azure Functions, Azure SQL, Gemini, GCP, React, TypeScript",
                         "Współtworzyłem usługę .NET 8 (Azure Functions), która czyta faktury z "
                         "e-maili przez Gemini (Vertex AI) i wysyła ustrukturyzowany JSON do "
                         "webhooków klientów. Układ dokumentu dostawcy rozpoznaje przez embeddingi "
@@ -384,7 +384,7 @@ POLISH_CV_DATA = replace(
                     Project(
                         "E-fakturowanie / KSeF",
                         "2024–2026",
-                        "XSLT/XML, React, TypeScript",
+                        "React, TypeScript, C#, .NET, XSLT, KSeF",
                         "Stworzyłem szablony XSLT, które zamieniają XML faktur FA(3) na podglądy "
                         "HTML i PDF. Budowałem też część panelu React i reguły integracji do "
                         "wysyłania i odbierania faktur przez KSeF.",
@@ -392,7 +392,7 @@ POLISH_CV_DATA = replace(
                     Project(
                         "Obieg akceptacji",
                         "2024–2026",
-                        "React, TypeScript",
+                        "React, TypeScript, C#, .NET",
                         "Współtworzyłem kreator, w którym klienci ustawiają ścieżki akceptacji "
                         "faktur, zamówień zakupu i wniosków urlopowych. Akceptujący decydują w przeglądarce, w aplikacji mobilnej "
                         "(przesuwane karty) lub e-mailem.",
@@ -440,7 +440,7 @@ POLISH_CV_DATA = replace(
         Project(
             "MIBSI Cluster Bridge",
             "2026",
-            "Java, QNX, Android Auto, CarPlay",
+            "Java, Python, QNX, Android Auto, CarPlay",
             "Połączyłem Android Auto i CarPlay z cyfrowymi zegarami Audi na oprogramowaniu "
             "MIB2, używając modułów w Javie działających na QNX.",
             "https://github.com/corashina/mibsi-cluster-bridge",
