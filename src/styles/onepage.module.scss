@@ -271,30 +271,17 @@
   text-align: left;
 }
 
-// Icon links: 44px targets around 22px glyphs; the first glyph lines up with the text.
 ul.dialogLinks {
   display: flex;
   flex-wrap: wrap;
+  gap: 0 1.5rem;
   list-style: none;
-  margin: -0.25rem 0 0 -11px;
+  margin: 0;
   padding: 0;
 }
 
 .dialogLinks li {
   margin: 0;
-}
-
-.dialogLinks a {
-  align-items: center;
-  display: flex;
-  height: 44px;
-  justify-content: center;
-  width: 44px;
-}
-
-.dialogLinks svg {
-  height: 22px;
-  width: 22px;
 }
 
 // Inside the dialog the reader already chose the project: show it in colour.
@@ -334,14 +321,14 @@ ul.dialogLinks {
     height: auto;
   }
 
-  // The icons sit at the bottom, their glyphs level with the media's bottom edge.
+  // The links sit at the bottom, level with the media's bottom edge.
   .dialogText {
     grid-template-rows: auto auto 1fr;
   }
 
   ul.dialogLinks {
     align-self: end;
-    margin-bottom: -11px;
+    line-height: 1.2;
   }
 }
 

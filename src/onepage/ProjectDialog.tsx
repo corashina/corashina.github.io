@@ -1,7 +1,5 @@
 import { useEffect, useRef, type JSX } from "react";
-import type { IconType } from "react-icons";
-import { FaGithub } from "react-icons/fa";
-import { FaArrowUpRightFromSquare, FaPlay, FaXmark } from "react-icons/fa6";
+import { FaXmark } from "react-icons/fa6";
 import { ProjectMedia } from "../components/ProjectMedia";
 import type { Project } from "../data/projects";
 import type { Messages } from "../i18n/messages";
@@ -70,11 +68,9 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
               ))}
             </ul>
             <ul className={styles.dialogLinks}>
-              {links.map(({ href, label, Icon }) => (
+              {links.map(({ href, label }) => (
                 <li key={href}>
-                  <a aria-label={label} href={href} title={label}>
-                    <Icon aria-hidden="true" />
-                  </a>
+                  <a href={href}>{label}</a>
                 </li>
               ))}
             </ul>
@@ -85,16 +81,16 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
   );
 }
 
-type ProjectLink = { href: string; label: string; Icon: IconType };
+type ProjectLink = { href: string; label: string };
 
-/** The source link (GitHub or the product's page) and the playable build, as icons. */
+/** The source link (GitHub or the product's page) and the playable build. */
 function projectLinks(project: Project, works: Messages["works"]): ProjectLink[] {
   const onGithub = new URL(project.sourceUrl).hostname === "github.com";
   const links: ProjectLink[] = [
     onGithub
-      ? { href: project.sourceUrl, label: "GitHub", Icon: FaGithub }
-      : { href: project.sourceUrl, label: works.productLabel, Icon: FaArrowUpRightFromSquare },
+      ? { href: project.sourceUrl, label: works.githubLink }
+      : { href: project.sourceUrl, label: works.productLink },
   ];
-  if (project.demoUrl) links.push({ href: project.demoUrl, label: works.playLabel, Icon: FaPlay });
+  if (project.demoUrl) links.push({ href: project.demoUrl, label: works.playLink });
   return links;
 }

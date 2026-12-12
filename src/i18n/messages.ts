@@ -29,8 +29,9 @@ const en = {
     title: "Work",
     commercial: "commercial",
     personal: "personal",
-    productLabel: "Product overview",
-    playLabel: "Play",
+    productLink: "Product overview →",
+    githubLink: "github →",
+    playLink: "play →",
     closeLabel: "Close",
   },
   contact: {
@@ -91,8 +92,9 @@ const pl: Messages = {
     title: "Projekty",
     commercial: "komercyjne",
     personal: "własne",
-    productLabel: "Opis produktu",
-    playLabel: "Zagraj",
+    productLink: "Opis produktu →",
+    githubLink: "github →",
+    playLink: "zagraj →",
     closeLabel: "Zamknij",
   },
   contact: {
