@@ -22,9 +22,9 @@ export type Project = {
 };
 
 const projectData = [
-  ["webgl-minecraft", "WebGL-Minecraft", "You fly in first person over terrain made of blocks.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/webgl-minecraft.mp4", "https://github.com/corashina/webgl-minecraft"],
-  ["endless-city", "Endless-City", "A low-poly city with cars on its streets. The city repeats, so the camera never reaches an edge.", ["javascript", "three.js", "webgl", "gltf"], "2018", "/portfolio/endless-city.mp4", "https://github.com/corashina/endless-city"],
-  ["flappy-pixie", "Flappy-Pixie", "A side-scrolling browser game. A pixie flies through a jungle and dodges bamboo poles. I built it in one week for a job interview.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/flappy-pixie.mp4", "https://github.com/corashina/flappy-pixie"],
+  ["webgl-minecraft", "WebGL-Minecraft", "A voxel world in three.js with textured blocks and fog.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/webgl-minecraft.mp4", "https://github.com/corashina/webgl-minecraft"],
+  ["endless-city", "Endless-City", "An infinite low-poly city in three.js.", ["javascript", "three.js", "webgl", "gltf"], "2018", "/portfolio/endless-city.mp4", "https://github.com/corashina/endless-city"],
+  ["flappy-pixie", "Flappy-Pixie", "Side-scrolling browser game about a pixie dodging bamboo through a jungle, built in one week for a job interview task.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/flappy-pixie.mp4", "https://github.com/corashina/flappy-pixie"],
   ["xelcode", "Xelcode", "Scanner-driven warehouse and manufacturing workflows integrated with Oracle JD Edwards E1.", ["react", "javascript", "java", "kotlin", "android", "oracle jd edwards"], "2020–2026", "/portfolio/xelcode.mp4", "https://xelcode.com/product/"],
   ["icr", "Doc AI", "Document-AI interfaces for PDF handling, prompt configuration, analysis, and structured results.", ["c#", ".net", "azure functions", "azure sql", "gemini", "react", "typescript"], "2025–2026", "/portfolio/doc_ai.mp4", "https://xelto.ai/en/live-demo"],
   ["workflow", "Workflow", "Approval and operational workflow modules for business-process handling.", ["react", "typescript", "rest api"], "2024–2026", "/portfolio/workflow.mp4", "https://xelto.ai/en/live-demo"],
@@ -38,7 +38,7 @@ const projectData = [
 
 const projectMediaAlt: Record<string, string> = {
   "webgl-minecraft": "First-person view over block terrain in WebGL",
-  "endless-city": "Low-poly city with cars on its streets",
+  "endless-city": "Looping low-poly WebGL city with traffic",
   "flappy-pixie": "Flappy-Pixie side-scrolling jungle game",
   xelcode: "Xelcode scanner workflow interface",
   icr: "Doc AI document analysis interface",
@@ -149,15 +149,15 @@ type ProjectSlug = (typeof projectData)[number][0];
 /** Polish text for each project; titles, tools and links stay the same. */
 const polishProjectText: Record<ProjectSlug, { description: string; alt: string }> = {
   "webgl-minecraft": {
-    description: "Latasz w widoku z pierwszej osoby nad terenem zbudowanym z bloków.",
+    description: "Świat wokseli w Three.js z teksturowanymi blokami i mgłą.",
     alt: "Widok z pierwszej osoby na teren z bloków w WebGL",
   },
   "endless-city": {
-    description: "Miasto low-poly z samochodami na ulicach. Miasto się powtarza, więc kamera nigdy nie dociera do krawędzi.",
-    alt: "Miasto low-poly z samochodami na ulicach",
+    description: "Nieskończone miasto low-poly w Three.js.",
+    alt: "Zapętlone miasto low-poly z ruchem ulicznym w WebGL",
   },
   "flappy-pixie": {
-    description: "Gra przeglądarkowa z przewijanym ekranem. Wróżka leci przez dżunglę i omija bambusowe tyczki. Zrobiłem ją w tydzień jako zadanie rekrutacyjne.",
+    description: "Gra przeglądarkowa, w której wróżka omija bambusy w dżungli, zrobiona w tydzień jako zadanie rekrutacyjne.",
     alt: "Flappy-Pixie, gra w dżungli z przewijanym ekranem",
   },
   xelcode: {
