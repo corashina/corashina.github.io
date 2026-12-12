@@ -6,8 +6,6 @@ const en = {
   nav: {
     label: "Primary navigation",
     home: "Home",
-    work: "Work",
-    contact: "Contact",
   },
   theme: {
     toDark: "Switch to dark theme",
@@ -35,8 +33,6 @@ const en = {
     closeLabel: "Close",
   },
   contact: {
-    title: "Contact",
-    findMe: "find me",
     linksLabel: "Contact links",
     cv: "cv",
     /** The CV file in this language. */
@@ -70,8 +66,6 @@ const pl: Messages = {
   nav: {
     label: "Główna nawigacja",
     home: "Start",
-    work: "Projekty",
-    contact: "Kontakt",
   },
   theme: {
     toDark: "Włącz ciemny motyw",
@@ -98,8 +92,6 @@ const pl: Messages = {
     closeLabel: "Zamknij",
   },
   contact: {
-    title: "Kontakt",
-    findMe: "znajdź mnie",
     linksLabel: "Linki kontaktowe",
     cv: "cv",
     cvHref: "/tomasz_zielinski_pl.pdf",

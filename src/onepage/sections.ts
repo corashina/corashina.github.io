@@ -2,8 +2,8 @@ import { getProjectBySlug } from "../data/projects";
 
 /** The one-page layout's sections, in scroll order, and the old route each replaces. */
 export const sections = [
-  { id: "home", path: "/", navKey: "home" },
-  { id: "work", path: "/works", navKey: "work" },
+  { id: "home", path: "/" },
+  { id: "work", path: "/works" },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];

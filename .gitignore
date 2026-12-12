@@ -2,21 +2,12 @@
 *.log
 *.err
 npm-debug.log.*
-yarn.lock
 
 node_modules/
-public/
 dist/
 __pycache__/
 *.py[cod]
-.cache/
-.intermediate-representation/
-.gatsby-context.js
 tsconfig.tsbuildinfo
-
-.vscode/
-.prettierrc
-.eslintrc.js
 
 # Local agent and Superpowers-generated working files
 /.agents/
