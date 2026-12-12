@@ -37,6 +37,8 @@ const en = {
     cv: "cv",
     /** The CV file in this language. */
     cvHref: "/tomasz_zielinski.pdf",
+    /** Shown under the mail icon after the address is copied. */
+    emailCopied: "Copied",
   },
   notFound: {
     title: "404",
@@ -95,6 +97,7 @@ const pl: Messages = {
     linksLabel: "Kontakt",
     cv: "cv",
     cvHref: "/tomasz_zielinski_pl.pdf",
+    emailCopied: "Skopiowano",
   },
   notFound: {
     title: "404",
