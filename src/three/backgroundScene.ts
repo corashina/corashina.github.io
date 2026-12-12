@@ -37,29 +37,31 @@ export type BackgroundSceneOptions = Partial<BackgroundSceneDependencies> & {
   hardwareConcurrency?: number;
   onFailure?(error: unknown): void;
   staticQuality?: QualityTier;
+  /** Defaults to isSoftwareRenderer: when true, start() draws one still frame instead of animating. */
+  drawsInSoftware?(renderer: THREE.WebGLRenderer): boolean;
 };
 
 export const capPixelRatio = (value: number): number =>
   Math.min(Math.max(value, 1), 1.5);
 
-export const normalizePointer = (
-  clientX: number,
-  clientY: number,
-  rect: DOMRect,
-): { x: number; y: number } => ({
-  x: ((clientX - rect.left) / rect.width) * 2 - 1,
-  y: 1 - ((clientY - rect.top) / rect.height) * 2,
-});
+export { normalizePointer, normalizePointerSpeed } from "./pointer";
 
-export function normalizePointerSpeed(
-  deltaX: number,
-  deltaY: number,
-  deltaMs: number,
-  rect: DOMRect,
-): number {
-  if (deltaMs <= 0 || rect.width <= 0 || rect.height <= 0) return 0;
-  const normalizedDistance = Math.hypot(deltaX / rect.width, deltaY / rect.height);
-  return Math.min(normalizedDistance / (deltaMs / 1_000), 1);
+/**
+ * True when the browser draws WebGL on the CPU (no GPU, as in Lighthouse and
+ * PageSpeed Insights, or with hardware acceleration off). Animating there costs
+ * the whole page, so the background shows one still frame instead.
+ */
+export function isSoftwareRenderer(renderer: THREE.WebGLRenderer): boolean {
+  try {
+    const gl = renderer.getContext();
+    const debugInfo = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(
+      gl.getParameter(debugInfo ? debugInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "",
+    );
+    return /swiftshader|llvmpipe|softpipe|software|basic render driver/i.test(name);
+  } catch {
+    return false;
+  }
 }
 
 const defaultDependencies: BackgroundSceneDependencies = {
@@ -114,6 +116,7 @@ export function createBackgroundScene(
     onFailure(error);
     throw error;
   }
+  const still = (options.drawsInSoftware ?? isSoftwareRenderer)(renderer);
   let field: ParticleFieldController | undefined;
   let scene: THREE.Scene;
   let camera: THREE.PerspectiveCamera;
@@ -307,11 +310,27 @@ export function createBackgroundScene(
     if (running && !disposed) frameHandle = requestFrame(animate);
   };
 
+  /** The frame shown instead of the animation when drawing in software. */
+  const drawStill = (): void => {
+    if (!still || !running || disposed) return;
+    try {
+      applyTargets(1, 1);
+      field.setTime(18);
+      renderer.render(scene, camera);
+    } catch (error) {
+      reportFailure(error);
+    }
+  };
+
   const controller: BackgroundController = {
     start(): void {
       if (running || disposed) return;
       running = true;
       previousTimestamp = null;
+      if (still) {
+        drawStill();
+        return;
+      }
       frameHandle = requestFrame(animate);
     },
     stop(): void {
@@ -325,6 +344,7 @@ export function createBackgroundScene(
       contentCenterX = centerX;
       contentScale = scale;
       applyContentMask();
+      drawStill();
     },
     resize(width: number, height: number, pixelRatio: number): void {
       const safeWidth = Math.max(width, 1);
@@ -350,9 +370,10 @@ export function createBackgroundScene(
         field.setQuality(qualityTier);
         field.setQualityMix(QUALITY_MIX[qualityTier]);
       } else if (QUALITY_MIX[selectedTier] < QUALITY_MIX[qualityTier]) {
-        if (running) beginQualityTransition(selectedTier);
+        if (running && !still) beginQualityTransition(selectedTier);
         else applyLowestQualityImmediately(selectedTier);
       }
+      drawStill();
     },
     setPointer(x: number, y: number, speed: number): void {
       pointerTarget.set(x, y);
@@ -364,6 +385,7 @@ export function createBackgroundScene(
       connectionTarget.set(theme.connection);
       clearTarget.set(theme.background);
       field.setBlendMode(theme.blendMode);
+      drawStill();
     },
     renderStatic(): void {
       if (disposed) return;

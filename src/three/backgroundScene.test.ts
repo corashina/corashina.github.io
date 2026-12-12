@@ -1,6 +1,10 @@
 import * as THREE from "three";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createBackgroundScene, createBackgroundSceneInSteps } from "./backgroundScene";
+import {
+  createBackgroundScene,
+  createBackgroundSceneInSteps,
+  isSoftwareRenderer,
+} from "./backgroundScene";
 import { createParticleField } from "./particleField";
 
 afterEach(() => {
@@ -214,5 +218,69 @@ describe("stepped background start-up", () => {
 
     expect(setup.renderer.dispose).toHaveBeenCalledOnce();
     expect(setup.onFailure).toHaveBeenCalledExactlyOnceWith(error);
+  });
+});
+
+describe("software-drawn WebGL", () => {
+  const rendererNamed = (name: string) =>
+    ({
+      getContext: () => ({
+        RENDERER: 0x1f01,
+        getExtension: () => ({ UNMASKED_RENDERER_WEBGL: 0x9246 }),
+        getParameter: (parameter: number) => (parameter === 0x9246 ? name : "WebKit WebGL"),
+      }),
+    }) as unknown as THREE.WebGLRenderer;
+
+  it("recognises CPU renderers", () => {
+    expect(
+      isSoftwareRenderer(
+        rendererNamed("ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)"),
+      ),
+    ).toBe(true);
+    expect(isSoftwareRenderer(rendererNamed("llvmpipe (LLVM 15.0.7, 256 bits)"))).toBe(true);
+    expect(isSoftwareRenderer(rendererNamed("ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)"))).toBe(false);
+    expect(isSoftwareRenderer({} as THREE.WebGLRenderer)).toBe(false);
+  });
+
+  it("draws one still frame instead of animating, and redraws it on changes", () => {
+    const setup = createSceneSetup();
+    const controller = createBackgroundScene(setup.canvas, {
+      ...setup.dependencies,
+      drawsInSoftware: () => true,
+    });
+    controller.resize(800, 600, 1);
+    expect(setup.renderer.render).not.toHaveBeenCalled();
+
+    controller.start();
+    expect(setup.dependencies.requestFrame).not.toHaveBeenCalled();
+    expect(setup.renderer.render).toHaveBeenCalledTimes(1);
+
+    controller.setTheme({
+      background: "#ffffff",
+      blendMode: "normal",
+      particle: "#8a8a8a",
+      signal: "#111111",
+      connection: "#c2c2c2",
+    });
+    controller.resize(900, 600, 1);
+    controller.setPointer(0.5, 0.5, 1);
+    expect(setup.renderer.render).toHaveBeenCalledTimes(3);
+    expect(setup.dependencies.requestFrame).not.toHaveBeenCalled();
+
+    controller.stop();
+    controller.resize(1000, 600, 1);
+    expect(setup.renderer.render).toHaveBeenCalledTimes(3);
+    controller.dispose();
+  });
+
+  it("animates as before on a GPU", () => {
+    const setup = createSceneSetup();
+    const controller = createBackgroundScene(setup.canvas, {
+      ...setup.dependencies,
+      drawsInSoftware: () => false,
+    });
+    controller.start();
+    expect(setup.dependencies.requestFrame).toHaveBeenCalledOnce();
+    controller.dispose();
   });
 });
