@@ -141,6 +141,9 @@
   color: $color-1;
   max-height: calc(100svh - 4rem);
   max-width: min(860px, calc(100vw - 2rem));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0;
   width: 100%;
 }
@@ -184,35 +187,101 @@
   }
 }
 
+// Header (title, year, close) and text sit to the right of the media on wide
+// screens, and stack under each other on narrow ones. The close button is part of
+// the header row, so a long title wraps beside it instead of running under it.
 .dialogBody {
   display: grid;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  position: relative;
+  gap: 1rem;
+  grid-template-areas:
+    "header"
+    "media"
+    "text";
+  padding: 1rem 1.25rem 1.5rem;
 }
 
-.dialogBody p {
-  text-align: left;
+.dialogHeader {
+  align-items: flex-start;
+  display: flex;
+  gap: 0.75rem;
+  grid-area: header;
+  min-width: 0;
+}
+
+.dialogHeading {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.35rem;
 }
 
 .dialogTitle {
   font-size: 1.5rem;
-  margin: 0 0 0.5rem;
+  line-height: 1.25;
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
+.dialogYear {
+  color: $color-muted-text;
+  margin: 0.25rem 0 0;
+}
+
+// 44px target, flush with the header's right edge.
 .dialogClose {
-  background: $color-bg;
+  align-items: center;
+  background: none;
   border: 1px solid $color-25;
   color: $color-1;
   cursor: pointer;
-  font-size: 1.5rem;
+  display: flex;
+  flex: none;
   height: 44px;
-  line-height: 1;
-  position: absolute;
-  right: 0.75rem;
-  top: 0.75rem;
+  justify-content: center;
+  padding: 0;
+  transition: border-color 150ms ease-in-out;
   width: 44px;
-  z-index: 1;
+}
+
+.dialogClose:hover,
+.dialogClose:focus-visible {
+  border-color: $color-3;
+  text-decoration: none;
+}
+
+.dialogClose svg {
+  height: 18px;
+  width: 18px;
+}
+
+.dialogMedia {
+  grid-area: media;
+  min-width: 0;
+}
+
+.dialogText {
+  display: grid;
+  gap: 1rem;
+  grid-area: text;
+  min-width: 0;
+}
+
+.dialogText p.dialogDescription {
+  margin: 0;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+ul.dialogLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dialogLinks li {
+  margin: 0;
 }
 
 // Inside the dialog the reader already chose the project: show it in colour.
@@ -221,13 +290,49 @@
   filter: none;
 }
 
-@media (min-width: $media-sm) {
+@media (min-width: $media-md) {
   .dialogBody {
-    grid-template-columns: 3fr 2fr;
+    align-content: start;
+    column-gap: 1.75rem;
+    grid-template-areas:
+      "media header"
+      "media text";
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    padding: 1.5rem;
+  }
+
+  // Both columns end level: the media is at least 2:1 and grows (cropped, not
+  // stretched) to the height of the text beside it.
+  .dialogMedia {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .dialogMedia::before {
+    content: "";
+    grid-area: 1 / 1;
+    padding-top: 50%;
+  }
+
+  .dialogMedia > * {
+    aspect-ratio: auto;
+    grid-area: 1 / 1;
+    height: auto;
+  }
+
+  // The links sit at the bottom, level with the media's bottom edge.
+  .dialogText {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  ul.dialogLinks {
+    align-self: end;
+    line-height: 1.2;
   }
 }
 
-// Phones: the project fills the screen like its own page, close button pinned top right.
+// Phones: the project fills the screen like its own page.
 @media (max-width: ($media-sm - 1px)) {
   .dialog {
     border: 0;
@@ -241,11 +346,6 @@
   .dialogBody {
     align-content: start;
     min-height: 100%;
-    padding: 4.5rem 1.25rem 2rem;
-  }
-
-  .dialogClose {
-    position: fixed;
   }
 
   .scrollCue {
@@ -255,8 +355,4 @@
 
 .homeSection {
   min-width: 0;
-}
-
-.dialogClose:focus-visible {
-  text-decoration: none;
 }

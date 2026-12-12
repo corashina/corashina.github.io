@@ -32,6 +32,7 @@ const en = {
     productLink: "Product overview →",
     githubLink: "github →",
     playLink: "play →",
+    closeLabel: "Close",
   },
   contact: {
     title: "Contact",
@@ -94,6 +95,7 @@ const pl: Messages = {
     productLink: "Opis produktu →",
     githubLink: "github →",
     playLink: "zagraj →",
+    closeLabel: "Zamknij",
   },
   contact: {
     title: "Kontakt",
