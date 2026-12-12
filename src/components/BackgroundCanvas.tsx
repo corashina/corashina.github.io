@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type JSX } from "react";
 import styles from "../styles/canvas.module.scss";
 import type { BackgroundController, SceneTheme } from "../three/backgroundScene";
+import { canDrawInWorker, createBackgroundSceneInWorker } from "../three/backgroundWorkerHost";
+import { normalizePointer, normalizePointerSpeed } from "../three/pointer";
 import type { Theme } from "../theme/theme";
 
 const sceneThemes: Record<Theme, SceneTheme> = {
@@ -150,16 +152,15 @@ export function BackgroundCanvas({ lively = false, ready = true, theme }: Backgr
 
     const initialize = async (): Promise<void> => {
       try {
-        const {
-          createBackgroundSceneInSteps,
-          normalizePointer,
-          normalizePointerSpeed,
-        } = await import("../three/backgroundScene");
-        if (closed) return;
-
-        controller = await createBackgroundSceneInSteps(canvas, {
-          onFailure: failIntegration,
-        });
+        // Where the browser allows it, the scene draws in a worker so its
+        // frames never hold up the page; otherwise on the page as before.
+        if (canDrawInWorker(canvas)) {
+          controller = await createBackgroundSceneInWorker(canvas, { onFailure: failIntegration });
+        } else {
+          const { createBackgroundSceneInSteps } = await import("../three/backgroundScene");
+          if (closed) return;
+          controller = await createBackgroundSceneInSteps(canvas, { onFailure: failIntegration });
+        }
 
         if (closed) {
           teardown();
