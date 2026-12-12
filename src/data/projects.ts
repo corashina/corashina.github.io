@@ -22,9 +22,9 @@ export type Project = {
 };
 
 const projectData = [
-  ["webgl-minecraft", "WebGL-Minecraft", "Primitive Minecraft clone made with three.js", ["javascript", "three.js", "webgl"], "2018", "/portfolio/webgl-minecraft.mp4", "https://github.com/corashina/webgl-minecraft"],
-  ["endless-city", "Endless-City", "Infinite WebGL scene heavily inspired by littleworkshop.fr", ["javascript", "three.js", "webgl", "gltf"], "2018", "/portfolio/endless-city.mp4", "https://github.com/corashina/endless-city"],
-  ["flappy-pixie", "Flappy-Pixie", "Flappy Bird clone made in one week for an interview challenge", ["javascript", "three.js", "webgl"], "2018", "/portfolio/flappy-pixie.mp4", "https://github.com/corashina/flappy-pixie"],
+  ["webgl-minecraft", "WebGL-Minecraft", "Block terrain you fly through in first person, rendered in the browser with three.js.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/webgl-minecraft.mp4", "https://github.com/corashina/webgl-minecraft"],
+  ["endless-city", "Endless-City", "Low-poly city with traffic that loops endlessly as the camera moves, rendered in WebGL.", ["javascript", "three.js", "webgl", "gltf"], "2018", "/portfolio/endless-city.mp4", "https://github.com/corashina/endless-city"],
+  ["flappy-pixie", "Flappy-Pixie", "Side-scrolling browser game about a pixie dodging bamboo through a jungle, built in one week for a job interview task.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/flappy-pixie.mp4", "https://github.com/corashina/flappy-pixie"],
   ["xelcode", "Xelcode", "Scanner-driven warehouse and manufacturing workflows integrated with Oracle JD Edwards E1.", ["react", "javascript", "java", "kotlin", "android", "oracle jd edwards"], "2020–2026", "/portfolio/xelcode.mp4", "https://xelcode.com/product/"],
   ["icr", "Doc AI", "Document-AI interfaces for PDF handling, prompt configuration, analysis, and structured results.", ["c#", ".net", "azure functions", "azure sql", "gemini", "react", "typescript"], "2025–2026", "/portfolio/doc_ai.mp4", "https://xelto.ai/en/live-demo"],
   ["workflow", "Workflow", "Approval and operational workflow modules for business-process handling.", ["react", "typescript", "rest api"], "2024–2026", "/portfolio/workflow.mp4", "https://xelto.ai/en/live-demo"],
@@ -37,9 +37,9 @@ const projectData = [
 ] as const;
 
 const projectMediaAlt: Record<string, string> = {
-  "webgl-minecraft": "WebGL Minecraft scene",
-  "endless-city": "Infinite procedural WebGL city scene",
-  "flappy-pixie": "Flappy Pixie game",
+  "webgl-minecraft": "First-person view over block terrain in WebGL",
+  "endless-city": "Looping low-poly WebGL city with traffic",
+  "flappy-pixie": "Flappy-Pixie side-scrolling jungle game",
   xelcode: "Xelcode scanner workflow interface",
   icr: "Doc AI document analysis interface",
   workflow: "Workflow approval interface",
@@ -149,16 +149,16 @@ type ProjectSlug = (typeof projectData)[number][0];
 /** Polish text for each project; titles, tools and links stay the same. */
 const polishProjectText: Record<ProjectSlug, { description: string; alt: string }> = {
   "webgl-minecraft": {
-    description: "Prosty klon Minecrafta zrobiony w Three.js",
-    alt: "Scena z klonu Minecrafta w WebGL",
+    description: "Teren z bloków, po którym latasz w widoku z pierwszej osoby, renderowany w przeglądarce w Three.js.",
+    alt: "Widok z pierwszej osoby na teren z bloków w WebGL",
   },
   "endless-city": {
-    description: "Nieskończona scena WebGL mocno inspirowana littleworkshop.fr",
-    alt: "Nieskończona proceduralna scena miasta w WebGL",
+    description: "Miasto low-poly z ruchem ulicznym, które zapętla się bez końca w miarę ruchu kamery, renderowane w WebGL.",
+    alt: "Zapętlone miasto low-poly z ruchem ulicznym w WebGL",
   },
   "flappy-pixie": {
-    description: "Klon Flappy Bird zrobiony w ciągu tygodnia jako zadanie rekrutacyjne",
-    alt: "Gra Flappy Pixie",
+    description: "Gra przeglądarkowa, w której wróżka omija bambusy w dżungli, zrobiona w tydzień jako zadanie rekrutacyjne.",
+    alt: "Flappy-Pixie, gra w dżungli z przewijanym ekranem",
   },
   xelcode: {
     description: "Procesy magazynowe i produkcyjne obsługiwane skanerami, zintegrowane z Oracle JD Edwards E1.",
