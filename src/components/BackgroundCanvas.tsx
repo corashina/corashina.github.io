@@ -151,13 +151,13 @@ export function BackgroundCanvas({ lively = false, ready = true, theme }: Backgr
     const initialize = async (): Promise<void> => {
       try {
         const {
-          createBackgroundScene,
+          createBackgroundSceneInSteps,
           normalizePointer,
           normalizePointerSpeed,
         } = await import("../three/backgroundScene");
         if (closed) return;
 
-        controller = createBackgroundScene(canvas, {
+        controller = await createBackgroundSceneInSteps(canvas, {
           onFailure: failIntegration,
         });
 

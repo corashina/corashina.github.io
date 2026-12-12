@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createBackgroundScene } from "./backgroundScene";
+import { createBackgroundScene, createBackgroundSceneInSteps } from "./backgroundScene";
 import { createParticleField } from "./particleField";
 
 afterEach(() => {
@@ -11,6 +11,8 @@ function createSceneSetup(onFailure = vi.fn()) {
   const canvas = document.createElement("canvas");
   const renderer = {
     compile: vi.fn(),
+    setScissor: vi.fn(),
+    setScissorTest: vi.fn(),
     debug: { onShaderError: null as (() => void) | null },
     setPixelRatio: vi.fn(),
     setSize: vi.fn(),
@@ -152,4 +154,65 @@ describe("background scene controller", () => {
     expect(renderer.dispose).toHaveBeenCalledOnce();
   });
 
+});
+
+describe("stepped background start-up", () => {
+  it("pauses between the renderer, the field and the shaders, then warms shaders up", async () => {
+    const setup = createSceneSetup();
+    const compileAsync = vi.fn(() => Promise.resolve());
+    Object.assign(setup.renderer, { compileAsync });
+    const steps: string[] = [];
+    const pause = vi.fn(async () => {
+      steps.push("pause");
+    });
+    const createRenderer = vi.fn(() => {
+      steps.push("renderer");
+      return setup.dependencies.createRenderer();
+    });
+    const createField = vi.fn((tier: Parameters<typeof createParticleField>[0]) => {
+      steps.push("field");
+      return createParticleField(tier);
+    });
+
+    const controller = await createBackgroundSceneInSteps(setup.canvas, {
+      ...setup.dependencies,
+      createRenderer,
+      createField,
+      pause,
+    });
+
+    expect(steps).toEqual([
+      "pause", "renderer", "pause", "field", "pause", "pause", "pause", "pause",
+    ]);
+    expect(createRenderer).toHaveBeenCalledOnce();
+    expect(createField).toHaveBeenCalledOnce();
+    expect(setup.renderer.compile).toHaveBeenCalledOnce();
+    expect(compileAsync).toHaveBeenCalledOnce();
+    // One single-pixel warm-up draw per part (points, signals, lines), then the
+    // scissor is off again and every part is visible.
+    expect(setup.renderer.render).toHaveBeenCalledTimes(3);
+    expect(setup.renderer.setScissor).toHaveBeenCalledWith(0, 0, 1, 1);
+    expect(setup.renderer.setScissorTest).toHaveBeenLastCalledWith(false);
+    expect(renderedField(setup.renderer).children.every((part) => part.visible)).toBe(true);
+    controller.dispose();
+    expect(setup.renderer.dispose).toHaveBeenCalledOnce();
+  });
+
+  it("releases the renderer and reports once when the field cannot be built", async () => {
+    const setup = createSceneSetup();
+    const error = new Error("field failed");
+
+    await expect(
+      createBackgroundSceneInSteps(setup.canvas, {
+        ...setup.dependencies,
+        createField: () => {
+          throw error;
+        },
+        pause: () => Promise.resolve(),
+      }),
+    ).rejects.toThrow(error);
+
+    expect(setup.renderer.dispose).toHaveBeenCalledOnce();
+    expect(setup.onFailure).toHaveBeenCalledExactlyOnceWith(error);
+  });
 });

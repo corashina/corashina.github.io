@@ -1,37 +1,20 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
-import type { JSX } from "react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { App } from "./App";
 
-const homeModule = vi.hoisted(() => {
-  let resolveModule: (
-    value: { OnePage(props: unknown): JSX.Element },
-  ) => void = () => {};
-  const promise = new Promise<{ OnePage(props: unknown): JSX.Element }>((resolve) => {
-    resolveModule = resolve;
-  });
-
-  return {
-    promise,
-    resolve: resolveModule,
-  };
-});
-
 const sceneMocks = vi.hoisted(() => ({
-  createBackgroundScene: vi.fn(),
+  createBackgroundSceneInSteps: vi.fn(),
 }));
 
-vi.mock("../pages/OnePage", () => homeModule.promise);
-
 vi.mock("../three/backgroundScene", () => ({
-  createBackgroundScene: sceneMocks.createBackgroundScene,
+  createBackgroundSceneInSteps: sceneMocks.createBackgroundSceneInSteps,
   normalizePointer: vi.fn(),
   normalizePointerSpeed: vi.fn(),
 }));
 
 beforeEach(() => {
-  sceneMocks.createBackgroundScene.mockReset();
+  sceneMocks.createBackgroundSceneInSteps.mockReset();
   localStorage.clear();
   document.body.className = "";
   document.body.style.colorScheme = "";
@@ -50,6 +33,17 @@ beforeEach(() => {
       disconnect(): void {}
     },
   );
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class IntersectionObserverStub {
+      observe(): void {}
+      unobserve(): void {}
+      disconnect(): void {}
+      takeRecords(): IntersectionObserverEntry[] {
+        return [];
+      }
+    },
+  );
 });
 
 afterEach(() => {
@@ -57,7 +51,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("waits for the initial lazy route commit before scheduling the background scene", async () => {
+it("renders the page in the first commit and only then schedules the background scene", async () => {
   render(
     <MemoryRouter initialEntries={["/"]}>
       <App />
@@ -65,18 +59,20 @@ it("waits for the initial lazy route commit before scheduling the background sce
   );
   await act(async () => {});
 
-  expect(screen.queryByRole("heading", { name: "Committed route" })).not.toBeInTheDocument();
-  expect(requestIdleCallback).not.toHaveBeenCalled();
-  expect(sceneMocks.createBackgroundScene).not.toHaveBeenCalled();
-
-  await act(async () => {
-    homeModule.resolve({
-      OnePage: () => <h1>Committed route</h1>,
-    });
-    await homeModule.promise;
-  });
-
-  expect(await screen.findByRole("heading", { name: "Committed route" })).toBeInTheDocument();
+  // The page is part of the main bundle, so the footer never moves down later.
+  expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+  expect(screen.getByRole("main")).not.toBeEmptyDOMElement();
   expect(requestIdleCallback).toHaveBeenCalledOnce();
-  expect(sceneMocks.createBackgroundScene).not.toHaveBeenCalled();
+  expect(sceneMocks.createBackgroundSceneInSteps).not.toHaveBeenCalled();
+});
+
+it("opens in the language it is given", async () => {
+  render(
+    <MemoryRouter initialEntries={["/"]}>
+      <App locale="pl" />
+    </MemoryRouter>,
+  );
+  await act(async () => {});
+
+  expect(screen.getByRole("heading", { level: 2, name: "O mnie" })).toBeInTheDocument();
 });

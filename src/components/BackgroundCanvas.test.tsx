@@ -4,11 +4,11 @@ import type { BackgroundController } from "../three/backgroundScene";
 import { BackgroundCanvas, boostPointerSpeed } from "./BackgroundCanvas";
 
 const sceneMocks = vi.hoisted(() => ({
-  createBackgroundScene: vi.fn(),
+  createBackgroundSceneInSteps: vi.fn(),
 }));
 
 vi.mock("../three/backgroundScene", () => ({
-  createBackgroundScene: sceneMocks.createBackgroundScene,
+  createBackgroundSceneInSteps: sceneMocks.createBackgroundSceneInSteps,
   normalizePointer: (clientX: number, clientY: number, rect: DOMRect) => ({
     x: ((clientX - rect.left) / rect.width) * 2 - 1,
     y: 1 - ((clientY - rect.top) / rect.height) * 2,
@@ -60,8 +60,8 @@ describe("BackgroundCanvas", () => {
   beforeEach(() => {
     window.history.replaceState({}, "", "/");
     controller = createController();
-    sceneMocks.createBackgroundScene.mockReset();
-    sceneMocks.createBackgroundScene.mockReturnValue(controller);
+    sceneMocks.createBackgroundSceneInSteps.mockReset();
+    sceneMocks.createBackgroundSceneInSteps.mockResolvedValue(controller);
     observe.mockReset();
     disconnect.mockReset();
     cancelIdleCallback.mockReset();
@@ -149,7 +149,7 @@ describe("BackgroundCanvas", () => {
 
   it("does not import or create the scene before idle", () => {
     render(<BackgroundCanvas theme="dark" />);
-    expect(sceneMocks.createBackgroundScene).not.toHaveBeenCalled();
+    expect(sceneMocks.createBackgroundSceneInSteps).not.toHaveBeenCalled();
   });
 
   it("creates an aria-hidden scene, observes its size, starts, and fully disposes", async () => {
@@ -158,7 +158,7 @@ describe("BackgroundCanvas", () => {
     await flushBackgroundIdle();
 
     expect(canvas).toHaveAttribute("aria-hidden", "true");
-    expect(sceneMocks.createBackgroundScene).toHaveBeenCalledWith(
+    expect(sceneMocks.createBackgroundSceneInSteps).toHaveBeenCalledWith(
       canvas,
       expect.objectContaining({ onFailure: expect.any(Function) }),
     );
@@ -183,7 +183,7 @@ describe("BackgroundCanvas", () => {
       width: 200,
       height: 100,
     } as DOMRect);
-    const options = sceneMocks.createBackgroundScene.mock.calls[0]?.[1] as {
+    const options = sceneMocks.createBackgroundSceneInSteps.mock.calls[0]?.[1] as {
       onFailure(error: unknown): void;
     };
 
@@ -234,7 +234,7 @@ describe("BackgroundCanvas", () => {
 
     render(<BackgroundCanvas theme="dark" />);
 
-    expect(sceneMocks.createBackgroundScene).not.toHaveBeenCalled();
+    expect(sceneMocks.createBackgroundSceneInSteps).not.toHaveBeenCalled();
     expect(screen.getByTestId("background-canvas")).not.toBeVisible();
   });
 

@@ -21,10 +21,22 @@ describe("self-hosted fonts", () => {
     }
   });
 
-  it("preloads the latin Questrial subset with CORS so the preload is reused", () => {
+  it("preloads the one Questrial file (Latin and Polish) with CORS so the preload is reused", () => {
     expect(indexHtml).toMatch(
-      /<link rel="preload" href="\/fonts\/questrial-latin-v19\.woff2" as="font" type="font\/woff2" crossorigin \/>/,
+      /<link rel="preload" href="\/fonts\/questrial-latin-pl-v19\.woff2" as="font" type="font\/woff2" crossorigin \/>/,
     );
-    expect(globalStyles).toContain('url("/fonts/questrial-latin-v19.woff2")');
+    expect(globalStyles).toContain('url("/fonts/questrial-latin-pl-v19.woff2")');
+  });
+
+  it("covers every Polish letter with the preloaded file", () => {
+    const range = /unicode-range:([^;]+);/.exec(globalStyles)?.[1] ?? "";
+    const spans = range.split(",").map((part) => {
+      const [start, end = start] = part.trim().replace("U+", "").split("-");
+      return [parseInt(start, 16), parseInt(end, 16)] as const;
+    });
+    for (const letter of "ĄąĆćĘęŁłŃńÓóŚśŹźŻż") {
+      const code = letter.codePointAt(0) ?? 0;
+      expect(spans.some(([start, end]) => code >= start && code <= end)).toBe(true);
+    }
   });
 });

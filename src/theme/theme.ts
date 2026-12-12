@@ -28,7 +28,9 @@ export function saveTheme(theme: Theme): void {
 
 /** Light or dark, following the operating system / browser setting. */
 export function readSystemTheme(): Theme {
-  return typeof window.matchMedia === "function" && window.matchMedia(LIGHT_QUERY).matches
+  return typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia(LIGHT_QUERY).matches
     ? "light"
     : "dark";
 }

@@ -39,8 +39,15 @@ const browserLanguages = (): readonly string[] =>
 export const readInitialLocale = (): Locale => pickLocale(readSavedLocale(), browserLanguages());
 
 /** Holds the page language. URLs stay the same in both languages. */
-export function LocaleProvider({ children }: { children: ReactNode }): JSX.Element {
-  const [locale, setLocaleState] = useState<Locale>(readInitialLocale);
+export function LocaleProvider({
+  children,
+  locale: initialLocale,
+}: {
+  children: ReactNode;
+  /** Opens in this language instead of the saved or browser one. */
+  locale?: Locale;
+}): JSX.Element {
+  const [locale, setLocaleState] = useState<Locale>(() => initialLocale ?? readInitialLocale());
   const setLocale = useCallback((next: Locale) => {
     saveLocale(next);
     setLocaleState(next);
