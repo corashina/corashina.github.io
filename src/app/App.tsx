@@ -3,6 +3,7 @@ import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { AppShell, InitialRouteContent } from "../components/AppShell";
 import { stripPolishPrefix } from "../i18n/locales";
 import type { Locale } from "../i18n/locales";
+import type { Theme } from "../theme/theme";
 import { LocaleProvider, useSetLocale } from "../i18n/useLocale";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { OnePage } from "../pages/OnePage";
@@ -28,13 +29,13 @@ function LegacyPolishPath(): null {
   return null;
 }
 
-/** `locale` fixes the language (the build uses it to write each page's HTML). */
-export function App({ locale }: { locale?: Locale } = {}): JSX.Element {
+/** `locale` and `theme` fix the language and theme (the build uses them to write each page's HTML). */
+export function App({ locale, theme }: { locale?: Locale; theme?: Theme } = {}): JSX.Element {
   return (
     <LocaleProvider locale={locale}>
       <Routes>
         <Route path="pl/*" element={<LegacyPolishPath />} />
-        <Route element={<AppShell />}>
+        <Route element={<AppShell theme={theme} />}>
           {/* The one page answers at each old address and stays mounted while the address
               follows the section in view. /contact opens at the top, where the contact links are;
               /works/<project> opens that project's popup (404 for an unknown project). */}

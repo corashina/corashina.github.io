@@ -11,8 +11,39 @@
     <link rel="icon" href="/favicon.svg?v=mono-prompt" type="image/svg+xml" sizes="any" />
     <link rel="preload" href="/fonts/questrial-latin-v19.woff2" as="font" type="font/woff2" crossorigin />
     <title>Tomasz Zieliński</title>
+    <style>
+      /* The build writes each page into #root once per language and theme; show the visitor's copy. */
+      [data-prerender] { display: none; }
+      html[lang="en"] body.light [data-prerender="en-light"],
+      html[lang="en"] body.dark [data-prerender="en-dark"],
+      html[lang="pl"] body.light [data-prerender="pl-light"],
+      html[lang="pl"] body.dark [data-prerender="pl-dark"] { display: contents; }
+    </style>
   </head>
   <body>
+    <script>
+      // Before anything paints: the visitor's language and theme, as the app picks them
+      // (src/i18n/locales.ts pickLocale, src/theme/theme.ts readInitialTheme).
+      (function () {
+        var read = function (key) { try { return localStorage.getItem(key); } catch (e) { return null; } };
+        var locale = read("locale");
+        if (locale !== "en" && locale !== "pl") {
+          locale = "en";
+          var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+          for (var i = 0; i < languages.length; i += 1) {
+            var base = String(languages[i] || "").toLowerCase().split("-")[0];
+            if (base === "en" || base === "pl") { locale = base; break; }
+          }
+        }
+        document.documentElement.lang = locale;
+        var theme = read("theme");
+        if (theme !== "light" && theme !== "dark") {
+          theme = typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.body.className = theme;
+        document.body.style.colorScheme = theme;
+      })();
+    </script>
     <div id="root"></div>
     <noscript>
       <p>

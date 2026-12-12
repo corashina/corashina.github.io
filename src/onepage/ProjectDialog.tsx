@@ -1,4 +1,4 @@
-import { useEffect, useRef, type JSX } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 import { FaXmark } from "react-icons/fa6";
 import { ProjectMedia } from "../components/ProjectMedia";
 import type { Project } from "../data/projects";
@@ -20,14 +20,20 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
   const projectRef = useRef(project);
   projectRef.current = project;
   const { works } = useMessages();
-  const links = project ? projectLinks(project, works) : [];
+  // The page's HTML is written at build time without the popup's contents (a
+  // modal only opens with script), so they are added once the app has taken
+  // over the page; opening a popup straight from its address works the same.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const shown = mounted ? project : null;
+  const links = shown ? projectLinks(shown, works) : [];
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (project && !dialog.open) dialog.showModal?.();
-    if (!project && dialog.open) dialog.close();
-  }, [project]);
+    if (shown && !dialog.open) dialog.showModal?.();
+    if (!shown && dialog.open) dialog.close();
+  }, [shown]);
 
   return (
     <dialog
@@ -42,15 +48,15 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
       }}
       ref={dialogRef}
     >
-      {project && (
+      {shown && (
         <article className={styles.dialogBody}>
           <header className={styles.dialogHeader}>
             <div className={styles.dialogHeading}>
               <h3 className={styles.dialogTitle} id="project-dialog-title">
-                {project.title}
+                {shown.title}
               </h3>
               <p className={styles.dialogYear}>
-                <time dateTime={project.startedAt}>{project.startedLabel}</time>
+                <time dateTime={shown.startedAt}>{shown.startedLabel}</time>
               </p>
             </div>
             <button aria-label={works.closeLabel} className={styles.dialogClose} onClick={onClose} type="button">
@@ -58,12 +64,12 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
             </button>
           </header>
           <div className={styles.dialogMedia}>
-            <ProjectMedia interactive loadingMode="eager" media={project.media} />
+            <ProjectMedia interactive loadingMode="eager" media={shown.media} />
           </div>
           <div className={styles.dialogText}>
-            <p className={styles.dialogDescription}>{project.description}</p>
+            <p className={styles.dialogDescription}>{shown.description}</p>
             <ul className={workStyles.tools}>
-              {project.tools.map((tool) => (
+              {shown.tools.map((tool) => (
                 <li key={tool}>{tool}</li>
               ))}
             </ul>

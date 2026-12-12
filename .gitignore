@@ -7,6 +7,7 @@ yarn.lock
 node_modules/
 public/
 dist/
+dist-ssr/
 __pycache__/
 *.py[cod]
 .cache/

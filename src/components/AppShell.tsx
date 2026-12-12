@@ -40,7 +40,8 @@ export function InitialRouteContent({ children }: { children: ReactNode }): JSX.
   return <>{children}</>;
 }
 
-export function AppShell(): JSX.Element {
+/** `theme` fixes the starting theme instead of the saved or system one. */
+export function AppShell({ theme: initialTheme }: { theme?: Theme } = {}): JSX.Element {
   const location = useLocation();
   const outlet = useOutlet();
   const locale = useLocale();
@@ -49,7 +50,7 @@ export function AppShell(): JSX.Element {
   const isOnePage = onePage !== null;
   const activeSection = useActiveSection(isOnePage);
   const navigate = useNavigate();
-  const [theme, setTheme] = useState<Theme>(readInitialTheme);
+  const [theme, setTheme] = useState<Theme>(() => initialTheme ?? readInitialTheme());
   const [initialRouteReady, setInitialRouteReady] = useState(false);
   const markInitialRouteReady = useCallback(() => {
     setInitialRouteReady(true);
