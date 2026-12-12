@@ -22,8 +22,8 @@ export type Project = {
 };
 
 const projectData = [
-  ["webgl-minecraft", "WebGL-Minecraft", "Block terrain you fly through in first person, rendered in the browser with three.js.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/webgl-minecraft.mp4", "https://github.com/corashina/webgl-minecraft"],
-  ["endless-city", "Endless-City", "Low-poly city with traffic that loops endlessly as the camera moves, rendered in WebGL.", ["javascript", "three.js", "webgl", "gltf"], "2018", "/portfolio/endless-city.mp4", "https://github.com/corashina/endless-city"],
+  ["webgl-minecraft", "WebGL-Minecraft", "A voxel world in three.js with textured blocks and fog.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/webgl-minecraft.mp4", "https://github.com/corashina/webgl-minecraft"],
+  ["endless-city", "Endless-City", "An infinite low-poly city in three.js.", ["javascript", "three.js", "webgl", "gltf"], "2018", "/portfolio/endless-city.mp4", "https://github.com/corashina/endless-city"],
   ["flappy-pixie", "Flappy-Pixie", "Side-scrolling browser game about a pixie dodging bamboo through a jungle, built in one week for a job interview task.", ["javascript", "three.js", "webgl"], "2018", "/portfolio/flappy-pixie.mp4", "https://github.com/corashina/flappy-pixie"],
   ["xelcode", "Xelcode", "Scanner-driven warehouse and manufacturing workflows integrated with Oracle JD Edwards E1.", ["react", "javascript", "java", "kotlin", "android", "oracle jd edwards"], "2020–2026", "/portfolio/xelcode.mp4", "https://xelcode.com/product/"],
   ["icr", "Doc AI", "Document-AI interfaces for PDF handling, prompt configuration, analysis, and structured results.", ["c#", ".net", "azure functions", "azure sql", "gemini", "react", "typescript"], "2025–2026", "/portfolio/doc_ai.mp4", "https://xelto.ai/en/live-demo"],
@@ -149,11 +149,11 @@ type ProjectSlug = (typeof projectData)[number][0];
 /** Polish text for each project; titles, tools and links stay the same. */
 const polishProjectText: Record<ProjectSlug, { description: string; alt: string }> = {
   "webgl-minecraft": {
-    description: "Teren z bloków, po którym latasz w widoku z pierwszej osoby, renderowany w przeglądarce w Three.js.",
+    description: "Świat wokseli w Three.js z teksturowanymi blokami i mgłą.",
     alt: "Widok z pierwszej osoby na teren z bloków w WebGL",
   },
   "endless-city": {
-    description: "Miasto low-poly z ruchem ulicznym, które zapętla się bez końca w miarę ruchu kamery, renderowane w WebGL.",
+    description: "Nieskończone miasto low-poly w Three.js.",
     alt: "Zapętlone miasto low-poly z ruchem ulicznym w WebGL",
   },
   "flappy-pixie": {
