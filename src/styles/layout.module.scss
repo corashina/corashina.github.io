@@ -141,7 +141,7 @@
   }
 }
 
-// The bar: contact icons on the left; language switch and theme toggle on the right.
+// The bar: theme toggle and language switch on the left; contact icons on the right.
 .navigation {
   align-items: center;
   display: flex;
@@ -152,19 +152,18 @@
 
 .navigation .controls {
   float: none;
-  margin-left: auto;
 }
 
 .navigation a.home {
   margin-right: 1rem;
 }
 
-// The first icon's glyph lines up with the page text: 12px of each 44px target is padding.
+// The last icon's glyph lines up with the right edge: 12px of each 44px target is padding.
 .navigation ul.contactLinks {
   display: flex;
   gap: 0;
   list-style: none;
-  margin: 0 0 0 -12px;
+  margin: 0 -12px 0 auto;
   padding: 0;
 }
 
@@ -186,4 +185,12 @@
 .contactLinks svg {
   height: 20px;
   width: 20px;
+}
+
+// On phones the theme button is 36px wide around a 16px square: pull it left so the
+// square lines up with the page text.
+@media (max-width: ($media-sm - 1px)) {
+  .navigation .controls {
+    margin-left: -10px;
+  }
 }
