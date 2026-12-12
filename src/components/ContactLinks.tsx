@@ -1,6 +1,5 @@
 import type { JSX } from "react";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { FaRegEnvelope } from "react-icons/fa6";
+import { FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 import { TbFileCv } from "react-icons/tb";
 import { useMessages } from "../i18n/useLocale";
 import styles from "../styles/layout.module.scss";
@@ -9,7 +8,7 @@ import styles from "../styles/layout.module.scss";
 export function ContactLinks(): JSX.Element {
   const { contact } = useMessages();
   const links = [
-    { href: "mailto:corashina@gmail.com", label: "corashina@gmail.com", Icon: FaRegEnvelope },
+    { href: "mailto:corashina@gmail.com", label: "corashina@gmail.com", Icon: FaEnvelope },
     { href: contact.cvHref, label: contact.cv.toUpperCase(), Icon: TbFileCv },
     { href: "https://github.com/corashina", label: "GitHub", Icon: FaGithub },
     { href: "https://www.linkedin.com/in/corashina/", label: "LinkedIn", Icon: FaLinkedin },
