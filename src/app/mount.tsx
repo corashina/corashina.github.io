@@ -25,6 +25,10 @@ export function takePrerenderedCopy(root: HTMLElement, key: string): HTMLElement
 export function mountApp(root: HTMLElement, key: string, app: ReactNode): void {
   const copy = takePrerenderedCopy(root, key);
   if (copy) {
+    // The copy-picking CSS keys on the language and theme at load; once the
+    // app owns the page, switching either must not hide it.
+    copy.removeAttribute("data-prerender");
+    copy.style.display = "contents";
     hydrateRoot(copy, app);
     return;
   }

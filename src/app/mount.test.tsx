@@ -42,6 +42,10 @@ it("takes over the prerendered text in place instead of drawing it again", async
 
   expect(root.querySelector("p")).toBe(paragraph);
   expect(consoleError).not.toHaveBeenCalled();
+  // Later language or theme switches must not hide the page via the copy-picking CSS.
+  const wrapper = root.firstElementChild as HTMLElement;
+  expect(wrapper).not.toHaveAttribute("data-prerender");
+  expect(wrapper.style.display).toBe("contents");
 });
 
 it("renders from scratch without a prerendered copy", async () => {
