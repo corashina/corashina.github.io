@@ -11,7 +11,7 @@ import { messagesFor } from "../src/i18n/messages";
 import { createRoutePages } from "./create-route-pages.mjs";
 
 const shell =
-  '<html lang="en"><head><title>Portfolio</title><meta name="description" content="Original"><link rel="preload" href="/fonts/questrial-latin-v19.woff2" as="font" type="font/woff2" crossorigin><script type="module" src="/assets/app.js"></script></head><body><div id="root"></div><noscript><p>\n        Tomasz Zielinski, full-stack developer.\n        <a href="mailto:someone@example.com">email</a></p></noscript></body></html>';
+  '<html lang="en"><head><title>Portfolio</title><meta name="description" content="Original"><link rel="preload" href="/fonts/ibm-plex-sans-regular-latin1-v2.0.0.woff2" as="font" type="font/woff2" crossorigin><script type="module" src="/assets/app.js"></script></head><body><div id="root"></div><noscript><p>\n        Tomasz Zielinski, full-stack developer.\n        <a href="mailto:someone@example.com">email</a></p></noscript></body></html>';
 
 async function build() {
   const root = await mkdtemp(join(tmpdir(), "route-pages-"));
