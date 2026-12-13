@@ -1,5 +1,6 @@
 import type { JSX, ReactNode } from "react";
 import { useMessages } from "../i18n/useLocale";
+import { EnhanceableParagraph, SlopHero } from "../slop/SlopParts";
 import styles from "../styles/home.module.scss";
 
 export function HomePage({ heading }: { heading?: ReactNode }): JSX.Element {
@@ -11,10 +12,11 @@ export function HomePage({ heading }: { heading?: ReactNode }): JSX.Element {
         <h1 className={styles.visuallyHidden} id="home-title">
           {meta.name}
         </h1>
+        <SlopHero />
         {heading}
         <div className={styles.body}>
           {home.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <EnhanceableParagraph key={paragraph} text={paragraph} />
           ))}
         </div>
       </div>

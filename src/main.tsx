@@ -7,6 +7,7 @@ import { normalizeTrailingSlash } from "./app/normalizeTrailingSlash";
 import { readInitialLocale } from "./i18n/useLocale";
 import { readInitialTheme } from "./theme/theme";
 import "./styles/global.scss";
+import "./slop/slop.scss";
 
 const rootElement = document.getElementById("root");
 

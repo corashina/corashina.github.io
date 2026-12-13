@@ -24,6 +24,7 @@ import {
   watchSystemTheme,
   type Theme,
 } from "../theme/theme";
+import { SlopLayer } from "../slop/SlopLayer";
 import { BackgroundCanvas } from "./BackgroundCanvas";
 import { Footer } from "./Footer";
 import { Navigation } from "./Navigation";
@@ -114,6 +115,7 @@ export function AppShell({ theme: initialTheme }: { theme?: Theme } = {}): JSX.E
         <main className={styles.route}>{outlet}</main>
       </InitialRouteReadyContext.Provider>
       <Footer />
+      <SlopLayer />
     </div>
   );
 }

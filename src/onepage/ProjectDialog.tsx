@@ -4,6 +4,7 @@ import { ProjectMedia } from "../components/ProjectMedia";
 import type { Project } from "../data/projects";
 import type { Messages } from "../i18n/messages";
 import { useMessages } from "../i18n/useLocale";
+import { EnhanceableParagraph } from "../slop/SlopParts";
 import styles from "../styles/onepage.module.scss";
 import workStyles from "../styles/work.module.scss";
 
@@ -67,7 +68,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
             <ProjectMedia autoPlay interactive loadingMode="eager" media={shown.media} />
           </div>
           <div className={styles.dialogText}>
-            <p className={styles.dialogDescription}>{shown.description}</p>
+            <EnhanceableParagraph className={styles.dialogDescription} text={shown.description} />
             <ul className={workStyles.tools}>
               {shown.tools.map((tool) => (
                 <li key={tool}>{tool}</li>
