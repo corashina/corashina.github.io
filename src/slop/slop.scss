@@ -899,3 +899,421 @@ body.slop-max #root > div {
     margin-top: 60px;
   }
 }
+
+// AI suffixes on project names, drawn by CSS so the real name stays the element's text.
+main ul li > a span:first-child::after,
+dialog h3[data-ai]::after {
+  animation: slop-suffix 1.5s linear infinite;
+  color: #00ff85;
+  content: attr(data-ai);
+  font-size: 0.75em;
+  margin-left: 0.3em;
+  -webkit-text-fill-color: currentcolor;
+  text-shadow:
+    2px 2px 0 #000,
+    0 0 8px #00ff85;
+}
+
+@keyframes slop-suffix {
+  50% {
+    color: #ff4dff;
+    text-shadow:
+      2px 2px 0 #000,
+      0 0 8px #ff00d4;
+  }
+}
+
+// Zalgo glitch on headings: the garbled copy is drawn over the real text.
+h2.slop-zalgo,
+h3.slop-zalgo {
+  animation: slop-jitter 80ms steps(2) infinite !important;
+  background: none !important;
+  position: relative;
+}
+
+h2.slop-zalgo::before,
+h3.slop-zalgo::before {
+  color: #fff;
+  content: attr(data-zalgo);
+  -webkit-text-fill-color: #fff;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  text-shadow:
+    -3px 0 #ff004c,
+    3px 0 #00e5ff;
+  top: 0;
+  white-space: nowrap;
+}
+
+h3.slop-zalgo[data-ai]::after {
+  visibility: hidden;
+}
+
+@keyframes slop-jitter {
+  0% {
+    transform: translate(-2px, 1px) skewX(8deg);
+  }
+  100% {
+    transform: translate(2px, -1px) skewX(-8deg);
+  }
+}
+
+// Reviews and the coin, between About me and Work.
+.slop-interlude {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin: 2rem 0 3rem;
+}
+
+.slop-testimonials,
+.slop-coin {
+  background: rgb(10 0 30 / 85%);
+  border: 4px solid #ffd700;
+  border-radius: 18px;
+  box-shadow:
+    0 0 20px #ff00d4,
+    inset 0 0 30px rgb(0 229 255 / 25%);
+  color: #fffbe6;
+  padding: 1.2rem;
+  position: relative;
+}
+
+.slop-box-title {
+  color: #ffd700;
+  font-family: $slop-font;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.8rem;
+  text-align: center;
+  text-shadow: 2px 2px 0 #7a3b00, 0 0 12px #ff9d00;
+}
+
+.slop-quote {
+  animation: slop-quote-in 400ms cubic-bezier(0.2, 2, 0.4, 1);
+  margin: 0;
+  min-height: 11rem;
+}
+
+@keyframes slop-quote-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-6deg);
+  }
+}
+
+.slop-stars {
+  color: #ffd700;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 10px #ff9d00;
+}
+
+.slop-stars small {
+  color: #00ff85;
+  font-family: $slop-font;
+  font-size: 0.9rem;
+}
+
+.slop-quote blockquote {
+  font-size: 1.15rem;
+  margin: 0.6rem 0;
+  text-shadow: 0 0 6px #ff00d4;
+}
+
+.slop-quote figcaption {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.slop-quote figcaption > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+}
+
+.slop-quote figcaption small {
+  opacity: 0.8;
+}
+
+.slop-quote-avatar {
+  background: $rainbow;
+  border-radius: 50%;
+  display: grid;
+  font-size: 1.6rem;
+  height: 2.6rem;
+  place-items: center;
+  width: 2.6rem;
+}
+
+.slop-verified {
+  background: #1d9bf0;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+}
+
+.slop-quote-nav {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.6rem;
+}
+
+.slop-quote-nav i {
+  background: rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  display: inline-block;
+  height: 0.55rem;
+  margin: 0 0.2rem;
+  width: 0.55rem;
+}
+
+.slop-quote-nav i.on {
+  background: #ffd700;
+  box-shadow: 0 0 8px #ffd700;
+}
+
+.slop-quote-nav button,
+.slop-mint,
+.slop-mint-done button,
+.slop-popup-buttons button {
+  background: $gold;
+  border: 2px solid #7a3b00;
+  border-radius: 999px;
+  color: #3b1a00;
+  cursor: inherit;
+  font-family: $slop-font;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.9rem;
+}
+
+.slop-disclaimer {
+  font-size: 0.7rem !important;
+  margin: 0.7rem 0 0;
+  opacity: 0.65;
+  text-shadow: none !important;
+}
+
+// $TOMASZ coin.
+.slop-coin-price {
+  align-items: center;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.slop-coin-price strong {
+  font-family: $slop-font;
+  font-size: 2rem;
+}
+
+.slop-coin-logo {
+  animation: slop-coin-flip 2s linear infinite;
+  background: $gold;
+  border: 3px solid #b8860b;
+  border-radius: 50%;
+  color: #7a3b00;
+  display: grid;
+  font-family: $slop-font;
+  font-size: 1.4rem;
+  height: 2.6rem;
+  place-items: center;
+  width: 2.6rem;
+}
+
+@keyframes slop-coin-flip {
+  50% {
+    transform: rotateY(180deg);
+  }
+}
+
+.slop-coin-gain {
+  background: #00c853;
+  border-radius: 6px;
+  font-family: $slop-font;
+  padding: 0.1rem 0.4rem;
+}
+
+.slop-coin-chart {
+  display: block;
+  filter: drop-shadow(0 0 6px #00ff85);
+  height: 120px;
+  margin: 0.6rem 0;
+  width: 100%;
+}
+
+.slop-coin-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+}
+
+.slop-coin-stats li {
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid #00ff85;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  padding: 0.1rem 0.4rem;
+}
+
+.slop-mint {
+  animation: slop-pulse 1s ease-in-out infinite;
+  font-size: 1.1rem;
+  width: 100%;
+}
+
+.slop-mint-done {
+  color: #00ff85 !important;
+  font-family: $slop-font;
+}
+
+.slop-progress {
+  background: rgb(255 255 255 / 15%);
+  border: 2px solid #ffd700;
+  border-radius: 999px;
+  height: 1.8rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.slop-progress > div {
+  background: $rainbow;
+  background-size: 300% 100%;
+  animation: slop-slide 1s linear infinite;
+  height: 100%;
+  transition: width 150ms;
+}
+
+.slop-progress span {
+  font-family: $slop-font;
+  font-size: 0.85rem;
+  inset: 0;
+  line-height: 1.6rem;
+  position: absolute;
+  text-align: center;
+  text-shadow: 1px 1px 0 #000;
+}
+
+// Fake popups.
+.slop-popup {
+  animation: slop-toast-in 400ms cubic-bezier(0.2, 2, 0.4, 1);
+  background: rgb(20 0 45 / 95%);
+  border: 3px solid #ffd700;
+  border-radius: 14px;
+  box-shadow: 0 0 24px #ff00d4;
+  color: #fffbe6;
+  font-family: $silly-font;
+  position: fixed;
+  z-index: 90;
+}
+
+.slop-popup p {
+  font-size: 0.85rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.slop-popup-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.slop-install {
+  display: flex;
+  gap: 0.8rem;
+  left: 50%;
+  max-width: min(420px, calc(100vw - 24px));
+  padding: 0.9rem 1rem;
+  top: 90px;
+  transform: translateX(-50%);
+  width: 100%;
+}
+
+.slop-install-icon,
+.slop-typing-avatar {
+  background: $rainbow;
+  border-radius: 12px;
+  color: #fff;
+  display: grid;
+  flex: none;
+  font-family: $slop-font;
+  font-size: 1.6rem;
+  height: 3rem;
+  place-items: center;
+  text-shadow: 2px 2px 0 #000;
+  width: 3rem;
+}
+
+.slop-install-body {
+  flex: 1;
+}
+
+.slop-recruiters {
+  top: 100px;
+  display: flex;
+  gap: 0.8rem;
+  max-width: 300px;
+  padding: 0.9rem;
+  right: 16px;
+}
+
+.slop-radar {
+  animation: slop-radar 1.2s ease-out infinite;
+  border: 2px solid #00ff85;
+  border-radius: 50%;
+  display: grid;
+  flex: none;
+  font-size: 1.6rem;
+  height: 3.4rem;
+  place-items: center;
+  width: 3.4rem;
+}
+
+@keyframes slop-radar {
+  from {
+    box-shadow: 0 0 0 0 rgb(0 255 133 / 70%);
+  }
+  to {
+    box-shadow: 0 0 0 18px rgb(0 255 133 / 0%);
+  }
+}
+
+.slop-typing {
+  align-items: center;
+  bottom: 120px;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+  right: 190px;
+}
+
+.slop-typing .slop-typing-avatar {
+  border-radius: 50%;
+  font-size: 1rem;
+  height: 2rem;
+  width: 2rem;
+}
+
+@media (max-width: 767px) {
+  .slop-recruiters {
+    bottom: 120px;
+    left: 12px;
+    max-width: none;
+    right: 12px;
+    top: auto;
+  }
+
+  .slop-typing {
+    bottom: 64px;
+    left: 12px;
+    right: auto;
+  }
+
+  .slop-install {
+    top: 100px;
+  }
+}

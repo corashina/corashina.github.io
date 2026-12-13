@@ -3,7 +3,8 @@ import { FaXmark } from "react-icons/fa6";
 import { ProjectMedia } from "../components/ProjectMedia";
 import type { Project } from "../data/projects";
 import type { Messages } from "../i18n/messages";
-import { useMessages } from "../i18n/useLocale";
+import { useLocale, useMessages } from "../i18n/useLocale";
+import { aiSuffix } from "../slop/extrasText";
 import { EnhanceableParagraph } from "../slop/SlopParts";
 import styles from "../styles/onepage.module.scss";
 import workStyles from "../styles/work.module.scss";
@@ -21,6 +22,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
   const projectRef = useRef(project);
   projectRef.current = project;
   const { works } = useMessages();
+  const locale = useLocale();
   // The page's HTML is written at build time without the popup's contents (a
   // modal only opens with script), so they are added once the app has taken
   // over the page; opening a popup straight from its address works the same.
@@ -53,7 +55,7 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
         <article className={styles.dialogBody}>
           <header className={styles.dialogHeader}>
             <div className={styles.dialogHeading}>
-              <h3 className={styles.dialogTitle} id="project-dialog-title">
+              <h3 className={styles.dialogTitle} data-ai={aiSuffix(shown.slug, locale)} id="project-dialog-title">
                 {shown.title}
               </h3>
               <p className={styles.dialogYear}>

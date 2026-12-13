@@ -5,6 +5,8 @@ import { useLocale, useMessages } from "../i18n/useLocale";
 import { ProjectDialog } from "../onepage/ProjectDialog";
 import { scrollToSection, type OnePageLocation, type SectionId } from "../onepage/sections";
 import styles from "../styles/onepage.module.scss";
+import { aiSuffix } from "../slop/extrasText";
+import { SlopInterlude } from "../slop/SlopExtras";
 import { HomePage } from "./HomePage";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -86,6 +88,8 @@ export function OnePage({ section }: { section: SectionId }): JSX.Element {
         />
       </section>
 
+      <SlopInterlude />
+
       <a
         aria-hidden={!atTop}
         className={`${styles.scrollCue} ${atTop ? "" : styles.scrollCueHidden}`}
@@ -121,7 +125,7 @@ export function OnePage({ section }: { section: SectionId }): JSX.Element {
                     }}
                     to={`/works/${project.slug}`}
                   >
-                    <span className={styles.projectTitle}>{project.title}</span>
+                    <span className={styles.projectTitle} data-ai={aiSuffix(project.slug, locale)}>{project.title}</span>
                     <span className={styles.projectDescription}>{project.description}</span>
                     <time className={styles.projectYear} dateTime={project.startedAt}>
                       {project.startedLabel}

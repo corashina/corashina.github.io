@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type JSX } from "react";
 import { createPortal } from "react-dom";
 import { useLocale } from "../i18n/useLocale";
 import { SlopChat } from "./SlopChat";
+import { FakePopups, useGlitchHeadings } from "./SlopExtras";
 import { pick, slopText } from "./slopText";
 import { isMuted, playDing, playHorn, playTung, setMuted, unlockAudio } from "./sound";
 
@@ -147,6 +148,7 @@ export function SlopLayer(): JSX.Element | null {
   toastTexts.current = t.toasts;
 
   useEffect(() => setMounted(true), []);
+  useGlitchHeadings(mounted);
 
   // Fake activity toasts, faster in maximum slop mode.
   useEffect(() => {
@@ -242,6 +244,7 @@ export function SlopLayer(): JSX.Element | null {
       >
         {muted ? t.unmute : t.mute}
       </button>
+      <FakePopups />
       <SlopChat />
     </>,
     document.body,
