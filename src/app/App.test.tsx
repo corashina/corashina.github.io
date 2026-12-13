@@ -37,7 +37,7 @@ describe("App routes", () => {
   it("links a commercial project to its product overview", async () => {
     render(<MemoryRouter initialEntries={["/works/holiday"]}><App /></MemoryRouter>);
     const dialog = await screen.findByRole("dialog", { hidden: true });
-    expect(within(dialog).getByRole("link", { name: "Product overview →", hidden: true })).toHaveAttribute(
+    expect(within(dialog).getByRole("link", { name: "link →", hidden: true })).toHaveAttribute(
       "href",
       "https://xelto.ai/en/live-demo",
     );
