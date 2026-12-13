@@ -169,11 +169,11 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Interfejs Doc AI do analizy dokumentów",
   },
   workflow: {
-    description: "Obieg akceptacji i zadań w firmie.",
+    description: "Aplikacja do akceptacji i obiegu zadań w firmie.",
     alt: "Interfejs akceptacji w Workflow",
   },
   holiday: {
-    description: "Wnioski urlopowe i ewidencja urlopów pracowników.",
+    description: "Aplikacja do wniosków urlopowych i ewidencji urlopów.",
     alt: "Interfejs Holiday do zarządzania urlopami",
   },
   einvoicing: {
