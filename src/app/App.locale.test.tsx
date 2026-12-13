@@ -81,7 +81,7 @@ describe("language picked from the browser", () => {
     const dialog = await screen.findByRole("dialog", { hidden: true });
     expect(
       within(dialog).getByText(
-        "Aplikacja na skanery do procesów magazynowych i produkcyjnych, zintegrowana z Oracle JD Edwards E1.",
+        "Aplikacja na kolektory danych do pracy w magazynie i na produkcji, zintegrowana z Oracle JD Edwards E1.",
       ),
     ).toBeInTheDocument();
     expect(document.title).toBe("Tomasz Zieliński");
@@ -108,7 +108,7 @@ describe("language switch", () => {
     expect(toPolish).toHaveTextContent("PL");
     await user.click(toPolish);
 
-    expect(await screen.findAllByText(/Aplikacja na skanery/)).not.toHaveLength(0);
+    expect(await screen.findAllByText(/Aplikacja na kolektory danych/)).not.toHaveLength(0);
     expect(document.documentElement.lang).toBe("pl");
     expect(currentPath).toBe("/works/xelcode");
     expect(window.localStorage.getItem("locale")).toBe("pl");
