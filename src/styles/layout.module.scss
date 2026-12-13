@@ -44,7 +44,7 @@
 .languageSwitch {
   background: transparent;
   border: 0;
-  color: inherit;
+  color: $color-muted-text;
   cursor: pointer;
   font: inherit;
   font-size: 1rem;
@@ -65,7 +65,21 @@
   border: 1px solid $color-bg;
   display: block;
   height: 1rem;
+  opacity: 0.5;
+  transition: opacity 220ms ease-in-out;
   width: 1rem;
+}
+
+// Top bar hover: the controls rest in grey (the square at half strength) and go to
+// full contrast on hover and keyboard focus.
+.languageSwitch:hover,
+.languageSwitch:focus-visible {
+  color: $color-accent-text;
+}
+
+.themeControl:hover span,
+.themeControl:focus-visible span {
+  opacity: 1;
 }
 
 .route {
@@ -167,14 +181,20 @@
   padding: 0;
 }
 
+.navigation .contactLinks a:hover,
+.navigation .contactLinks a:focus-visible {
+  color: $color-accent-text;
+}
+
 .navigation .contactLinks li {
   display: block;
   margin: 0;
 }
 
-// 44px targets around 20px icons.
+// 44px targets around 20px icons, grey until hovered or focused.
 .navigation .contactLinks a {
   align-items: center;
+  color: $color-muted-text;
   display: flex;
   height: 44px;
   justify-content: center;
