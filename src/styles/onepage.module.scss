@@ -45,10 +45,16 @@
 }
 
 .projectTitle {
+  // The underline is a background line so it can grow from the left; it is
+  // only as wide as the name.
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   color: inherit !important;
   font-size: 1.1rem;
   grid-column: 1;
   grid-row: 1;
+  justify-self: start;
+  padding-bottom: 2px;
+  transition: background-size 300ms ease-out;
 }
 
 .projectYear {
@@ -75,15 +81,21 @@
   color: $color-accent-text;
 }
 
-// Keyboard focus underlines the project name; the row itself gets no box.
+// Hover and keyboard focus draw the underline under the project name; the row
+// itself gets no box.
 .projectRow:focus-visible {
   text-decoration: none;
 }
 
+.projectRow:hover .projectTitle,
 .projectRow:focus-visible .projectTitle {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectTitle {
+    transition: none;
+  }
 }
 
 @media (max-width: ($media-md - 1px)) {
