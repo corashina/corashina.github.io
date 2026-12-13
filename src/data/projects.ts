@@ -149,7 +149,7 @@ type ProjectSlug = (typeof projectData)[number][0];
 /** Polish text for each project; titles, tools and links stay the same. */
 const polishProjectText: Record<ProjectSlug, { description: string; alt: string }> = {
   "webgl-minecraft": {
-    description: "Wokselowy świat w Three.js z teksturami bloków i mgłą.",
+    description: "Wokselowy świat w Three.js.",
     alt: "Widok z perspektywy pierwszej osoby na świat z bloków",
   },
   "endless-city": {
@@ -157,15 +157,15 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Zapętlone miasto low-poly z ruchem ulicznym w WebGL",
   },
   "flappy-pixie": {
-    description: "Gra przeglądarkowa z przewijanym ekranem: wróżka leci przez dżunglę i omija bambusy. Zrobiłem ją w tydzień jako zadanie rekrutacyjne.",
+    description: "Zręcznościowa gra w przeglądarce. Powstała w tydzień jako zadanie rekrutacyjne.",
     alt: "Flappy-Pixie: wróżka leci przez dżunglę na przewijanym ekranie",
   },
   xelcode: {
-    description: "Aplikacja na skanery do procesów magazynowych i produkcyjnych, zintegrowana z Oracle JD Edwards E1.",
+    description: "Aplikacja na kolektory danych do pracy w magazynie i na produkcji, zintegrowana z Oracle JD Edwards E1.",
     alt: "Interfejs Xelcode do pracy ze skanerem",
   },
   icr: {
-    description: "Interfejs Document AI: wczytywanie plików PDF, konfiguracja promptów, analiza dokumentów i wyniki w uporządkowanej formie.",
+    description: "Interfejs Document AI: wczytywanie PDF-ów, konfiguracja promptów, analiza dokumentów i ustrukturyzowane wyniki.",
     alt: "Interfejs Doc AI do analizy dokumentów",
   },
   workflow: {
@@ -177,23 +177,23 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Interfejs Holiday do zarządzania urlopami",
   },
   einvoicing: {
-    description: "E-faktury w KSeF: reguły integracji, podgląd dokumentów i logów, obsługa PDF i XML.",
+    description: "Moduł e-faktur dla KSeF: ustawianie reguł integracji, podgląd faktur i logów, obsługa PDF i XML.",
     alt: "Interfejs integracji eInvoicing",
   },
   xelapps: {
-    description: "Moduły do zakładania klientów i konfiguracji aplikacji na platformie Xelto.",
+    description: "Moduły do zakładania kont klientów i konfiguracji aplikacji na platformie Xelto.",
     alt: "Interfejs konfiguracji XELapps",
   },
   "dont-sleep-with-the-fishes": {
-    description: "Survival w przeglądarce na komputery. Przeszukujesz tonący statek i dbasz o szalupę, dopóki nie nadejdzie ratunek.",
+    description: "Gra przeglądarkowa, w której przeszukujesz tonący statek i dbasz o szalupę, dopóki nie nadejdzie ratunek.",
     alt: "Gra survivalowa Don't Sleep With The Fishes",
   },
   "cosmic-sugar": {
-    description: "Interaktywna symulacja cząstek w Three.js. Siłami przyciągania i odpychania można rzeźbić z cząstek kształty.",
+    description: "Interaktywna symulacja cząstek w Three.js.",
     alt: "Symulacja cząstek Cosmic Sugar",
   },
   "mibsi-cluster-bridge": {
-    description: "Eksperymentalne narzędzia, które łączą Android Auto i CarPlay z Audi Virtual Cockpit. Obejmują przesyłanie nawigacji na zegary, pakiet instalacyjny i weryfikację.",
+    description: "Zestaw narzędzi łączący Android Auto i CarPlay z Audi Virtual Cockpit.",
     alt: "Poglądowa wizualizacja smartfona i cyfrowych zegarów z nawigacją",
   },
 };
