@@ -363,7 +363,7 @@ POLISH_CV_DATA = replace(
                         "przeglądu wyników i dostrajania promptów.",
                     ),
                     Project(
-                        "E-fakturowanie / KSeF",
+                        "e-Invoicing / KSeF",
                         "2024–2026",
                         "React, TypeScript, C#, .NET, XSLT, KSeF",
                         "Stworzyłem szablony XSLT, które zamieniają XML faktur FA(3) na podglądy "
@@ -371,7 +371,7 @@ POLISH_CV_DATA = replace(
                         "wysyłania i odbierania faktur przez KSeF.",
                     ),
                     Project(
-                        "Obieg akceptacji",
+                        "Approval workflows",
                         "2024–2026",
                         "React, TypeScript, C#, .NET",
                         "Współtworzyłem kreator, w którym klienci ustawiają ścieżki akceptacji "
