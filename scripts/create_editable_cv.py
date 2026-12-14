@@ -564,7 +564,7 @@ def _add_consent_footer(document: Document, text: str) -> None:
     paragraph.paragraph_format.space_before = Pt(0)
     paragraph.paragraph_format.space_after = Pt(0)
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    _set_font(paragraph.add_run(text), SANS_FONT, 7.5, CONSENT_COLOR)
+    _set_font(paragraph.add_run(text), SANS_FONT, 6.5, CONSENT_COLOR)
 
 
 def build_cv(output_path: Path, data: CvData = CV_DATA) -> Path:
@@ -664,9 +664,9 @@ PDF_ENTRY_GAP = 8
 PDF_CONTENT_END = 43.5
 PDF_GAP_SCALE_RANGE = (0.8, 1.6)
 # The recruitment-consent line sits in the bottom margin, below the content.
-# It wraps to centred lines when it is wider than the content column.
-PDF_CONSENT_SIZE = 7.5
-PDF_CONSENT_LEADING = 9
+# One centred line: 6.7 pt is the largest size at which the Polish clause
+# still fits the content width.
+PDF_CONSENT_SIZE = 6.7
 PDF_CONSENT_BASELINE = 20
 PDF_CONSENT_COLOR = Color(0.4, 0.4, 0.4)
 PDF_FONT_CANDIDATES = {
@@ -855,29 +855,10 @@ def _pdf_labeled_line(pdf: canvas.Canvas, label: str, value: str, y: float) -> f
     )
 
 
-def _consent_lines(text: str) -> list[str]:
-    """One line if it fits the content column, else two lines of about equal width."""
-
-    def width(line: str) -> float:
-        return stringWidth(line, PDF_SANS, PDF_CONSENT_SIZE)
-
-    if width(text) <= PDF_WIDTH:
-        return [text]
-    words = text.split()
-    splits = [
-        (" ".join(words[:index]), " ".join(words[index:])) for index in range(1, len(words))
-    ]
-    return list(min(splits, key=lambda pair: max(width(pair[0]), width(pair[1]))))
-
-
 def _pdf_consent(pdf: canvas.Canvas, text: str) -> None:
-    lines = _consent_lines(text)
     pdf.setFont(PDF_SANS, PDF_CONSENT_SIZE)
     pdf.setFillColor(PDF_CONSENT_COLOR)
-    y = PDF_CONSENT_BASELINE + PDF_CONSENT_LEADING * (len(lines) - 1)
-    for line in lines:
-        pdf.drawCentredString(PDF_PAGE_WIDTH / 2, y, line)
-        y -= PDF_CONSENT_LEADING
+    pdf.drawCentredString(PDF_PAGE_WIDTH / 2, PDF_CONSENT_BASELINE, text)
 
 
 def _pdf_technology_grid(pdf: canvas.Canvas, data: CvData, y: float) -> float:
