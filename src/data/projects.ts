@@ -193,7 +193,7 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Symulacja cząstek Cosmic Sugar",
   },
   "mibsi-cluster-bridge": {
-    description: "Zestaw narzędzi łączący Android Auto i CarPlay z Audi Virtual Cockpit.",
+    description: "Android Auto i CarPlay na wirtualnym kokpicie Audi.",
     alt: "Poglądowa wizualizacja smartfona i cyfrowych zegarów z nawigacją",
   },
 };
