@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type JSX } from "react";
+import type { IconType } from "react-icons";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import { FaXmark } from "react-icons/fa6";
 import { ProjectMedia } from "../components/ProjectMedia";
 import type { Project } from "../data/projects";
@@ -65,19 +67,21 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
           </header>
           <div className={styles.dialogMedia}>
             <ProjectMedia autoPlay interactive loadingMode="eager" media={shown.media} />
+            <ul className={styles.dialogLinks}>
+              {links.map(({ href, label, Icon }) => (
+                <li key={href}>
+                  <a aria-label={label} href={href} title={label}>
+                    <Icon aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
           <div className={styles.dialogText}>
             <p className={styles.dialogDescription}>{shown.description}</p>
             <ul className={workStyles.tools}>
               {shown.tools.map((tool) => (
                 <li key={tool}>{tool}</li>
-              ))}
-            </ul>
-            <ul className={styles.dialogLinks}>
-              {links.map(({ href, label }) => (
-                <li key={href}>
-                  <a href={href}>{label}</a>
-                </li>
               ))}
             </ul>
           </div>
@@ -87,16 +91,16 @@ export function ProjectDialog({ project, onClose }: ProjectDialogProps): JSX.Ele
   );
 }
 
-type ProjectLink = { href: string; label: string };
+type ProjectLink = { href: string; label: string; Icon: IconType };
 
-/** The source link (GitHub or the product's page) and the playable build. */
+/** The source link (GitHub or the product's page) and the playable build, shown as icons on the media. */
 function projectLinks(project: Project, works: Messages["works"]): ProjectLink[] {
   const onGithub = new URL(project.sourceUrl).hostname === "github.com";
   const links: ProjectLink[] = [
     onGithub
-      ? { href: project.sourceUrl, label: works.githubLink }
-      : { href: project.sourceUrl, label: works.productLink },
+      ? { href: project.sourceUrl, label: works.githubLink, Icon: FaGithub }
+      : { href: project.sourceUrl, label: works.productLink, Icon: FaExternalLinkAlt },
   ];
-  if (project.demoUrl) links.push({ href: project.demoUrl, label: works.playLink });
+  if (project.demoUrl) links.push({ href: project.demoUrl, label: works.playLink, Icon: FaExternalLinkAlt });
   return links;
 }
