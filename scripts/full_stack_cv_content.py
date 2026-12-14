@@ -195,7 +195,7 @@ CV_DATA = CvData(
         location="Warsaw, Poland",
         roles=(
             Role(
-                title="Full-Stack Developer",
+                title="Software Developer",
                 period="Jan 2024 – Aug 2026",
                 products=(
                     Project(
@@ -342,7 +342,7 @@ POLISH_CV_DATA = replace(
         location="Warszawa",
         roles=(
             Role(
-                title="Full-Stack Developer",
+                title="Software Developer",
                 period="01.2024 – 08.2026",
                 products=(
                     Project(
