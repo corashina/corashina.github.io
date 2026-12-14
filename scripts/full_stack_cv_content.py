@@ -186,7 +186,7 @@ CV_DATA = CvData(
         ("Backend", ("C#/.NET", "SQL Server", "Node.js")),
         ("Cloud", ("Azure", "Firebase")),
         ("Testing", ("Playwright", "Vitest")),
-        ("Delivery", ("GitHub Actions", "EAS")),
+        ("Delivery", ("GitHub Actions", "Docker", "EAS")),
     ),
     employment=Employment(
         company="Xelto",
