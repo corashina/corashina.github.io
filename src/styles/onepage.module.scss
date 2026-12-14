@@ -92,12 +92,6 @@
   background-size: 100% 1px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .projectTitle {
-    transition: none;
-  }
-}
-
 @media (max-width: ($media-md - 1px)) {
   .projectList {
     grid-template-columns: minmax(0, 1fr);
@@ -141,12 +135,6 @@
   50% { transform: translateY(3px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scrollCue span {
-    animation: none;
-  }
-}
-
 .dialog {
   background: $color-bg;
   border: 1px solid $color-25;
@@ -187,17 +175,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dialog[open] {
-    animation: dialogFade 200ms ease-out;
-  }
-
-  @keyframes dialogFade {
-    from {
-      opacity: 0;
-    }
-  }
-}
 
 // Header (title, year, close) and text sit to the right of the media on wide
 // screens, and stack under each other on narrow ones. The close button is part of

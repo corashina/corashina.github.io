@@ -14,9 +14,6 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-const reducedMotion = (reduce: boolean) =>
-  vi.stubGlobal("matchMedia", (query: string) => ({ matches: reduce, media: query }));
-
 const renderSwitch = () =>
   render(
     <LocaleProvider locale="en">
@@ -26,7 +23,6 @@ const renderSwitch = () =>
 
 describe("language switch", () => {
   it("fades into the other language where the browser supports it", async () => {
-    reducedMotion(false);
     const startViewTransition = vi.fn((update: () => void) => update());
     doc.startViewTransition = startViewTransition;
     renderSwitch();
@@ -35,18 +31,16 @@ describe("language switch", () => {
     expect(screen.getByRole("button")).toHaveAttribute("lang", "en");
   });
 
-  it("switches at once for visitors who ask for reduced motion", async () => {
-    reducedMotion(true);
-    const startViewTransition = vi.fn();
+  it("fades even when the system asks for reduced motion", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: true, media: query }));
+    const startViewTransition = vi.fn((update: () => void) => update());
     doc.startViewTransition = startViewTransition;
     renderSwitch();
     await userEvent.click(screen.getByRole("button"));
-    expect(startViewTransition).not.toHaveBeenCalled();
-    expect(screen.getByRole("button")).toHaveAttribute("lang", "en");
+    expect(startViewTransition).toHaveBeenCalledOnce();
   });
 
   it("switches at once where the browser has no view transitions", async () => {
-    reducedMotion(false);
     renderSwitch();
     await userEvent.click(screen.getByRole("button"));
     expect(screen.getByRole("button")).toHaveAttribute("lang", "en");

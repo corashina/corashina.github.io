@@ -7,20 +7,9 @@ type ProjectMediaProps = {
   media: ProjectMediaData;
   interactive: boolean;
   loadingMode: MediaLoadingMode;
-  /**
-   * Start the video as soon as it is shown (muted and looped). People who ask
-   * for reduced motion keep the still poster, and hover or focus plays it.
-   */
+  /** Start the video as soon as it is shown (muted and looped). */
   autoPlay?: boolean;
 };
-
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined"
-    && typeof window.matchMedia === "function"
-    && window.matchMedia(REDUCED_MOTION_QUERY).matches;
-}
 
 export function ProjectMedia(props: ProjectMediaProps): JSX.Element {
   return <ProjectMediaInstance key={props.media.src} {...props} />;
@@ -36,7 +25,7 @@ function ProjectMediaInstance({
   const videoRef = useRef<HTMLVideoElement>(null);
   const cleanupInteractionsRef = useRef<(() => void) | null>(null);
   const [autoPlaying] = useState(
-    () => autoPlay && media.kind === "video" && !prefersReducedMotion(),
+    () => autoPlay && media.kind === "video",
   );
   // Hover and focus only start playback when the video does not play by itself.
   const hoverPlay = interactive && !autoPlaying;
