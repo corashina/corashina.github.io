@@ -59,8 +59,7 @@ it("renders the page in the first commit and only then schedules the background 
   );
   await act(async () => {});
 
-  // The page is part of the main bundle, so the footer never moves down later.
-  expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+  // The page is part of the main bundle, so it renders in the first pass.
   expect(screen.getByRole("main")).not.toBeEmptyDOMElement();
   expect(requestIdleCallback).toHaveBeenCalledOnce();
   expect(sceneMocks.createBackgroundSceneInSteps).not.toHaveBeenCalled();

@@ -25,7 +25,6 @@ import {
   type Theme,
 } from "../theme/theme";
 import { BackgroundCanvas } from "./BackgroundCanvas";
-import { Footer } from "./Footer";
 import { Navigation } from "./Navigation";
 
 const InitialRouteReadyContext = createContext<(() => void) | null>(null);
@@ -113,7 +112,6 @@ export function AppShell({ theme: initialTheme }: { theme?: Theme } = {}): JSX.E
       <InitialRouteReadyContext.Provider value={markInitialRouteReady}>
         <main className={styles.route}>{outlet}</main>
       </InitialRouteReadyContext.Provider>
-      <Footer />
     </div>
   );
 }

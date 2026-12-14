@@ -79,18 +79,6 @@
   min-width: 0;
 }
 
-.footer {
-  border-top: 1px solid $color-25;
-  color: $color-muted-text;
-  margin-top: calc(5rem - #{$spacing});
-  padding: $spacing 0;
-}
-
-.footer p {
-  margin: 0;
-  text-align: center;
-}
-
 @media (max-width: ($media-sm - 1px)) {
   .navigation {
     align-items: center;
