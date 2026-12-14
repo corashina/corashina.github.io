@@ -157,7 +157,7 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Zapętlone miasto low-poly z ruchem ulicznym w WebGL",
   },
   "flappy-pixie": {
-    description: "Zręcznościowa gra w przeglądarce. Powstała w tydzień jako zadanie rekrutacyjne.",
+    description: "Zręcznościowa gra w przeglądarce, napisana w tydzień jako zadanie rekrutacyjne.",
     alt: "Flappy-Pixie: wróżka leci przez dżunglę na przewijanym ekranie",
   },
   xelcode: {
