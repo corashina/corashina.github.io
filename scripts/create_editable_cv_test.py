@@ -92,8 +92,8 @@ class EditableCvBuilderTest(unittest.TestCase):
         expected_fragments = [
             "Tomasz Zielinski",
             "Full-Stack Developer",
-            "corashina.github.io",
             "corashina@gmail.com",
+            "corashina.github.io",
             "+48 791 748 226",
             "Professional experience",
             "Xelto  \N{MIDDLE DOT}  Warsaw, Poland\t2020–2026",
@@ -381,7 +381,7 @@ class EditableCvBuilderTest(unittest.TestCase):
         )
         self.assertEqual(
             rows,
-            ("corashina.github.io", "corashina@gmail.com", "+48 791 748 226"),
+            ("corashina@gmail.com", "corashina.github.io", "+48 791 748 226"),
         )
         self.assertNotIn("linkedin", self.text.lower()
         )

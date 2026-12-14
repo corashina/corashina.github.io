@@ -65,8 +65,8 @@ def _phone_url(phone: str) -> str:
 def contact_rows(data: CvData) -> tuple[tuple[str, str], ...]:
     identity = data.identity
     return (
-        (identity.website_text, identity.website_url),
         (identity.email, f"mailto:{identity.email}"),
+        (identity.website_text, identity.website_url),
         (identity.phone, _phone_url(identity.phone)),
     )
 
