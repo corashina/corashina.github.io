@@ -96,7 +96,7 @@ class EditableCvBuilderTest(unittest.TestCase):
             "corashina@gmail.com",
             "+48 791 748 226",
             "Professional experience",
-            "Xelto  \N{MIDDLE DOT}  Warsaw, Poland\tNov 2020 – Aug 2026",
+            "Xelto  \N{MIDDLE DOT}  Warsaw, Poland\t2020–2026",
             "Approval workflows",
             "Xelcode",
             "Skills",
@@ -193,12 +193,12 @@ class EditableCvBuilderTest(unittest.TestCase):
         self.assertEqual(CV_DATA.identity.website_text, "corashina.github.io")
         self.assertEqual(CV_DATA.identity.website_url, "https://corashina.github.io/")
         self.assertEqual(CV_DATA.identity.linkedin_url, "https://www.linkedin.com/in/corashina/")
-        self.assertEqual(CV_DATA.employment.period, "Nov 2020 – Aug 2026")
+        self.assertEqual(CV_DATA.employment.period, "2020–2026")
         self.assertEqual(
             [(role.title, role.period) for role in CV_DATA.employment.roles],
             [
-                ("Software Developer", "Jan 2024 – Aug 2026"),
-                ("Junior Software Developer", "Nov 2020 – Jan 2024"),
+                ("Software Developer", "2024–2026"),
+                ("Junior Software Developer", "2020–2024"),
             ],
         )
         self.assertEqual(
