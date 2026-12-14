@@ -68,7 +68,6 @@ class Education:
 class CvLabels:
     """Fixed wording the generator prints around the content, per language."""
 
-    about: str = "About me"
     experience: str = "Professional experience"
     technologies: str = "Technologies"
     projects: str = "Projects"
@@ -81,7 +80,6 @@ class CvLabels:
 
 
 POLISH_LABELS = CvLabels(
-    about="O mnie",
     experience="Doświadczenie zawodowe",
     technologies="Technologie",
     projects="Projekty",
@@ -106,7 +104,6 @@ GDPR_CONSENT = (
 @dataclass(frozen=True)
 class CvData:
     identity: Identity
-    profile: str
     technology_groups: tuple[tuple[str, tuple[str, ...]], ...]
     employment: Employment
     earlier_experience: tuple[str, ...]
@@ -135,7 +132,6 @@ class CvData:
             self.identity.website_text,
             self.identity.github_text,
             self.identity.linkedin_text,
-            self.profile,
             self.employment.company,
             self.employment.period,
             self.employment.location,
@@ -174,13 +170,6 @@ CV_DATA = CvData(
         github_url="https://github.com/corashina",
         linkedin_text="linkedin.com/in/corashina",
         linkedin_url="https://www.linkedin.com/in/corashina/",
-    ),
-    profile=(
-        "Based in Poznań, with six years of commercial experience. I began in React and "
-        "Android, and now work across the stack in React/TypeScript, React Native, "
-        "C#/.NET and SQL Server. Most of my work is document-heavy business software, including LLM "
-        "extraction and e-invoicing. AI coding tools such as Claude Code are part "
-        "of my everyday development."
     ),
     technology_groups=(
         (
@@ -309,10 +298,9 @@ CV_DATA = CvData(
 # Variant for employers in Wielkopolska hiring on a full-time employment
 # contract: Additional information states the EU hiring subsidy (Tomasz was
 # accepted into the project on 2026-11-12). Figures follow the PUP Konin
-# rules for the "Droga do zatrudnienia po węglu" project. The profile stays
-# the same as the default CV. Since 2026-11-12 the site's CV link
-# (static/tomasz_zielinski.pdf and tomasz_zielinski_pl.pdf) serves this variant;
-# the default variant is for foreign and B2B applications.
+# rules for the "Droga do zatrudnienia po węglu" project. Since 2026-11-12
+# the site's CV link (static/tomasz_zielinski.pdf and tomasz_zielinski_pl.pdf)
+# serves this variant; the default variant is for foreign and B2B applications.
 WIELKOPOLSKA_CV_DATA = replace(
     CV_DATA,
     additional_lines=(
@@ -338,13 +326,6 @@ POLISH_GDPR_CONSENT = (
 POLISH_CV_DATA = replace(
     WIELKOPOLSKA_CV_DATA,
     identity=replace(CV_DATA.identity, name="Tomasz Zieliński"),
-    profile=(
-        "Mieszkam w Poznaniu, mam sześć lat doświadczenia komercyjnego. Zaczynałem od "
-        "Reacta i Androida, dziś pracuję w całym stacku: React/TypeScript, React Native, "
-        "C#/.NET i SQL Server. Głównie tworzę oprogramowanie biznesowe do obsługi "
-        "dokumentów, w tym ekstrakcję danych przez LLM i e-fakturowanie. Narzędzia AI do "
-        "programowania, takie jak Claude Code, są częścią mojej codziennej pracy."
-    ),
     technology_groups=(
         ("Frontend", CV_DATA.technology_groups[0][1]),
         ("Mobile", CV_DATA.technology_groups[1][1]),
@@ -450,7 +431,7 @@ POLISH_CV_DATA = replace(
     education=(
         Education(
             "University of Southampton",
-            "Informatyka, BSc (School of Electronics and Computer Science)",
+            "Computer Science, BSc (School of Electronics and Computer Science)",
             "2017–2020",
         ),
         Education(

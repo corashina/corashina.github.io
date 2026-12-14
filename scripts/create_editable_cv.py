@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 from pathlib import Path
 
 from docx import Document
@@ -578,10 +579,7 @@ def build_cv(output_path: Path, data: CvData = CV_DATA) -> Path:
     bullet_number_id = _create_bullet_numbering(document)
     _add_header(document, data)
 
-    _remove_divider(_add_section_heading(document, data.labels.about))
-    _add_description(document, data.profile)
-
-    _add_section_heading(document, data.labels.experience)
+    _remove_divider(_add_section_heading(document, data.labels.experience))
     add_title_date(
         document,
         data.employment.company,
@@ -637,12 +635,15 @@ def build_cv(output_path: Path, data: CvData = CV_DATA) -> Path:
 PDF_SERIF = "CvTimes"
 PDF_SANS = "CvCalibri"
 PDF_SANS_BOLD = "CvCalibriBold"
-PDF_BODY = 9
-PDF_LEADING = 11.6
+PDF_BODY = 9.8
+PDF_LEADING = 12.6
 PDF_SECTION = 11
 PDF_RULE = Color(0.75, 0.75, 0.75)
-PDF_ENTRY = 10.5
-PDF_POSITION = 9.5
+PDF_ENTRY = 11.4
+PDF_POSITION = 10.4
+# Space under an entry title line and under a job title line.
+PDF_ENTRY_STEP = 14.2
+PDF_POSITION_STEP = 12
 PDF_PAGE_WIDTH, PDF_PAGE_HEIGHT = A4
 PDF_LEFT = 36
 PDF_RIGHT = PDF_PAGE_WIDTH - 36
@@ -656,6 +657,11 @@ PDF_MARKER_WIDTH = 3.2
 PDF_MARKER_HEIGHT = 11
 PDF_MARKER_INDENT = 9
 PDF_ENTRY_GAP = 8
+# The vertical gaps (around section headings, between entries, roles and
+# bullets) are scaled so the last line of the CV lands on this baseline and
+# the page stays full whatever the content length.
+PDF_CONTENT_END = 43.5
+PDF_GAP_SCALE_RANGE = (0.8, 1.6)
 # The recruitment-consent line sits in the bottom margin, below the content.
 PDF_CONSENT_SIZE = 6.5
 PDF_CONSENT_BASELINE = 20
@@ -714,14 +720,22 @@ def _pdf_header(pdf: canvas.Canvas, data: CvData) -> float:
     return min(y, top - 20) - 6
 
 
-def _pdf_section(pdf: canvas.Canvas, title: str, y: float, *, divider: bool = True) -> float:
+def _pdf_section(
+    pdf: canvas.Canvas,
+    title: str,
+    y: float,
+    gap: float,
+    *,
+    divider: bool = True,
+) -> float:
     if divider:
         # Sits in the middle of the gap between the previous section's last
         # line and this heading.
+        drop = PDF_DIVIDER_DROP * gap
         pdf.setStrokeColor(PDF_RULE)
         pdf.setLineWidth(0.6)
-        pdf.line(PDF_LEFT, y - PDF_DIVIDER_DROP, PDF_RIGHT, y - PDF_DIVIDER_DROP)
-    y -= PDF_SECTION_BEFORE
+        pdf.line(PDF_LEFT, y - drop, PDF_RIGHT, y - drop)
+    y -= PDF_SECTION_BEFORE * gap
     pdf.setFillColor(black)
     pdf.rect(PDF_LEFT, y - 1.5, PDF_MARKER_WIDTH, PDF_MARKER_HEIGHT, stroke=0, fill=1)
     text = pdf.beginText(PDF_LEFT + PDF_MARKER_INDENT, y)
@@ -731,7 +745,7 @@ def _pdf_section(pdf: canvas.Canvas, title: str, y: float, *, divider: bool = Tr
     # Character spacing persists in the page's text state, so reset it.
     text.setCharSpace(0)
     pdf.drawText(text)
-    return y - PDF_SECTION_AFTER
+    return y - PDF_SECTION_AFTER * gap
 
 
 def _wrap_segments(segments: list[Segment], width: float) -> list[list[Segment]]:
@@ -799,7 +813,7 @@ def _pdf_entry_title(
     pdf.setFillColor(PDF_MUTED)
     pdf.setFont(PDF_SANS, PDF_BODY)
     pdf.drawRightString(PDF_RIGHT, y, date)
-    return y - 13
+    return y - PDF_ENTRY_STEP
 
 
 def _pdf_position(pdf: canvas.Canvas, title: str, date: str, y: float) -> float:
@@ -809,7 +823,7 @@ def _pdf_position(pdf: canvas.Canvas, title: str, date: str, y: float) -> float:
     pdf.setFillColor(PDF_MUTED)
     pdf.setFont(PDF_SANS, PDF_BODY)
     pdf.drawRightString(PDF_RIGHT, y, date)
-    return y - 11
+    return y - PDF_POSITION_STEP
 
 
 def _pdf_meta(pdf: canvas.Canvas, project: Project, y: float) -> float:
@@ -874,14 +888,14 @@ PDF_BULLET_GAP = 3.5
 PDF_ROLE_GAP = 10
 
 
-def _pdf_bullet(pdf: canvas.Canvas, segments: list[Segment], y: float) -> float:
+def _pdf_bullet(pdf: canvas.Canvas, segments: list[Segment], y: float, gap: float) -> float:
     pdf.setFillColor(black)
     pdf.setFont(PDF_SANS, PDF_BODY)
     pdf.drawString(PDF_LEFT + 1, y, "\N{BULLET}")
-    return _pdf_rich_text(pdf, segments, PDF_LEFT + 9, y, PDF_WIDTH - 9) - PDF_BULLET_GAP
+    return _pdf_rich_text(pdf, segments, PDF_LEFT + 9, y, PDF_WIDTH - 9) - PDF_BULLET_GAP * gap
 
 
-def _pdf_role(pdf: canvas.Canvas, role: Role, y: float) -> float:
+def _pdf_role(pdf: canvas.Canvas, role: Role, y: float, gap: float) -> float:
     y = _pdf_position(pdf, role.title, role.period, y) - 1
     for product in role.products:
         y = _pdf_bullet(
@@ -891,20 +905,17 @@ def _pdf_role(pdf: canvas.Canvas, role: Role, y: float) -> float:
                 (" " + product.description, PDF_SANS, black),
             ],
             y,
+            gap,
         )
     # Role-wide lines (not tied to one product) print as plain text, not bullets.
     for line in role.bullets:
-        y = _pdf_text(pdf, line, y) - PDF_BULLET_GAP
+        y = _pdf_text(pdf, line, y) - PDF_BULLET_GAP * gap
     return y
 
 
-def build_pdf(output_path: Path, data: CvData = CV_DATA) -> Path:
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    _register_pdf_fonts()
-
+def _new_pdf_canvas(target, data: CvData) -> canvas.Canvas:
     pdf = canvas.Canvas(
-        str(output_path),
+        target,
         pagesize=A4,
         pageCompression=1,
         initialFontName=PDF_SANS,
@@ -917,12 +928,13 @@ def build_pdf(output_path: Path, data: CvData = CV_DATA) -> Path:
     pdf.setKeywords(
         [technology for _, technologies in data.technology_groups for technology in technologies]
     )
+    return pdf
 
+
+def _draw_pdf_page(pdf: canvas.Canvas, data: CvData, gap: float) -> float:
+    """Draw the CV with vertical gaps scaled by gap; return the y below the last line."""
     y = _pdf_header(pdf, data)
-    y = _pdf_section(pdf, data.labels.about, y, divider=False)
-    y = _pdf_text(pdf, data.profile, y)
-
-    y = _pdf_section(pdf, data.labels.experience, y)
+    y = _pdf_section(pdf, data.labels.experience, y, gap, divider=False)
     y = _pdf_entry_title(
         pdf,
         data.employment.company,
@@ -932,10 +944,10 @@ def build_pdf(output_path: Path, data: CvData = CV_DATA) -> Path:
     )
     for index, role in enumerate(data.employment.roles):
         if index:
-            y -= PDF_ROLE_GAP
-        y = _pdf_role(pdf, role, y)
+            y -= PDF_ROLE_GAP * gap
+        y = _pdf_role(pdf, role, y, gap)
     if data.employment.client_note:
-        y = _pdf_text(pdf, data.employment.client_note, y - 3)
+        y = _pdf_text(pdf, data.employment.client_note, y - 3 * gap)
     if data.earlier_experience:
         freelance_title, freelance_place, freelance_period = (
             part.strip() for part in data.earlier_experience[0].split("|")
@@ -944,37 +956,66 @@ def build_pdf(output_path: Path, data: CvData = CV_DATA) -> Path:
             pdf,
             freelance_title,
             freelance_period,
-            y - PDF_ENTRY_GAP + 2,
+            y - (PDF_ENTRY_GAP - 2) * gap,
             suffix=f"  \N{MIDDLE DOT}  {freelance_place}",
         )
         y = _pdf_text(pdf, data.earlier_experience[1], y)
 
-    y = _pdf_section(pdf, data.labels.technologies, y)
+    y = _pdf_section(pdf, data.labels.technologies, y, gap)
     y = _pdf_technology_grid(pdf, data, y)
 
-    y = _pdf_section(pdf, data.labels.projects, y)
+    y = _pdf_section(pdf, data.labels.projects, y, gap)
     for index, project in enumerate(data.personal_projects):
         if index:
-            y -= PDF_ENTRY_GAP
+            y -= PDF_ENTRY_GAP * gap
         y = _pdf_entry_title(pdf, project.title, project.period, y)
         y = _pdf_meta(pdf, project, y)
         y = _pdf_text(pdf, project.description, y)
 
-    y = _pdf_section(pdf, data.labels.education, y)
+    y = _pdf_section(pdf, data.labels.education, y, gap)
     for index, education in enumerate(data.education):
         if index:
-            y -= PDF_ENTRY_GAP
+            y -= PDF_ENTRY_GAP * gap
         y = _pdf_entry_title(pdf, education.institution, education.period, y)
         y = _pdf_text(pdf, education.qualification, y)
 
-    y = _pdf_section(pdf, data.labels.additional, y)
+    y = _pdf_section(pdf, data.labels.additional, y, gap)
     y = _pdf_labeled_line(pdf, f"{data.labels.languages}:", ", ".join(data.languages), y)
     for label, value in data.additional_lines:
         y = _pdf_labeled_line(pdf, f"{label}:", value, y)
 
     if data.consent:
         _pdf_consent(pdf, data.consent)
+    return y
 
+
+def pdf_gap_scale(data: CvData) -> float:
+    """The largest gap scale that still ends the content at PDF_CONTENT_END."""
+
+    def content_end(gap: float) -> float:
+        return _draw_pdf_page(_new_pdf_canvas(io.BytesIO(), data), data, gap)
+
+    low, high = PDF_GAP_SCALE_RANGE
+    if content_end(low) < PDF_CONTENT_END:
+        return low
+    if content_end(high) >= PDF_CONTENT_END:
+        return high
+    for _ in range(30):
+        middle = (low + high) / 2
+        if content_end(middle) >= PDF_CONTENT_END:
+            low = middle
+        else:
+            high = middle
+    return low
+
+
+def build_pdf(output_path: Path, data: CvData = CV_DATA) -> Path:
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    _register_pdf_fonts()
+
+    pdf = _new_pdf_canvas(str(output_path), data)
+    _draw_pdf_page(pdf, data, pdf_gap_scale(data))
     pdf.showPage()
     pdf.save()
     return output_path
