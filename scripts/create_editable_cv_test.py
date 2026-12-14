@@ -28,7 +28,7 @@ from full_stack_cv_content import (
 
 EXPECTED_HEADINGS = [
     "Professional experience",
-    "Technologies",
+    "Skills",
     "Projects",
     "Education",
     "Additional information",
@@ -96,10 +96,10 @@ class EditableCvBuilderTest(unittest.TestCase):
             "corashina@gmail.com",
             "+48 791 748 226",
             "Professional experience",
-            "Xelto  \N{MIDDLE DOT}  Warsaw, Poland\t2020–2026",
+            "Xelto  \N{MIDDLE DOT}  Warsaw, Poland\tNov 2020 – Aug 2026",
             "Approval workflows",
             "Xelcode",
-            "Technologies",
+            "Skills",
             "Projects",
             *PROJECT_TITLES,
             "Education",
@@ -193,12 +193,12 @@ class EditableCvBuilderTest(unittest.TestCase):
         self.assertEqual(CV_DATA.identity.website_text, "corashina.github.io")
         self.assertEqual(CV_DATA.identity.website_url, "https://corashina.github.io/")
         self.assertEqual(CV_DATA.identity.linkedin_url, "https://www.linkedin.com/in/corashina/")
-        self.assertEqual(CV_DATA.employment.period, "2020–2026")
+        self.assertEqual(CV_DATA.employment.period, "Nov 2020 – Aug 2026")
         self.assertEqual(
             [(role.title, role.period) for role in CV_DATA.employment.roles],
             [
-                ("Full-Stack Developer", "2024–2026"),
-                ("Junior Software Developer", "2020–2024"),
+                ("Full-Stack Developer", "Jan 2024 – Aug 2026"),
+                ("Junior Software Developer", "Nov 2020 – Jan 2024"),
             ],
         )
         self.assertEqual(
@@ -348,7 +348,7 @@ class EditableCvBuilderTest(unittest.TestCase):
     def test_freelance_work_is_inside_professional_experience(self) -> None:
         texts = [paragraph.text.strip() for paragraph in self.document.paragraphs]
         professional = texts.index("Professional experience")
-        technologies = texts.index("Technologies")
+        technologies = texts.index("Skills")
         freelance = next(
             index for index, text in enumerate(texts)
             if text.startswith("Freelance Web Development")
@@ -400,6 +400,27 @@ class EditableCvBuilderTest(unittest.TestCase):
             "Junior Frontend Developer",
         ):
             self.assertNotIn(obsolete, self.text)
+
+    def test_pdf_text_keeps_titles_dates_and_lines_together(self) -> None:
+        """CV parsers read the PDF's text, so each visual line must extract as one line."""
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output = Path(temporary_directory) / "cv.pdf"
+            build_pdf(output)
+            lines = [
+                " ".join(line.split())
+                for line in (PdfReader(output).pages[0].extract_text() or "").splitlines()
+            ]
+            for role in CV_DATA.employment.roles:
+                self.assertIn(f"{role.title} {role.period}", lines)
+            self.assertIn(
+                f"Xelto \N{MIDDLE DOT} Warsaw, Poland {CV_DATA.employment.period}", lines
+            )
+            for label, technologies in CV_DATA.technology_groups:
+                self.assertIn(f"{label}: {', '.join(technologies)}", lines)
+            self.assertTrue(
+                any(line.startswith("\N{BULLET} XELapps. Worked on") for line in lines)
+            )
+            self.assertNotIn("\N{BULLET}", lines)
 
     def test_builds_one_page_a4_pdf_with_approved_hierarchy_and_links(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

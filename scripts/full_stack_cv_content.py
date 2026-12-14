@@ -69,7 +69,7 @@ class CvLabels:
     """Fixed wording the generator prints around the content, per language."""
 
     experience: str = "Professional experience"
-    technologies: str = "Technologies"
+    technologies: str = "Skills"
     projects: str = "Projects"
     education: str = "Education"
     additional: str = "Additional information"
@@ -81,7 +81,7 @@ class CvLabels:
 
 POLISH_LABELS = CvLabels(
     experience="Doświadczenie zawodowe",
-    technologies="Technologie",
+    technologies="Umiejętności",
     projects="Projekty",
     education="Wykształcenie",
     additional="Informacje dodatkowe",
@@ -190,12 +190,12 @@ CV_DATA = CvData(
     ),
     employment=Employment(
         company="Xelto",
-        period="2020–2026",
+        period="Nov 2020 – Aug 2026",
         location="Warsaw, Poland",
         roles=(
             Role(
                 title="Full-Stack Developer",
-                period="2024–2026",
+                period="Jan 2024 – Aug 2026",
                 products=(
                     Project(
                         "XELapps",
@@ -246,7 +246,7 @@ CV_DATA = CvData(
             ),
             Role(
                 title="Junior Software Developer",
-                period="2020–2024",
+                period="Nov 2020 – Jan 2024",
                 products=(
                     Project(
                         "Xelcode",
@@ -265,7 +265,7 @@ CV_DATA = CvData(
         ),
     ),
     earlier_experience=(
-        "Freelance Web Development | Poznań, Poland | 2018–2020",
+        "Freelance Web Development | Poznań, Poland | May 2018 – Nov 2020",
         "Built responsive single-page application components and improved page speed "
         "and SEO.",
     ),
@@ -336,12 +336,12 @@ POLISH_CV_DATA = replace(
     ),
     employment=Employment(
         company="Xelto",
-        period="2020–2026",
+        period="11.2020 – 08.2026",
         location="Warszawa",
         roles=(
             Role(
                 title="Full-Stack Developer",
-                period="2024–2026",
+                period="01.2024 – 08.2026",
                 products=(
                     Project(
                         "XELapps",
@@ -392,7 +392,7 @@ POLISH_CV_DATA = replace(
             ),
             Role(
                 title="Junior Software Developer",
-                period="2020–2024",
+                period="11.2020 – 01.2024",
                 products=(
                     Project(
                         "Xelcode",
@@ -411,7 +411,7 @@ POLISH_CV_DATA = replace(
         ),
     ),
     earlier_experience=(
-        "Web Developer (freelance) | Poznań | 2018–2020",
+        "Web Developer (freelance) | Poznań | 05.2018 – 11.2020",
         "Tworzenie responsywnych komponentów aplikacji webowych, poprawa szybkości ładowania "
         "stron i ich pozycji w wyszukiwarkach.",
     ),
