@@ -18,7 +18,8 @@ const en = {
   },
   home: {
     title: "About me",
-    intro: ["I build stuff."],
+    greeting: "Hi, I'm Tomasz.",
+    intro: "I build stuff, with or without AI.",
   },
   works: {
     title: "Work",
@@ -76,7 +77,8 @@ const pl: Messages = {
   },
   home: {
     title: "O mnie",
-    intro: ["Tworzę różne rzeczy."],
+    greeting: "Cześć, jestem Tomasz.",
+    intro: "Tworzę różne rzeczy, z AI lub bez.",
   },
   works: {
     title: "Projekty",
