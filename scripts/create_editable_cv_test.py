@@ -591,6 +591,12 @@ class PolishVariantTest(unittest.TestCase):
         for english in ("Worked on", "Hiring subsidy", "Based in", "I consent"):
             self.assertNotIn(english, visible)
 
+    def test_keeps_product_names_in_english(self) -> None:
+        self.assertEqual(
+            [product.title for product in POLISH_CV_DATA.commercial_projects],
+            [product.title for product in CV_DATA.commercial_projects],
+        )
+
     def test_text_follows_unslop_punctuation_rules(self) -> None:
         visible = POLISH_CV_DATA.visible_text()
         self.assertNotIn("\u2014", visible)
