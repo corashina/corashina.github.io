@@ -400,8 +400,8 @@ POLISH_CV_DATA = replace(
                         "Xelcode",
                         "2020–2026",
                         "React, JavaScript, Java, Kotlin, Android",
-                        "Aplikacje na skanery z Androidem dla magazynów i produkcji, zintegrowane "
-                        "z Oracle JD Edwards E1. Rozwój modułu skanowania kodów kreskowych dla "
+                        "Tworzenie i wdrażanie aplikacji na kolektory danych dla magazynów i "
+                        "produkcji, z integracją z Oracle JD Edwards E1. Rozwój modułu skanowania kodów kreskowych dla "
                         "urządzeń magazynowych.",
                     ),
                 ),
