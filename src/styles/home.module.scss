@@ -18,18 +18,28 @@
   min-width: 0;
 }
 
-// One short line, centred above the work list.
+// A large greeting with one smaller line under it, centred above the work list.
 .introduction {
   justify-self: stretch;
   padding: 2rem 0 1rem;
 }
 
 .body p {
-  color: $color-1;
-  font-size: 1.6rem;
   margin: 0 auto;
   max-width: none;
   text-align: center;
+}
+
+.greeting {
+  color: $color-1;
+  font-size: 2.6rem;
+  line-height: 1.15;
+}
+
+.body .line {
+  color: $color-muted-text;
+  font-size: 1.2rem;
+  margin-top: 0.6rem;
 }
 
 @media (max-width: 767px) {
