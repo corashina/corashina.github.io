@@ -27,7 +27,6 @@ from full_stack_cv_content import (
 
 
 EXPECTED_HEADINGS = [
-    "About me",
     "Professional experience",
     "Technologies",
     "Projects",
@@ -58,10 +57,9 @@ class EditableCvBuilderTest(unittest.TestCase):
     def tearDownClass(cls) -> None:
         cls._temp_dir.cleanup()
 
-    def test_profile_names_experience_stack_and_domains(self) -> None:
-        for fragment in ("six years of commercial experience", "React/TypeScript", "C#/.NET", "LLM"):
-            self.assertIn(fragment, CV_DATA.profile)
-        self.assertNotIn("take ownership across the delivery lifecycle", CV_DATA.profile)
+    def test_has_no_about_me_section(self) -> None:
+        self.assertNotIn("About me", self.text)
+        self.assertNotIn("Based in Poznań", self.text)
 
     def test_text_follows_unslop_punctuation_rules(self) -> None:
         visible = CV_DATA.visible_text()
@@ -97,7 +95,6 @@ class EditableCvBuilderTest(unittest.TestCase):
             "corashina.github.io",
             "corashina@gmail.com",
             "+48 791 748 226",
-            "About me",
             "Professional experience",
             "Xelto  \N{MIDDLE DOT}  Warsaw, Poland\t2020–2026",
             "Approval workflows",
@@ -197,7 +194,6 @@ class EditableCvBuilderTest(unittest.TestCase):
         self.assertEqual(CV_DATA.identity.website_url, "https://corashina.github.io/")
         self.assertEqual(CV_DATA.identity.linkedin_url, "https://www.linkedin.com/in/corashina/")
         self.assertEqual(CV_DATA.employment.period, "2020–2026")
-        self.assertIn("six years", CV_DATA.profile)
         self.assertEqual(
             [(role.title, role.period) for role in CV_DATA.employment.roles],
             [
@@ -548,7 +544,7 @@ class WielkopolskaVariantTest(unittest.TestCase):
             paragraphs = [paragraph.text for paragraph in Document(output).paragraphs]
         self.assertEqual(paragraphs[-2], "Languages:  " + ", ".join(CV_DATA.languages))
         self.assertTrue(paragraphs[-1].startswith("Hiring subsidy:  Participant in"))
-        self.assertIn(WIELKOPOLSKA_CV_DATA.profile, paragraphs)
+        self.assertFalse(any(text.startswith("Based in") for text in paragraphs))
 
     def test_pdf_stays_one_page_with_bottom_margin(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
@@ -564,11 +560,8 @@ class WielkopolskaVariantTest(unittest.TestCase):
         self.assertIn("Art. 6(1)(a) and (b) GDPR", text)
         self.assertIn("Hiring subsidy:", text)
         self.assertIn("Droga do zatrudnienia po węglu", text)
-        self.assertIn("Based in Poznań", text)
-
-
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
+        self.assertNotIn("Based in Poznań", text)
+        self.assertNotIn("ABOUT ME", text)
 
 
 class PolishVariantTest(unittest.TestCase):
@@ -591,7 +584,7 @@ class PolishVariantTest(unittest.TestCase):
 
     def test_text_is_polish_and_has_no_english_labels_left(self) -> None:
         visible = POLISH_CV_DATA.visible_text()
-        for fragment in ("Mieszkam w Poznaniu", "Wyrażam zgodę", "RODO", "Politechnika Poznańska"):
+        for fragment in ("Wyrażam zgodę", "RODO", "Politechnika Poznańska"):
             self.assertIn(fragment, visible)
         for english in ("Worked on", "Hiring subsidy", "Based in", "I consent"):
             self.assertNotIn(english, visible)
@@ -609,8 +602,10 @@ class PolishVariantTest(unittest.TestCase):
             build_cv(output, POLISH_CV_DATA)
             document = Document(output)
         text = "\n".join(paragraph.text for paragraph in document.paragraphs)
-        for heading in ("O mnie", "Doświadczenie zawodowe", "Wykształcenie", "Informacje dodatkowe"):
+        for heading in ("Doświadczenie zawodowe", "Wykształcenie", "Informacje dodatkowe"):
             self.assertIn(heading.upper(), text.upper())
+        self.assertNotIn("O MNIE", text.upper())
+        self.assertNotIn("Mieszkam w Poznaniu", text)
         self.assertIn("Języki:  angielski (C1)", text)
         self.assertEqual(document.core_properties.author, "Tomasz Zieliński")
 
@@ -626,4 +621,30 @@ class PolishVariantTest(unittest.TestCase):
         content = [word for word in words if word["size"] >= 7]
         self.assertGreaterEqual(page.height - max(word["bottom"] for word in content), 36)
         self.assertIn("DOŚWIADCZENIE ZAWODOWE", text)
+        self.assertNotIn("O MNIE", text)
         self.assertIn("Zieliński", text)
+
+
+class PdfFillsPageTest(unittest.TestCase):
+    """Without an About me section the gaps grow so the content still reaches the page bottom."""
+
+    def test_every_variant_ends_its_content_at_the_same_height(self) -> None:
+        bottoms = []
+        for data in (CV_DATA, WIELKOPOLSKA_CV_DATA, POLISH_CV_DATA):
+            with tempfile.TemporaryDirectory() as temporary_directory:
+                output = Path(temporary_directory) / "cv.pdf"
+                build_pdf(output, data)
+                self.assertEqual(len(PdfReader(output).pages), 1)
+                with pdfplumber.open(output) as pdf:
+                    page = pdf.pages[0]
+                    words = page.extract_words(extra_attrs=["size"])
+            content = [word for word in words if word["size"] >= 7]
+            bottoms.append(page.height - max(word["bottom"] for word in content))
+        for bottom in bottoms:
+            self.assertGreaterEqual(bottom, 36)
+            self.assertLessEqual(bottom, 60)
+        self.assertLessEqual(max(bottoms) - min(bottoms), 6)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
