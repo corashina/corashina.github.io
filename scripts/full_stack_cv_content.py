@@ -187,6 +187,7 @@ CV_DATA = CvData(
         ("Cloud", ("Azure", "Firebase")),
         ("Testing", ("Playwright", "Vitest")),
         ("Delivery", ("GitHub Actions", "Docker", "EAS")),
+        ("AI tools", ("Claude Code",)),
     ),
     employment=Employment(
         company="Xelto",
@@ -194,7 +195,7 @@ CV_DATA = CvData(
         location="Warsaw, Poland",
         roles=(
             Role(
-                title="Full-Stack Developer",
+                title="Software Developer",
                 period="Jan 2024 – Aug 2026",
                 products=(
                     Project(
@@ -333,6 +334,7 @@ POLISH_CV_DATA = replace(
         ("Chmura", CV_DATA.technology_groups[3][1]),
         ("Testy", CV_DATA.technology_groups[4][1]),
         ("Wdrażanie", CV_DATA.technology_groups[5][1]),
+        ("Narzędzia AI", CV_DATA.technology_groups[6][1]),
     ),
     employment=Employment(
         company="Xelto",
@@ -340,16 +342,17 @@ POLISH_CV_DATA = replace(
         location="Warszawa",
         roles=(
             Role(
-                title="Full-Stack Developer",
+                title="Software Developer",
                 period="01.2024 – 08.2026",
                 products=(
                     Project(
                         "XELapps",
                         "2024–2026",
                         "React, TypeScript, React Native/Expo, Android",
-                        "Konfiguracja użytkowników i aplikacji oraz logowanie JWT w webowej powłoce "
-                        "dla naszych aplikacji biznesowych w React. W aplikacji Expo, która "
-                        "obsługuje nasze produkty: logowanie SSO i publikacja w sklepach przez EAS.",
+                        "Rozwój modułu konfiguracji użytkowników i aplikacji oraz logowania JWT w "
+                        "webowej powłoce dla naszych aplikacji biznesowych w React. Implementacja "
+                        "logowania SSO w aplikacji Expo obsługującej nasze produkty oraz jej "
+                        "publikacja w sklepach przez EAS.",
                     ),
                     Project(
                         "Document AI / ICR",
@@ -357,7 +360,7 @@ POLISH_CV_DATA = replace(
                         "C#, .NET, Azure, React, TypeScript",
                         "Współtworzenie usługi .NET 8 (Azure Functions), która czyta faktury z "
                         "e-maili przez Gemini (Vertex AI) i wysyła ustrukturyzowany JSON do "
-                        "webhooków klientów. Rozpoznawanie układów dokumentów dostawców na podstawie "
+                        "webhooków klientów. Implementacja rozpoznawania układów dokumentów dostawców na podstawie "
                         "wcześniej przetworzonych faktur. Tworzenie interfejsu do weryfikacji "
                         "odczytanych danych i strojenia promptów.",
                     ),
@@ -365,7 +368,7 @@ POLISH_CV_DATA = replace(
                         "e-Invoicing / KSeF",
                         "2024–2026",
                         "React, TypeScript, C#, .NET, XSLT, KSeF",
-                        "Generowanie podglądów faktur FA(3) do wyświetlenia i druku. "
+                        "Opracowanie podglądów faktur FA(3) do wyświetlenia i druku. "
                         "Udział w budowie panelu React i reguł integracji do "
                         "wysyłania i odbierania faktur przez KSeF.",
                     ),
@@ -374,8 +377,8 @@ POLISH_CV_DATA = replace(
                         "2024–2026",
                         "React, TypeScript, C#, .NET",
                         "Współtworzenie kreatora, w którym klienci ustawiają ścieżki akceptacji "
-                        "faktur, zamówień zakupu i wniosków urlopowych. Akceptujący decydują w przeglądarce, w aplikacji mobilnej "
-                        "(przesuwane karty) lub e-mailem.",
+                        "faktur, zamówień zakupu i wniosków urlopowych. Obsługa akceptacji z "
+                        "poziomu przeglądarki i aplikacji mobilnej.",
                     ),
                     Project(
                         "VendorPortal",
@@ -398,8 +401,8 @@ POLISH_CV_DATA = replace(
                         "Xelcode",
                         "2020–2026",
                         "React, JavaScript, Java, Kotlin, Android",
-                        "Aplikacje na skanery z Androidem dla magazynów i produkcji, zintegrowane "
-                        "z Oracle JD Edwards E1. Rozwój modułu skanowania kodów kreskowych dla "
+                        "Tworzenie i wdrażanie aplikacji na kolektory danych dla magazynów i "
+                        "produkcji, z integracją z Oracle JD Edwards E1. Rozwój modułu skanowania kodów kreskowych dla "
                         "urządzeń magazynowych.",
                     ),
                 ),

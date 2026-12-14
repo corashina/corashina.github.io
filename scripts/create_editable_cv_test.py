@@ -197,7 +197,7 @@ class EditableCvBuilderTest(unittest.TestCase):
         self.assertEqual(
             [(role.title, role.period) for role in CV_DATA.employment.roles],
             [
-                ("Full-Stack Developer", "Jan 2024 – Aug 2026"),
+                ("Software Developer", "Jan 2024 – Aug 2026"),
                 ("Junior Software Developer", "Nov 2020 – Jan 2024"),
             ],
         )
@@ -251,7 +251,7 @@ class EditableCvBuilderTest(unittest.TestCase):
         )
         role_paragraph = next(
             paragraph for paragraph in self.document.paragraphs
-            if paragraph.text.startswith("Full-Stack Developer")
+            if paragraph.text.startswith("Software Developer")
         )
         self.assertEqual(company_paragraph.style.name, "CV Entry Title")
         self.assertEqual(role_paragraph.style.name, "CV Position")
