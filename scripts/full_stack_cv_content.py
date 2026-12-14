@@ -422,7 +422,9 @@ POLISH_CV_DATA = replace(
             "MIBSI Cluster Bridge",
             "2026",
             "Java, Python, QNX, Android Auto, CarPlay",
-            "Android Auto i CarPlay na wirtualnym kokpicie Audi.",
+            "Integracja Android Auto i CarPlay z wirtualnym kokpitem Audi na oprogramowaniu "
+            "MIB2: przekazywanie nawigacji do zegarów, przygotowanie instalatora i testy na "
+            "samochodzie.",
             "https://github.com/corashina/mibsi-cluster-bridge",
             "github.com/corashina/mibsi-cluster-bridge",
         ),
