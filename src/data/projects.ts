@@ -157,7 +157,7 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Zapętlone miasto low-poly z ruchem ulicznym w WebGL",
   },
   "flappy-pixie": {
-    description: "Zręcznościowa gra w przeglądarce. Powstała w tydzień jako zadanie rekrutacyjne.",
+    description: "Zręcznościowa gra w przeglądarce, napisana w tydzień jako zadanie rekrutacyjne.",
     alt: "Flappy-Pixie: wróżka leci przez dżunglę na przewijanym ekranie",
   },
   xelcode: {
@@ -181,11 +181,11 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Interfejs integracji eInvoicing",
   },
   xelapps: {
-    description: "Moduły do zakładania kont klientów i konfiguracji aplikacji na platformie Xelto.",
+    description: "Panel do zarządzania klientami i aplikacjami Xelto.",
     alt: "Interfejs konfiguracji XELapps",
   },
   "dont-sleep-with-the-fishes": {
-    description: "Gra przeglądarkowa, w której przeszukujesz tonący statek i dbasz o szalupę, dopóki nie nadejdzie ratunek.",
+    description: "Gra przeglądarkowa o przetrwaniu na morzu.",
     alt: "Gra survivalowa Don't Sleep With The Fishes",
   },
   "cosmic-sugar": {
@@ -193,7 +193,7 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Symulacja cząstek Cosmic Sugar",
   },
   "mibsi-cluster-bridge": {
-    description: "Zestaw narzędzi łączący Android Auto i CarPlay z Audi Virtual Cockpit.",
+    description: "Android Auto i CarPlay na wirtualnym kokpicie Audi.",
     alt: "Poglądowa wizualizacja smartfona i cyfrowych zegarów z nawigacją",
   },
 };
