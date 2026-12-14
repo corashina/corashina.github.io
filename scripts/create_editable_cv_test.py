@@ -289,7 +289,7 @@ class EditableCvBuilderTest(unittest.TestCase):
             "\n".join(paragraph.text for paragraph in footer.paragraphs), GDPR_CONSENT
         )
         run = footer.paragraphs[0].runs[0]
-        self.assertEqual(run.font.size.pt, 7.5)
+        self.assertEqual(run.font.size.pt, 6.5)
 
     def test_each_role_goes_straight_to_product_bullets_without_a_stack_line(self) -> None:
         texts = [paragraph.text for paragraph in self.document.paragraphs]
@@ -444,7 +444,8 @@ class EditableCvBuilderTest(unittest.TestCase):
             consent_words = [word for word in words if word["size"] < 8]
             words = [word for word in words if word["size"] >= 8]
             self.assertEqual(" ".join(word["text"] for word in consent_words), GDPR_CONSENT)
-            self.assertTrue(all(word["size"] >= 7.5 for word in consent_words))
+            self.assertTrue(all(word["size"] >= 6.69 for word in consent_words))
+            self.assertEqual(len({round(word["top"]) for word in consent_words}), 1)
             self.assertLess(max(word["x1"] for word in consent_words), rendered_page.width - 36)
             left_gap = min(word["x0"] for word in consent_words)
             right_gap = rendered_page.width - max(word["x1"] for word in consent_words)
