@@ -357,15 +357,15 @@ POLISH_CV_DATA = replace(
                         "C#, .NET, Azure Functions, Azure SQL, Gemini, GCP, React, TypeScript",
                         "Współtworzenie usługi .NET 8 (Azure Functions), która czyta faktury z "
                         "e-maili przez Gemini (Vertex AI) i wysyła ustrukturyzowany JSON do "
-                        "webhooków klientów. Usługa rozpoznaje układ dokumentu dostawcy przez embeddingi "
-                        "i wyszukiwanie wektorowe w Azure SQL. Budowa ekranów React do przeglądu wyników "
-                        "i dostrajania promptów.",
+                        "webhooków klientów. Rozpoznawanie układów dokumentów dostawców na podstawie "
+                        "wcześniej przetworzonych faktur. Tworzenie interfejsu do weryfikacji "
+                        "odczytanych danych i strojenia promptów.",
                     ),
                     Project(
                         "e-Invoicing / KSeF",
                         "2024–2026",
                         "React, TypeScript, C#, .NET, XSLT, KSeF",
-                        "Tworzenie szablonów XSLT, które zamieniają XML faktur FA(3) na podglądy HTML i PDF. "
+                        "Generowanie podglądów faktur FA(3) do wyświetlenia i druku. "
                         "Udział w budowie panelu React i reguł integracji do "
                         "wysyłania i odbierania faktur przez KSeF.",
                     ),
@@ -381,9 +381,8 @@ POLISH_CV_DATA = replace(
                         "VendorPortal",
                         "2024–2026",
                         "React, TypeScript",
-                        "Tworzenie widoków kontenerów i słowników, które mapują kody "
-                        "i jednostki dostawców na kody klienta, w portalu śledzącym dostawy "
-                        "przychodzące aż do poziomu partii i zamówienia.",
+                        "Rozwój portalu do śledzenia dostaw przychodzących: widoki kontenerów "
+                        "i mapowanie kodów dostawców na kody klienta.",
                     ),
                 ),
                 bullets=(
@@ -400,8 +399,8 @@ POLISH_CV_DATA = replace(
                         "2020–2026",
                         "React, JavaScript, Java, Kotlin, Android, Zebra/Honeywell/Urovo SDKs",
                         "Aplikacje na skanery z Androidem dla magazynów i produkcji, zintegrowane "
-                        "z Oracle JD Edwards E1. Napisanie warstwy skanowania w Javie i Kotlinie "
-                        "(SDK Zebra, Honeywell, Urovo).",
+                        "z Oracle JD Edwards E1. Rozwój modułu skanowania kodów kreskowych dla "
+                        "urządzeń magazynowych.",
                     ),
                 ),
                 bullets=(
@@ -413,8 +412,8 @@ POLISH_CV_DATA = replace(
     ),
     earlier_experience=(
         "Web Developer (freelance) | Poznań | 2018–2020",
-        "Tworzenie responsywnych komponentów aplikacji SPA, poprawa szybkości ładowania "
-        "stron i SEO.",
+        "Tworzenie responsywnych komponentów aplikacji webowych, poprawa szybkości ładowania "
+        "stron i ich pozycji w wyszukiwarkach.",
     ),
     personal_projects=(
         Project(
