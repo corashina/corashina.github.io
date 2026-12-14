@@ -185,7 +185,7 @@ CV_DATA = CvData(
         ("Mobile", ("React Native", "Expo", "Android (Java, Kotlin)")),
         ("Backend", ("C#/.NET", "SQL Server", "Node.js")),
         ("Cloud", ("Azure", "Firebase")),
-        ("AI tools", ("Claude Code",)),
+        ("AI tools", ("Claude Code", "MCP")),
         ("Delivery", ("GitHub Actions", "Docker", "EAS")),
     ),
     employment=Employment(
