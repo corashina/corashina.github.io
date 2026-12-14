@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type JSX } from "react";
 import type { IconType } from "react-icons";
-import { FaExternalLinkAlt, FaGithub, FaPlay } from "react-icons/fa";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import { FaXmark } from "react-icons/fa6";
 import { ProjectMedia } from "../components/ProjectMedia";
 import type { Project } from "../data/projects";
@@ -101,6 +101,6 @@ function projectLinks(project: Project, works: Messages["works"]): ProjectLink[]
       ? { href: project.sourceUrl, label: works.githubLink, Icon: FaGithub }
       : { href: project.sourceUrl, label: works.productLink, Icon: FaExternalLinkAlt },
   ];
-  if (project.demoUrl) links.push({ href: project.demoUrl, label: works.playLink, Icon: FaPlay });
+  if (project.demoUrl) links.push({ href: project.demoUrl, label: works.playLink, Icon: FaExternalLinkAlt });
   return links;
 }
