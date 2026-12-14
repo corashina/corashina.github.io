@@ -209,7 +209,7 @@ CV_DATA = CvData(
                         "Document AI / ICR",
                         "2025–2026",
                         "C#, .NET, Azure, React, TypeScript",
-                        "Co-developed the .NET 8 service on Azure Functions that reads emailed "
+                        "Co-developed the .NET 8 service that reads emailed "
                         "invoices with Gemini (Vertex AI) and sends structured JSON to client "
                         "webhooks, matching supplier layouts with embeddings and Azure SQL vector "
                         "search. Built the React screens for reviewing results and tuning prompts.",
@@ -356,7 +356,7 @@ POLISH_CV_DATA = replace(
                         "Document AI / ICR",
                         "2025–2026",
                         "C#, .NET, Azure, React, TypeScript",
-                        "Współtworzenie usługi .NET 8 (Azure Functions), która czyta faktury z "
+                        "Współtworzenie usługi .NET 8, która czyta faktury z "
                         "e-maili przez Gemini (Vertex AI) i wysyła ustrukturyzowany JSON do "
                         "webhooków klientów. Implementacja rozpoznawania układów dokumentów dostawców na podstawie "
                         "wcześniej przetworzonych faktur. Tworzenie interfejsu do weryfikacji "
