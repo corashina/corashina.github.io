@@ -349,7 +349,7 @@ POLISH_CV_DATA = replace(
                         "React, TypeScript, React Native/Expo, Android",
                         "Rozwój modułu konfiguracji użytkowników i aplikacji oraz logowania JWT w "
                         "webowej powłoce dla naszych aplikacji biznesowych. Implementacja "
-                        "logowania SSO w aplikacji Expo obsługującej nasze produkty oraz jej "
+                        "logowania SSO w aplikacji mobilnej obsługującej nasze produkty oraz jej "
                         "publikacja w sklepach przez EAS.",
                     ),
                     Project(
