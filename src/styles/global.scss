@@ -133,3 +133,10 @@ video:hover {
 ::-webkit-scrollbar-thumb {
   background: $color-25;
 }
+
+// Language switch: the old page fades into the new one (see LanguageSwitch.tsx).
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+  animation-timing-function: ease-in-out;
+}
