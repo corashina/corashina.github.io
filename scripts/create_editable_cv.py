@@ -777,20 +777,87 @@ def _wrap_segments(segments: list[Segment], width: float) -> list[list[Segment]]
     return lines
 
 
+def _pdf_pad(text_object, font: str, size: float, gap: float) -> None:
+    """Fill a horizontal gap with spaces stretched by character spacing.
+
+    Layout-based text extractors split a line wherever a large empty gap
+    appears, so a heading and its date, or a label and its values, ended up in
+    different blocks. Real space characters keep them on one line in the text
+    while the page looks the same.
+    """
+    space = stringWidth(" ", font, size)
+    count = max(1, round(gap / space))
+    text_object.setFont(font, size)
+    text_object.setCharSpace((gap - count * space) / count)
+    text_object.textOut(" " * count)
+    text_object.setCharSpace(0)
+
+
+def _pdf_line(
+    pdf: canvas.Canvas,
+    x: float,
+    y: float,
+    runs: list[tuple[str, str, float, Color]],
+    *,
+    right: tuple[str, str, float, Color] | None = None,
+    lead: tuple[float, tuple[str, str, float, Color]] | None = None,
+) -> None:
+    """Draw one visual line as a single run of text.
+
+    CV parsers read the text of a PDF, not the page. Drawing a line word by
+    word made some extractors put every word on its own line, and a
+    right-aligned date drawn on its own could be read away from its title.
+    Runs that share a font and colour are merged into one string, and gaps are
+    filled with spaces (see _pdf_pad).
+    """
+    merged: list[list] = []
+    for text, font, size, color in runs:
+        if merged and merged[-1][1:] == [font, size, color]:
+            merged[-1][0] += text
+        else:
+            merged.append([text, font, size, color])
+    if lead is not None:
+        lead_x, (text, font, size, color) = lead
+        merged.insert(0, [text, font, size, color])
+        start = lead_x
+    else:
+        start = x
+    text_object = pdf.beginText(start, y)
+    cursor = start
+    for index, (text, font, size, color) in enumerate(merged):
+        text_object.setFont(font, size)
+        text_object.setFillColor(color)
+        text_object.textOut(text)
+        cursor += stringWidth(text, font, size)
+        if lead is not None and index == 0:
+            _pdf_pad(text_object, font, size, x - cursor)
+            cursor = x
+    if right is not None:
+        text, font, size, color = right
+        date_x = PDF_RIGHT - stringWidth(text, font, size)
+        _pdf_pad(text_object, font, size, date_x - cursor)
+        text_object.setFillColor(color)
+        text_object.textOut(text)
+    pdf.drawText(text_object)
+
+
 def _pdf_rich_text(
     pdf: canvas.Canvas,
     segments: list[Segment],
     x: float,
     y: float,
     width: float,
+    *,
+    lead: tuple[float, tuple[str, str, float, Color]] | None = None,
 ) -> float:
-    for line in _wrap_segments(segments, width):
-        cursor = x
-        for text, font, color in line:
-            pdf.setFont(font, PDF_BODY)
-            pdf.setFillColor(color)
-            pdf.drawString(cursor, y, text)
-            cursor += stringWidth(text, font, PDF_BODY)
+    for index, line in enumerate(_wrap_segments(segments, width)):
+        _pdf_line(
+            pdf,
+            x,
+            y,
+            [(text, font, PDF_BODY, color) for text, font, color in line],
+            lead=None if index else lead,
+        )
         y -= PDF_LEADING
     return y
 
@@ -807,41 +874,33 @@ def _pdf_entry_title(
     *,
     suffix: str = "",
 ) -> float:
-    pdf.setFillColor(PDF_ENTRY_TITLE_COLOR)
-    pdf.setFont(PDF_SANS_BOLD, PDF_ENTRY)
-    pdf.drawString(PDF_LEFT, y, title)
+    runs = [(title, PDF_SANS_BOLD, PDF_ENTRY, PDF_ENTRY_TITLE_COLOR)]
     if suffix:
-        pdf.setFillColor(PDF_META)
-        pdf.setFont(PDF_SANS, PDF_BODY)
-        pdf.drawString(PDF_LEFT + stringWidth(title, PDF_SANS_BOLD, PDF_ENTRY), y, suffix)
-    pdf.setFillColor(PDF_MUTED)
-    pdf.setFont(PDF_SANS, PDF_BODY)
-    pdf.drawRightString(PDF_RIGHT, y, date)
+        runs.append((suffix, PDF_SANS, PDF_BODY, PDF_META))
+    _pdf_line(pdf, PDF_LEFT, y, runs, right=(date, PDF_SANS, PDF_BODY, PDF_MUTED))
     return y - PDF_ENTRY_STEP
 
 
 def _pdf_position(pdf: canvas.Canvas, title: str, date: str, y: float) -> float:
-    pdf.setFillColor(PDF_POSITION_COLOR)
-    pdf.setFont(PDF_SANS_BOLD, PDF_POSITION)
-    pdf.drawString(PDF_LEFT, y, title)
-    pdf.setFillColor(PDF_MUTED)
-    pdf.setFont(PDF_SANS, PDF_BODY)
-    pdf.drawRightString(PDF_RIGHT, y, date)
+    _pdf_line(
+        pdf,
+        PDF_LEFT,
+        y,
+        [(title, PDF_SANS_BOLD, PDF_POSITION, PDF_POSITION_COLOR)],
+        right=(date, PDF_SANS, PDF_BODY, PDF_MUTED),
+    )
     return y - PDF_POSITION_STEP
 
 
 def _pdf_meta(pdf: canvas.Canvas, project: Project, y: float) -> float:
-    pdf.setFillColor(PDF_META)
-    pdf.setFont(PDF_SANS, PDF_BODY)
-    pdf.drawString(PDF_LEFT, y, project.tools)
+    text = project.tools
     if project.url and project.url_text:
-        x = PDF_LEFT + stringWidth(project.tools, PDF_SANS, PDF_BODY)
-        separator = "  \N{MIDDLE DOT}  "
-        pdf.drawString(x, y, separator)
-        x += stringWidth(separator, PDF_SANS, PDF_BODY)
-        pdf.drawString(x, y, project.url_text)
+        text += "  \N{MIDDLE DOT}  "
+        x = PDF_LEFT + stringWidth(text, PDF_SANS, PDF_BODY)
+        text += project.url_text
         width = stringWidth(project.url_text, PDF_SANS, PDF_BODY)
         pdf.linkURL(project.url, (x, y - 2, x + width, y + 8), relative=0)
+    _pdf_line(pdf, PDF_LEFT, y, [(text, PDF_SANS, PDF_BODY, PDF_META)])
     return y - PDF_LEADING
 
 
@@ -871,15 +930,13 @@ def _pdf_technology_grid(pdf: canvas.Canvas, data: CvData, y: float) -> float:
         gutter = 0 if column else 10
         column_y = y
         for label, technologies in groups:
-            pdf.setFillColor(black)
-            pdf.setFont(PDF_SANS_BOLD, PDF_BODY)
-            pdf.drawString(x, column_y, f"{label}:")
             column_y = _pdf_rich_text(
                 pdf,
                 [(", ".join(technologies), PDF_SANS, black)],
                 x + label_width,
                 column_y,
                 widths[column] - label_width - gutter,
+                lead=(x, (f"{label}: ", PDF_SANS_BOLD, PDF_BODY, black)),
             )
         bottoms.append(column_y)
     return min(bottoms)
@@ -893,10 +950,11 @@ PDF_ROLE_GAP = 10
 
 
 def _pdf_bullet(pdf: canvas.Canvas, segments: list[Segment], y: float, gap: float) -> float:
-    pdf.setFillColor(black)
-    pdf.setFont(PDF_SANS, PDF_BODY)
-    pdf.drawString(PDF_LEFT + 1, y, "\N{BULLET}")
-    return _pdf_rich_text(pdf, segments, PDF_LEFT + 9, y, PDF_WIDTH - 9) - PDF_BULLET_GAP * gap
+    bullet = (PDF_LEFT + 1, ("\N{BULLET} ", PDF_SANS, PDF_BODY, black))
+    return (
+        _pdf_rich_text(pdf, segments, PDF_LEFT + 9, y, PDF_WIDTH - 9, lead=bullet)
+        - PDF_BULLET_GAP * gap
+    )
 
 
 def _pdf_role(pdf: canvas.Canvas, role: Role, y: float, gap: float) -> float:
