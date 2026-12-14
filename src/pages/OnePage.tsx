@@ -79,7 +79,7 @@ export function OnePage({ section }: { section: SectionId }): JSX.Element {
       <section aria-labelledby="about-title" className={`${styles.section} ${styles.homeSection}`} id="home">
         <HomePage
           heading={
-            <h2 className={styles.aboutTitle} id="about-title">
+            <h2 className={styles.sectionTitle} id="about-title">
               {home.title}
             </h2>
           }

@@ -13,8 +13,9 @@ export function HomePage({ heading }: { heading?: ReactNode }): JSX.Element {
         </h1>
         {heading}
         <div className={styles.body}>
-          <p className={styles.greeting}>{home.greeting}</p>
-          <p className={styles.line}>{home.intro}</p>
+          {home.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
       </div>
     </div>
