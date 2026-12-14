@@ -117,9 +117,8 @@ describe("AppShell", () => {
     expect(within(links).getByRole("link", { name: "GitHub" })).not.toHaveAttribute("target");
     expect(screen.queryByRole("link", { name: /stack overflow|stack exchange/i })).toBeNull();
     expect(within(navigation).getByRole("button", { name: "Polska wersja" })).toHaveTextContent("PL");
-    expect(
-      screen.getByText(`Copyright © ${new Date().getFullYear()} Tomasz Zielinski`),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole("contentinfo")).toBeNull();
+    expect(screen.queryByText(/copyright/i)).toBeNull();
   });
 
   it("keeps the one page mounted while the address moves between sections", async () => {

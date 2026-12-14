@@ -9,7 +9,7 @@ import { NotFoundPage } from "../pages/NotFoundPage";
 import { OnePage } from "../pages/OnePage";
 
 // The page ships in the main bundle: it is the whole site, and loading it
-// separately made the footer jump down once it arrived.
+// separately made the layout jump once it arrived.
 const withRouteFallback = (page: JSX.Element): JSX.Element => (
   <InitialRouteContent>{page}</InitialRouteContent>
 );
