@@ -54,18 +54,23 @@ function MailLink(): JSX.Element {
 export function ContactLinks(): JSX.Element {
   const { contact } = useMessages();
   const links = [
-    { href: contact.cvHref, label: contact.cv.toUpperCase(), Icon: TbFileCv },
-    { href: "https://github.com/corashina", label: "GitHub", Icon: FaGithub },
-    { href: "https://www.linkedin.com/in/corashina/", label: "LinkedIn", Icon: FaLinkedin },
+    { href: contact.cvHref, label: contact.cv.toUpperCase(), Icon: TbFileCv, newTab: true },
+    { href: "https://github.com/corashina", label: "GitHub", Icon: FaGithub, newTab: false },
+    { href: "https://www.linkedin.com/in/corashina/", label: "LinkedIn", Icon: FaLinkedin, newTab: false },
   ];
   return (
     <ul aria-label={contact.linksLabel} className={styles.contactLinks}>
       <li className={styles.mailItem}>
         <MailLink />
       </li>
-      {links.map(({ href, label, Icon }) => (
+      {links.map(({ href, label, Icon, newTab }) => (
         <li key={href}>
-          <a aria-label={label} href={href} title={label}>
+          <a
+            aria-label={label}
+            href={href}
+            title={label}
+            {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          >
             <Icon aria-hidden="true" />
           </a>
         </li>

@@ -111,6 +111,10 @@ describe("AppShell", () => {
       ["GitHub", "https://github.com/corashina"],
       ["LinkedIn", "https://www.linkedin.com/in/corashina/"],
     ]);
+    const cvLink = within(links).getByRole("link", { name: "CV" });
+    expect(cvLink).toHaveAttribute("target", "_blank");
+    expect(cvLink).toHaveAttribute("rel", "noopener noreferrer");
+    expect(within(links).getByRole("link", { name: "GitHub" })).not.toHaveAttribute("target");
     expect(screen.queryByRole("link", { name: /stack overflow|stack exchange/i })).toBeNull();
     expect(within(navigation).getByRole("button", { name: "Polska wersja" })).toHaveTextContent("PL");
     expect(
