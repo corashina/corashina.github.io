@@ -274,8 +274,9 @@ CV_DATA = CvData(
             "MIBSI Cluster Bridge",
             "2026",
             "Java, Python, QNX, Android Auto, CarPlay",
-            "Integrated Android Auto and CarPlay with the Audi instrument cluster on MIB2 "
-            "firmware, using Java modules on QNX.",
+            "Experimental tooling for Android Auto and CarPlay integration with Audi's "
+            "Virtual Cockpit, covering navigation bridging, installation packaging, and "
+            "verification.",
             "https://github.com/corashina/mibsi-cluster-bridge",
             "github.com/corashina/mibsi-cluster-bridge",
         ),
@@ -421,8 +422,7 @@ POLISH_CV_DATA = replace(
             "MIBSI Cluster Bridge",
             "2026",
             "Java, Python, QNX, Android Auto, CarPlay",
-            "Połączenie Android Auto i CarPlay z cyfrowymi zegarami Audi na oprogramowaniu "
-            "MIB2 przy użyciu modułów w Javie działających na QNX.",
+            "Android Auto i CarPlay na wirtualnym kokpicie Audi.",
             "https://github.com/corashina/mibsi-cluster-bridge",
             "github.com/corashina/mibsi-cluster-bridge",
         ),
