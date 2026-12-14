@@ -18,33 +18,36 @@
   min-width: 0;
 }
 
-// A large greeting with one smaller line under it, centred above the work list.
+.introduction p {
+  max-width: 68ch;
+  text-align: left;
+}
+
+// The name sits in the top bar; the two paragraphs run side by side.
 .introduction {
   justify-self: stretch;
   padding: 2rem 0 1rem;
 }
 
+.body {
+  column-gap: 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .body p {
-  margin: 0 auto;
-  max-width: none;
-  text-align: center;
-}
-
-.greeting {
-  color: $color-1;
-  font-size: 2.6rem;
-  line-height: 1.15;
-}
-
-.body .line {
   color: $color-muted-text;
-  font-size: 1.2rem;
-  margin-top: 0.6rem;
+  margin-top: 0;
+  max-width: none;
 }
 
 @media (max-width: 767px) {
   .introduction {
     padding-top: 0.5rem;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
