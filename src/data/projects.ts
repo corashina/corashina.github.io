@@ -185,7 +185,7 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Interfejs konfiguracji XELapps",
   },
   "dont-sleep-with-the-fishes": {
-    description: "Gra przeglądarkowa, w której przeszukujesz tonący statek i dbasz o szalupę, dopóki nie nadejdzie ratunek.",
+    description: "Gra przeglądarkowa o przetrwaniu na morzu.",
     alt: "Gra survivalowa Don't Sleep With The Fishes",
   },
   "cosmic-sugar": {
