@@ -9,6 +9,10 @@ export default defineConfig(({ isSsrBuild }) => ({
   build: {
     manifest: true,
   },
+  // Same worker format in dev and build (the worker is started with type "module").
+  worker: {
+    format: "es",
+  },
   test: {
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.{ts,tsx}"],
     environment: "jsdom",
