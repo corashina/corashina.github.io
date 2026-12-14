@@ -15,7 +15,8 @@ export const canDrawInWorker = (canvas: HTMLCanvasElement): boolean =>
   typeof canvas.transferControlToOffscreen === "function";
 
 const startWorker = (): WorkerLike =>
-  new Worker(new URL("./backgroundWorker.ts", import.meta.url));
+  // type "module": the dev server serves the worker as an ES module.
+  new Worker(new URL("./backgroundWorker.ts", import.meta.url), { type: "module" });
 
 const toWorkerTheme = (theme: SceneTheme): WorkerSceneTheme => ({
   background: String(theme.background),
