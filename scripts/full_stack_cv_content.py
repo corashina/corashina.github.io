@@ -187,6 +187,7 @@ CV_DATA = CvData(
         ("Cloud", ("Azure", "Firebase")),
         ("Testing", ("Playwright", "Vitest")),
         ("Delivery", ("GitHub Actions", "Docker", "EAS")),
+        ("AI tools", ("Claude Code",)),
     ),
     employment=Employment(
         company="Xelto",
@@ -333,6 +334,7 @@ POLISH_CV_DATA = replace(
         ("Chmura", CV_DATA.technology_groups[3][1]),
         ("Testy", CV_DATA.technology_groups[4][1]),
         ("Wdrażanie", CV_DATA.technology_groups[5][1]),
+        ("Narzędzia AI", CV_DATA.technology_groups[6][1]),
     ),
     employment=Employment(
         company="Xelto",
