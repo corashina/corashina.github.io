@@ -370,3 +370,15 @@ ul.dialogLinks {
 .homeSection {
   min-width: 0;
 }
+
+// "About me" names the section for screen readers; the line itself is the visible text.
+.aboutTitle {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

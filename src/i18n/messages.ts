@@ -18,10 +18,7 @@ const en = {
   },
   home: {
     title: "About me",
-    intro: [
-      "My name is Tomasz Zielinski. I'm a developer in Poznań and a Computer Science graduate from the University of Southampton, six years into building software for businesses, both on-premises and in the cloud. I work on everything from React to .NET services. I also have hands-on experience in logistics, building warehouse scanner apps integrated with the company's ERP system.",
-      "At home it's browser games and 3D graphics. AI takes up a lot of my attention, as a feature in the software I ship and as a tool I code with every day. Away from the desk you'll usually find me at the gym or on the tennis court.",
-    ],
+    intro: ["I build stuff."],
   },
   works: {
     title: "Work",
@@ -79,10 +76,7 @@ const pl: Messages = {
   },
   home: {
     title: "O mnie",
-    intro: [
-      "Nazywam się Tomasz Zieliński. Jestem programistą z Poznania. Skończyłem informatykę na University of Southampton. Od sześciu lat tworzę dla firm oprogramowanie, które działa na ich serwerach albo w chmurze. Piszę frontend w React i backend w .NET. Znam też logistykę od środka. Pisałem aplikacje na skanery magazynowe i integrowałem je z systemem ERP klientów.",
-      "Po godzinach piszę gry przeglądarkowe i bawię się grafiką 3D. Sporo czasu poświęcam AI. Wbudowuję ją w aplikacje, które tworzę, i codziennie używam jej przy programowaniu. Poza pracą najczęściej chodzę na siłownię albo gram w tenisa.",
-    ],
+    intro: ["Tworzę różne rzeczy."],
   },
   works: {
     title: "Projekty",
