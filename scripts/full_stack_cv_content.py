@@ -200,7 +200,7 @@ CV_DATA = CvData(
                     Project(
                         "XELapps",
                         "2024–2026",
-                        "React, TypeScript, React Native/Expo, Android, Flutter",
+                        "React, TypeScript, React Native/Expo, Android",
                         "Worked on user and application setup and JWT sign-in for the web shell "
                         "that hosts our React business apps, and on SSO sign-in and EAS store "
                         "releases for the Expo app that covers our products.",
@@ -208,7 +208,7 @@ CV_DATA = CvData(
                     Project(
                         "Document AI / ICR",
                         "2025–2026",
-                        "C#, .NET, Azure Functions, Azure SQL, Gemini, GCP, React, TypeScript",
+                        "C#, .NET, Azure, React, TypeScript",
                         "Co-developed the .NET 8 service on Azure Functions that reads emailed "
                         "invoices with Gemini (Vertex AI) and sends structured JSON to client "
                         "webhooks, matching supplier layouts with embeddings and Azure SQL vector "
@@ -251,7 +251,7 @@ CV_DATA = CvData(
                     Project(
                         "Xelcode",
                         "2020–2026",
-                        "React, JavaScript, Java, Kotlin, Android, Zebra/Honeywell/Urovo SDKs",
+                        "React, JavaScript, Java, Kotlin, Android",
                         "Android scanner suite for warehouses and production, integrated with "
                         "Oracle JD Edwards E1. Built the scanning layer in Java and Kotlin on "
                         "the Zebra, Honeywell and Urovo SDKs.",
@@ -346,7 +346,7 @@ POLISH_CV_DATA = replace(
                     Project(
                         "XELapps",
                         "2024–2026",
-                        "React, TypeScript, React Native/Expo, Android, Flutter",
+                        "React, TypeScript, React Native/Expo, Android",
                         "Konfiguracja użytkowników i aplikacji oraz logowanie JWT w webowej powłoce "
                         "dla naszych aplikacji biznesowych w React. W aplikacji Expo, która "
                         "obsługuje nasze produkty: logowanie SSO i publikacja w sklepach przez EAS.",
@@ -354,7 +354,7 @@ POLISH_CV_DATA = replace(
                     Project(
                         "Document AI / ICR",
                         "2025–2026",
-                        "C#, .NET, Azure Functions, Azure SQL, Gemini, GCP, React, TypeScript",
+                        "C#, .NET, Azure, React, TypeScript",
                         "Współtworzenie usługi .NET 8 (Azure Functions), która czyta faktury z "
                         "e-maili przez Gemini (Vertex AI) i wysyła ustrukturyzowany JSON do "
                         "webhooków klientów. Rozpoznawanie układów dokumentów dostawców na podstawie "
@@ -397,7 +397,7 @@ POLISH_CV_DATA = replace(
                     Project(
                         "Xelcode",
                         "2020–2026",
-                        "React, JavaScript, Java, Kotlin, Android, Zebra/Honeywell/Urovo SDKs",
+                        "React, JavaScript, Java, Kotlin, Android",
                         "Aplikacje na skanery z Androidem dla magazynów i produkcji, zintegrowane "
                         "z Oracle JD Edwards E1. Rozwój modułu skanowania kodów kreskowych dla "
                         "urządzeń magazynowych.",
