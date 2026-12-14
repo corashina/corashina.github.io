@@ -349,9 +349,10 @@ POLISH_CV_DATA = replace(
                         "XELapps",
                         "2024–2026",
                         "React, TypeScript, React Native/Expo, Android",
-                        "Konfiguracja użytkowników i aplikacji oraz logowanie JWT w webowej powłoce "
-                        "dla naszych aplikacji biznesowych w React. W aplikacji Expo, która "
-                        "obsługuje nasze produkty: logowanie SSO i publikacja w sklepach przez EAS.",
+                        "Rozwój modułu konfiguracji użytkowników i aplikacji oraz logowania JWT w "
+                        "webowej powłoce dla naszych aplikacji biznesowych w React. Implementacja "
+                        "logowania SSO w aplikacji Expo obsługującej nasze produkty oraz jej "
+                        "publikacja w sklepach przez EAS.",
                     ),
                     Project(
                         "Document AI / ICR",
@@ -359,7 +360,7 @@ POLISH_CV_DATA = replace(
                         "C#, .NET, Azure, React, TypeScript",
                         "Współtworzenie usługi .NET 8 (Azure Functions), która czyta faktury z "
                         "e-maili przez Gemini (Vertex AI) i wysyła ustrukturyzowany JSON do "
-                        "webhooków klientów. Rozpoznawanie układów dokumentów dostawców na podstawie "
+                        "webhooków klientów. Implementacja rozpoznawania układów dokumentów dostawców na podstawie "
                         "wcześniej przetworzonych faktur. Tworzenie interfejsu do weryfikacji "
                         "odczytanych danych i strojenia promptów.",
                     ),
@@ -367,7 +368,7 @@ POLISH_CV_DATA = replace(
                         "e-Invoicing / KSeF",
                         "2024–2026",
                         "React, TypeScript, C#, .NET, XSLT, KSeF",
-                        "Generowanie podglądów faktur FA(3) do wyświetlenia i druku. "
+                        "Opracowanie podglądów faktur FA(3) do wyświetlenia i druku. "
                         "Udział w budowie panelu React i reguł integracji do "
                         "wysyłania i odbierania faktur przez KSeF.",
                     ),
@@ -376,8 +377,8 @@ POLISH_CV_DATA = replace(
                         "2024–2026",
                         "React, TypeScript, C#, .NET",
                         "Współtworzenie kreatora, w którym klienci ustawiają ścieżki akceptacji "
-                        "faktur, zamówień zakupu i wniosków urlopowych. Akceptujący decydują w przeglądarce, w aplikacji mobilnej "
-                        "(przesuwane karty) lub e-mailem.",
+                        "faktur, zamówień zakupu i wniosków urlopowych. Obsługa akceptacji z "
+                        "poziomu przeglądarki i aplikacji mobilnej.",
                     ),
                     Project(
                         "VendorPortal",
