@@ -431,7 +431,7 @@ POLISH_CV_DATA = replace(
     education=(
         Education(
             "University of Southampton",
-            "Informatyka, BSc (School of Electronics and Computer Science)",
+            "Computer Science, BSc (School of Electronics and Computer Science)",
             "2017–2020",
         ),
         Education(
