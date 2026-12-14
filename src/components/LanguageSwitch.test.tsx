@@ -35,13 +35,13 @@ describe("language switch", () => {
     expect(screen.getByRole("button")).toHaveAttribute("lang", "en");
   });
 
-  it("switches at once for visitors who ask for reduced motion", async () => {
+  it("fades even for visitors whose system asks for reduced motion", async () => {
     reducedMotion(true);
-    const startViewTransition = vi.fn();
+    const startViewTransition = vi.fn((update: () => void) => update());
     doc.startViewTransition = startViewTransition;
     renderSwitch();
     await userEvent.click(screen.getByRole("button"));
-    expect(startViewTransition).not.toHaveBeenCalled();
+    expect(startViewTransition).toHaveBeenCalledOnce();
     expect(screen.getByRole("button")).toHaveAttribute("lang", "en");
   });
 
