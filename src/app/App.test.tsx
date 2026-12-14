@@ -23,11 +23,11 @@ describe("App routes", () => {
   it("shows a project's links as text", async () => {
     render(<MemoryRouter initialEntries={["/works/dont-sleep-with-the-fishes"]}><App /></MemoryRouter>);
     const dialog = await screen.findByRole("dialog", { hidden: true });
-    expect(within(dialog).getByRole("link", { name: "github →", hidden: true })).toHaveAttribute(
+    expect(within(dialog).getByRole("link", { name: "github", hidden: true })).toHaveAttribute(
       "href",
       "https://github.com/corashina/dont-sleep-with-the-fishes",
     );
-    expect(within(dialog).getByRole("link", { name: "play →", hidden: true })).toHaveAttribute(
+    expect(within(dialog).getByRole("link", { name: "play", hidden: true })).toHaveAttribute(
       "href",
       "https://dontsleepwiththefishes.pages.dev/",
     );
@@ -37,7 +37,7 @@ describe("App routes", () => {
   it("links a commercial project to its product overview", async () => {
     render(<MemoryRouter initialEntries={["/works/holiday"]}><App /></MemoryRouter>);
     const dialog = await screen.findByRole("dialog", { hidden: true });
-    expect(within(dialog).getByRole("link", { name: "link →", hidden: true })).toHaveAttribute(
+    expect(within(dialog).getByRole("link", { name: "link", hidden: true })).toHaveAttribute(
       "href",
       "https://xelto.ai/en/live-demo",
     );

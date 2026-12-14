@@ -277,6 +277,21 @@ ul.dialogLinks {
   margin: 0;
 }
 
+// Plain words with a thin grey underline; the underline turns full contrast
+// with the text on hover and keyboard focus.
+.dialogLinks a {
+  text-decoration: underline;
+  text-decoration-color: $color-muted-text;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: color 150ms ease-in-out, text-decoration-color 150ms ease-in-out;
+}
+
+.dialogLinks a:hover,
+.dialogLinks a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 // Inside the dialog the reader already chose the project: show it in colour.
 .dialog img,
 .dialog video {
