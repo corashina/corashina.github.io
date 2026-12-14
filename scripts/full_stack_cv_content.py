@@ -347,34 +347,33 @@ POLISH_CV_DATA = replace(
                         "XELapps",
                         "2024–2026",
                         "React, TypeScript, React Native/Expo, Android, Flutter",
-                        "Pracowałem nad konfiguracją użytkowników i aplikacji oraz logowaniem JWT "
-                        "w webowej powłoce dla naszych aplikacji biznesowych w React. W aplikacji "
-                        "Expo, która obsługuje nasze produkty, robiłem logowanie SSO "
-                        "i publikację w sklepach przez EAS.",
+                        "Konfiguracja użytkowników i aplikacji oraz logowanie JWT w webowej powłoce "
+                        "dla naszych aplikacji biznesowych w React. W aplikacji Expo, która "
+                        "obsługuje nasze produkty: logowanie SSO i publikacja w sklepach przez EAS.",
                     ),
                     Project(
                         "Document AI / ICR",
                         "2025–2026",
                         "C#, .NET, Azure Functions, Azure SQL, Gemini, GCP, React, TypeScript",
-                        "Współtworzyłem usługę .NET 8 (Azure Functions), która czyta faktury z "
+                        "Współtworzenie usługi .NET 8 (Azure Functions), która czyta faktury z "
                         "e-maili przez Gemini (Vertex AI) i wysyła ustrukturyzowany JSON do "
                         "webhooków klientów. Układ dokumentu dostawcy rozpoznaje przez embeddingi "
-                        "i wyszukiwanie wektorowe w Azure SQL. Zbudowałem ekrany React do "
-                        "przeglądu wyników i dostrajania promptów.",
+                        "i wyszukiwanie wektorowe w Azure SQL. Ekrany React do przeglądu wyników "
+                        "i dostrajania promptów.",
                     ),
                     Project(
                         "e-Invoicing / KSeF",
                         "2024–2026",
                         "React, TypeScript, C#, .NET, XSLT, KSeF",
-                        "Stworzyłem szablony XSLT, które zamieniają XML faktur FA(3) na podglądy "
-                        "HTML i PDF. Budowałem też część panelu React i reguły integracji do "
+                        "Szablony XSLT, które zamieniają XML faktur FA(3) na podglądy HTML i PDF. "
+                        "Udział w budowie panelu React i reguł integracji do "
                         "wysyłania i odbierania faktur przez KSeF.",
                     ),
                     Project(
                         "Approval workflows",
                         "2024–2026",
                         "React, TypeScript, C#, .NET",
-                        "Współtworzyłem kreator, w którym klienci ustawiają ścieżki akceptacji "
+                        "Współtworzenie kreatora, w którym klienci ustawiają ścieżki akceptacji "
                         "faktur, zamówień zakupu i wniosków urlopowych. Akceptujący decydują w przeglądarce, w aplikacji mobilnej "
                         "(przesuwane karty) lub e-mailem.",
                     ),
@@ -382,13 +381,13 @@ POLISH_CV_DATA = replace(
                         "VendorPortal",
                         "2024–2026",
                         "React, TypeScript",
-                        "Pracowałem nad widokami kontenerów i słownikami, które mapują kody "
+                        "Widoki kontenerów i słowniki, które mapują kody "
                         "i jednostki dostawców na kody klienta, w portalu śledzącym dostawy "
                         "przychodzące aż do poziomu partii i zamówienia.",
                     ),
                 ),
                 bullets=(
-                    "Współpracowałem bezpośrednio z Pernod Ricard, Fakro, Filtron, "
+                    "Bezpośrednia współpraca z Pernod Ricard, Fakro, Filtron, "
                     "Walstead, CTK Logistics, Melle, IMI Hydronic Engineering, Efektor i Drosed.",
                 ),
             ),
@@ -401,29 +400,28 @@ POLISH_CV_DATA = replace(
                         "2020–2026",
                         "React, JavaScript, Java, Kotlin, Android, Zebra/Honeywell/Urovo SDKs",
                         "Aplikacje na skanery z Androidem dla magazynów i produkcji, zintegrowane "
-                        "z Oracle JD Edwards E1. Warstwę skanowania napisałem w Javie i Kotlinie "
+                        "z Oracle JD Edwards E1. Warstwa skanowania w Javie i Kotlinie "
                         "(SDK Zebra, Honeywell, Urovo).",
                     ),
                 ),
                 bullets=(
-                    "Skonfigurowałem pipeline'y CI/CD w GitHub Actions i opublikowałem nasze "
-                    "współdzielone komponenty React w npm.",
+                    "Konfiguracja pipeline'ów CI/CD w GitHub Actions i publikacja naszych "
+                    "współdzielonych komponentów React w npm.",
                 ),
             ),
         ),
     ),
     earlier_experience=(
         "Web Developer (freelance) | Poznań | 2018–2020",
-        "Tworzyłem responsywne komponenty aplikacji SPA, poprawiałem szybkość ładowania "
-        "stron i SEO.",
+        "Responsywne komponenty aplikacji SPA, poprawa szybkości ładowania stron i SEO.",
     ),
     personal_projects=(
         Project(
             "MIBSI Cluster Bridge",
             "2026",
             "Java, Python, QNX, Android Auto, CarPlay",
-            "Połączyłem Android Auto i CarPlay z cyfrowymi zegarami Audi na oprogramowaniu "
-            "MIB2, używając modułów w Javie działających na QNX.",
+            "Połączenie Android Auto i CarPlay z cyfrowymi zegarami Audi na oprogramowaniu "
+            "MIB2 przy użyciu modułów w Javie działających na QNX.",
             "https://github.com/corashina/mibsi-cluster-bridge",
             "github.com/corashina/mibsi-cluster-bridge",
         ),
