@@ -154,15 +154,12 @@ describe("ProjectMedia", () => {
     expect(pause).not.toHaveBeenCalled();
   });
 
-  it("keeps the poster still for reduced motion and plays only on hover", () => {
+  it("autoplays even when the system asks for reduced motion", () => {
     setReducedMotion(true);
     const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
     render(<ProjectMedia autoPlay interactive loadingMode="eager" media={videoMedia} />);
 
-    expect(play).not.toHaveBeenCalled();
-    const surface = screen.getByRole("group", { name: "Demo interface video preview" });
-    fireEvent.mouseEnter(surface);
-    expect(play).toHaveBeenCalledOnce();
+    expect(play).toHaveBeenCalled();
   });
 
   it("restores the poster after video failure and blocks later play calls", () => {

@@ -4,14 +4,9 @@ import { otherLocale, type Locale } from "../i18n/locales";
 import { useLocale, useMessages, useSetLocale } from "../i18n/useLocale";
 import styles from "../styles/layout.module.scss";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
 /** Fades the page from one language into the other where the browser can; otherwise swaps at once. */
 const switchWithFade = (apply: () => void): void => {
-  const canFade =
-    typeof document.startViewTransition === "function" &&
-    !window.matchMedia?.(REDUCED_MOTION_QUERY).matches;
-  if (!canFade) {
+  if (typeof document.startViewTransition !== "function") {
     apply();
     return;
   }
