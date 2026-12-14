@@ -314,6 +314,12 @@ ul.dialogLinks {
     height: auto;
   }
 
+  // The cross's top edge lines up with the media's top edge; the 44px tap area
+  // reaches above it.
+  .dialogClose {
+    margin-top: -16px;
+  }
+
   // The links sit at the bottom, level with the media's bottom edge.
   .dialogText {
     grid-template-rows: auto auto 1fr;
