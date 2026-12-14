@@ -209,7 +209,7 @@ CV_DATA = CvData(
                         "Document AI / ICR",
                         "2025–2026",
                         "C#, .NET, Azure, React, TypeScript",
-                        "Co-developed the .NET 8 service on Azure Functions that reads emailed "
+                        "Co-developed the .NET 8 service that reads emailed "
                         "invoices with Gemini (Vertex AI) and sends structured JSON to client "
                         "webhooks, matching supplier layouts with embeddings and Azure SQL vector "
                         "search. Built the React screens for reviewing results and tuning prompts.",
@@ -274,8 +274,9 @@ CV_DATA = CvData(
             "MIBSI Cluster Bridge",
             "2026",
             "Java, Python, QNX, Android Auto, CarPlay",
-            "Integrated Android Auto and CarPlay with the Audi instrument cluster on MIB2 "
-            "firmware, using Java modules on QNX.",
+            "Experimental tooling for Android Auto and CarPlay integration with Audi's "
+            "Virtual Cockpit, covering navigation bridging, installation packaging, and "
+            "verification.",
             "https://github.com/corashina/mibsi-cluster-bridge",
             "github.com/corashina/mibsi-cluster-bridge",
         ),
@@ -348,15 +349,15 @@ POLISH_CV_DATA = replace(
                         "2024–2026",
                         "React, TypeScript, React Native/Expo, Android",
                         "Rozwój modułu konfiguracji użytkowników i aplikacji oraz logowania JWT w "
-                        "webowej powłoce dla naszych aplikacji biznesowych w React. Implementacja "
-                        "logowania SSO w aplikacji Expo obsługującej nasze produkty oraz jej "
+                        "webowej powłoce dla naszych aplikacji biznesowych. Implementacja "
+                        "logowania SSO w aplikacji mobilnej obsługującej nasze produkty oraz jej "
                         "publikacja w sklepach przez EAS.",
                     ),
                     Project(
                         "Document AI / ICR",
                         "2025–2026",
                         "C#, .NET, Azure, React, TypeScript",
-                        "Współtworzenie usługi .NET 8 (Azure Functions), która czyta faktury z "
+                        "Współtworzenie usługi .NET 8, która czyta faktury z "
                         "e-maili przez Gemini (Vertex AI) i wysyła ustrukturyzowany JSON do "
                         "webhooków klientów. Implementacja rozpoznawania układów dokumentów dostawców na podstawie "
                         "wcześniej przetworzonych faktur. Tworzenie interfejsu do weryfikacji "
@@ -421,8 +422,9 @@ POLISH_CV_DATA = replace(
             "MIBSI Cluster Bridge",
             "2026",
             "Java, Python, QNX, Android Auto, CarPlay",
-            "Połączenie Android Auto i CarPlay z cyfrowymi zegarami Audi na oprogramowaniu "
-            "MIB2 przy użyciu modułów w Javie działających na QNX.",
+            "Integracja Android Auto i CarPlay z wirtualnym kokpitem Audi na oprogramowaniu "
+            "MIB2: przekazywanie nawigacji do zegarów, przygotowanie instalatora i testy na "
+            "samochodzie.",
             "https://github.com/corashina/mibsi-cluster-bridge",
             "github.com/corashina/mibsi-cluster-bridge",
         ),
