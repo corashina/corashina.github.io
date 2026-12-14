@@ -18,7 +18,7 @@ const en = {
   },
   home: {
     title: "About me",
-    intro: ["Hi, I'm Tomasz Zieliński. I like to build stuff and I also like AI."],
+    intro: ["Hi, I'm Tomasz. I like to build stuff and I also like AI."],
   },
   works: {
     title: "Work",
@@ -76,7 +76,7 @@ const pl: Messages = {
   },
   home: {
     title: "O mnie",
-    intro: ["Cześć, jestem Tomasz Zieliński. Lubię budować rzeczy oraz lubię AI."],
+    intro: ["Cześć, jestem Tomasz. Lubię budować rzeczy oraz lubię AI."],
   },
   works: {
     title: "Projekty",

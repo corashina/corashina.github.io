@@ -181,7 +181,7 @@ const polishProjectText: Record<ProjectSlug, { description: string; alt: string 
     alt: "Interfejs integracji eInvoicing",
   },
   xelapps: {
-    description: "Moduły do zakładania kont klientów i konfiguracji aplikacji na platformie Xelto.",
+    description: "Panel do zarządzania klientami i aplikacjami Xelto.",
     alt: "Interfejs konfiguracji XELapps",
   },
   "dont-sleep-with-the-fishes": {

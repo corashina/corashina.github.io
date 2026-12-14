@@ -101,7 +101,7 @@ describe("AppShell", () => {
     const canvas = screen.getByTestId("background-canvas");
     expect(canvas.compareDocumentPosition(navigation)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(within(navigation).queryByRole("link", { name: "Tomasz Zielinski" })).toBeNull();
-    expect(screen.getByText("Hi, I'm Tomasz Zieliński. I like to build stuff and I also like AI.")).toBeInTheDocument();
+    expect(screen.getByText("Hi, I'm Tomasz. I like to build stuff and I also like AI.")).toBeInTheDocument();
     const links = within(navigation).getByRole("list", { name: "Contact links" });
     expect(
       within(links).getAllByRole("link").map((link) => [link.getAttribute("aria-label"), link.getAttribute("href")]),
