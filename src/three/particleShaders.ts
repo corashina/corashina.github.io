@@ -89,6 +89,13 @@ vec3 displacedPosition(vec3 base, vec4 seed) {
   return base + drift;
 }
 
+// First appearance: each particle fades and grows in after its own short delay.
+// uTime is 0 on the first drawn frame, so this plays once per page load.
+float introReveal(vec4 seed) {
+  float delay = fract(seed.x * 7.13 + seed.y * 3.71) * 1.2;
+  return smoothstep(delay, delay + 0.7, uTime);
+}
+
 float contentVisibility(vec2 screenPosition) {
   vec2 distanceFromCenter = abs(screenPosition - uContentMask.xy);
   vec2 edge = smoothstep(uContentMask.zw, uContentMask.zw + vec2(0.18), distanceFromCenter);
@@ -109,8 +116,9 @@ void main() {
   vec2 screen = clip.xy / max(clip.w, 0.0001) * 0.5 + 0.5;
   float tierAlpha = 1.0 - smoothstep(uQualityMix + 0.02, uQualityMix + 0.32, aLevel);
   float lifetimeVisibility = clusterLifetime(aSeed);
-  vAlpha = contentVisibility(screen) * tierAlpha * lifetimeVisibility * mix(0.35, 1.0, aSeed.y);
-  gl_PointSize = (1.25 + aSeed.z * 2.1) * clamp(900.0 / -view.z, 0.65, 2.4);
+  float reveal = introReveal(aSeed);
+  vAlpha = contentVisibility(screen) * tierAlpha * lifetimeVisibility * mix(0.35, 1.0, aSeed.y) * reveal;
+  gl_PointSize = (1.25 + aSeed.z * 2.1) * clamp(900.0 / -view.z, 0.65, 2.4) * mix(0.3, 1.0, reveal);
   gl_Position = clip;
 }`;
 
@@ -139,7 +147,8 @@ void main() {
   float tierAlpha = 1.0 - smoothstep(uQualityMix + 0.02, uQualityMix + 0.32, aLevel);
   vec3 center = displacedPosition(aAnchor, aSignalSeed);
   vec4 viewCenter = modelViewMatrix * vec4(center, 1.0);
-  float scale = 8.0 + pulse * 7.0 + uPointerSpeed * 5.0;
+  float reveal = introReveal(aSignalSeed);
+  float scale = (8.0 + pulse * 7.0 + uPointerSpeed * 5.0) * reveal;
   float direction = aSignalSeed.y * 6.28318530718 + sin(uTime * 0.4 + aSignalSeed.w * 8.0);
   mat2 rotation = mat2(cos(direction), -sin(direction), sin(direction), cos(direction));
   vec2 quad = rotation * (position.xy * vec2(scale * (1.0 + uPointerSpeed * 1.8), scale));
@@ -147,7 +156,7 @@ void main() {
   vec2 screen = clip.xy / max(clip.w, 0.0001) * 0.5 + 0.5;
   vUv = uv;
   float lifetimeVisibility = clusterLifetime(aSignalSeed);
-  vEnergy = pulse * tierAlpha * contentVisibility(screen) * lifetimeVisibility;
+  vEnergy = pulse * tierAlpha * contentVisibility(screen) * lifetimeVisibility * reveal;
   vTrail = 0.12 + uPointerSpeed * 0.88;
   gl_Position = clip;
 }`;
@@ -188,7 +197,7 @@ void main() {
   float lifetimeVisibility = clusterLifetime(aEndpointSeed);
   vEndpointCoordinate = aEndpointCoordinate;
   vEdgePhase = aEdgePhase;
-  vVisibility = tierAlpha * contentVisibility(screen) * distanceVisibility * depthVisibility * signalActivity * lifetimeVisibility;
+  vVisibility = tierAlpha * contentVisibility(screen) * distanceVisibility * depthVisibility * signalActivity * lifetimeVisibility * introReveal(aEndpointSeed);
   gl_Position = clip;
 }`;
 
