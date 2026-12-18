@@ -274,7 +274,7 @@ CV_DATA = CvData(
             "MIBSI Cluster Bridge",
             "2026",
             "Java, Python, Android Auto, CarPlay",
-            "Experimental tooling for Android Auto and CarPlay integration with Audi's "
+            "Android Auto and CarPlay integration with Audi's "
             "Virtual Cockpit, covering navigation bridging, installation packaging, and "
             "verification.",
             "https://github.com/corashina/mibsi-cluster-bridge",
