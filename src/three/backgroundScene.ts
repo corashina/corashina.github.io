@@ -150,6 +150,9 @@ export function createBackgroundScene(
   let disposed = false;
   let failureReported = false;
   let elapsedTime = 0;
+  // The first frame takes the theme colours at once; easing from the
+  // placeholder colours would flash grey before the particles fade in.
+  let firstFrameDrawn = false;
   let previousTimestamp: number | null = null;
   let onContextLost: (event: Event) => void;
   let qualityTier: QualityTier = "high";
@@ -299,10 +302,11 @@ export function createBackgroundScene(
     try {
       applyTargets(
         1 - Math.exp(-TARGET_DAMPING_RATE * dampingDeltaSeconds),
-        1 - Math.exp(-THEME_DAMPING_RATE * dampingDeltaSeconds),
+        firstFrameDrawn ? 1 - Math.exp(-THEME_DAMPING_RATE * dampingDeltaSeconds) : 1,
       );
       field.setTime(elapsedTime);
       renderer.render(scene, camera);
+      firstFrameDrawn = true;
     } catch (error) {
       reportFailure(error);
       return;

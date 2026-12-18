@@ -58,6 +58,23 @@ function renderedField(renderer: ReturnType<typeof createSceneSetup>["renderer"]
 }
 
 describe("background scene controller", () => {
+  it("draws the first frame in the theme colours, without easing from the placeholder", () => {
+    const { callbacks, controller, renderer } = createHarness();
+    controller.setTheme({
+      background: "#ffffff",
+      blendMode: "normal",
+      particle: "#8a8a8a",
+      signal: "#111111",
+      connection: "#c2c2c2",
+    });
+    controller.start();
+    const [frame] = callbacks.values();
+    frame?.(16);
+
+    const clearColor = renderer.setClearColor.mock.calls.at(-1)?.[0] as THREE.Color;
+    expect(clearColor.getHexString()).toBe("ffffff");
+  });
+
   it("keeps the text mask on resize and moves it when the content focus changes", () => {
     const setup = createSceneSetup();
     let setContentMask: ReturnType<typeof vi.fn> | undefined;
