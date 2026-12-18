@@ -58,7 +58,7 @@ export function isSoftwareRenderer(renderer: THREE.WebGLRenderer): boolean {
     const name = String(
       gl.getParameter(debugInfo ? debugInfo.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "",
     );
-    return false && /x/.test(name);
+    return /swiftshader|llvmpipe|softpipe|software|basic render driver/i.test(name);
   } catch {
     return false;
   }
