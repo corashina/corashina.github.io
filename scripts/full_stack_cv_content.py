@@ -76,7 +76,7 @@ class CvLabels:
     languages: str = "Languages"
     subject: str = "Curriculum Vitae"
     docx_title: str = "Tomasz Zielinski - CV"
-    pdf_title: str = "Tomasz Zielinski - Full-Stack Developer CV"
+    pdf_title: str = "Tomasz Zieliński"
 
 
 POLISH_LABELS = CvLabels(
@@ -88,7 +88,7 @@ POLISH_LABELS = CvLabels(
     languages="Języki",
     subject="Życiorys",
     docx_title="Tomasz Zieliński - CV",
-    pdf_title="Tomasz Zieliński - CV, Full-Stack Developer",
+    pdf_title="Tomasz Zieliński",
 )
 
 
